@@ -233,10 +233,7 @@
                     is-viewable (not= false (:viewable item))]
                 [:div.buttons.are-small {:style (when (= language :ar) {:justify-content "flex-end"})}
                  [:a.button.is-light.is-small
-                  {:href (str "/" (if (= language :ar) "ar" "en")
-                              "/map-info"
-                              "?group=" (js/encodeURIComponent primary-group)
-                              "&map-id=" (js/encodeURIComponent (:map-id item)))}
+                  {:href (routes/map-info-url primary-group (:map-id item))}
                   [:i.fas.fa-info-circle {:style (icon-margin language)}]
                   (get-in (text (= language :ar)) [:buttons :info])]
                  (when is-viewable
@@ -314,7 +311,7 @@
                  (not (str/blank? group)) (assoc :group group)
                  (and sort-key (not= sort-key :year)) (assoc :sort (name sort-key))
                  (and sort-dir (not= sort-dir :asc)) (assoc :dir (name sort-dir)))]
-    (url/set-query-params! params)))
+    (url/set-query-params! :catalogue params)))
 
 (defn catalogue
   []

@@ -1,6 +1,5 @@
 (ns app.pages.homepage
   (:require [re-frame.core :as rf]
-            [app.events :as events]
             [app.model :as model]
             [app.routes :as routes]
             [app.util.core :refer [arabic-attrs]]))
@@ -48,11 +47,11 @@
           [:nav.navbar {:role "navigation"}
            [:div.navbar-menu
             [:div.primary-button-container
-             [:a.navbar-item.button.is-primary {:href (routes/url-for :map)} (get-in txt [:buttons :explore])]]
+             [:a.navbar-item.button.is-primary {:href (routes/resume-url-for :map)} (get-in txt [:buttons :explore])]]
             [:div.secondary-buttons-container
              [:a.navbar-item.button {:href (routes/url-for :about)} (get-in txt [:buttons :about])]
              [:a.navbar-item.button {:href (routes/url-for :article-index)} (get-in txt [:buttons :articles])]
-             [:a.navbar-item.button {:href (routes/url-for :catalogue)} (get-in txt [:buttons :catalogue])]
+             [:a.navbar-item.button {:href (routes/resume-url-for :catalogue)} (get-in txt [:buttons :catalogue])]
              [:a.navbar-item.button {:href (routes/url-for :contribute)} (get-in txt [:buttons :contribute])]]]]]
          [:div.footer-content
           [:div.content.has-text-centered {:style {:margin-top "var(--spacing-md)"}}
@@ -72,9 +71,10 @@
                                  :href "https://buymeacoffee.com/mapbh"
                                  :aria-label (get-in txt [:aria :coffee])} [:i.fas.fa-heart]]]]
           [:div.has-text-centered {:style {:margin-top "var(--spacing-lg)"}}
-           [:button.button.is-outlined.is-rounded.language-switch
-            {:role "navigation"
-             :style {:font-family "Roboto, Helvetica, sans-serif"}
-             :on-click #(rf/dispatch [::events/set-route-params {:language (if arabic? "en" "ar")}])}
+           [:a.button.is-outlined.is-rounded.language-switch
+            {:href @(rf/subscribe [::model/switch-language-url])
+             :hrefLang (if arabic? "en" "ar")
+             :lang (if arabic? "en" "ar")
+             :style {:font-family "Roboto, Helvetica, sans-serif"}}
             (get-in txt [:buttons :language])]]]]))))
 

@@ -16,6 +16,8 @@ package-lock.json
 # Pre-rendered article HTML (generated at build time)
 public/en/articles/
 public/ar/articles/
+public/en/index.html
+public/ar/index.html
 
 # Large files served from R2
 *.mbtiles

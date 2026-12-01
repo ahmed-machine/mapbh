@@ -198,14 +198,14 @@
   </head>
   <body class="has-navbar-fixed-top">
     <!-- Skip to main content for accessibility -->
-    <a href="#main-content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <a href="#main-content" class="sr-only sr-only-focusable" onclick="var m=document.getElementById('main-content');m.focus();m.scrollIntoView();return false;">Skip to main content</a>
 
     <!-- Main application container with semantic structure -->
     <header role="banner">
       <!-- Navigation will be inserted here by React/ClojureScript -->
     </header>
 
-    <main id="main-content" role="main" aria-label="Historical maps of Bahrain interactive application">
+    <main id="main-content" role="main" tabindex="-1" aria-label="Historical maps of Bahrain interactive application">
       <div id="app">
         <!-- Loading message for SEO and accessibility -->
         <div class="container home">

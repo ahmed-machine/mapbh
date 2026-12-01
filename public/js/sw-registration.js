@@ -4,8 +4,16 @@
 // Register service worker for PWA functionality
 if ('serviceWorker' in navigator) {
   // Auto-reload when a new service worker takes control
+  // On a first visit there is no controller yet. The service worker then takes
+  // control of a page that was just loaded from the network, so there is
+  // nothing stale to replace and no reason to reload.
+  let hadController = !!navigator.serviceWorker.controller;
   let refreshing = false;
   navigator.serviceWorker.addEventListener('controllerchange', function() {
+    if (!hadController) {
+      hadController = true;
+      return;
+    }
     if (refreshing) return;
     refreshing = true;
     window.location.reload();

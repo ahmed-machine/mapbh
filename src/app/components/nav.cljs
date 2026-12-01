@@ -1,6 +1,5 @@
 (ns app.components.nav
   (:require [app.routes :as routes]
-            [app.events :as events]
             [app.model :as model]
             [app.util.core :refer [rtl-attrs]]
             [re-frame.core :as rf]))
@@ -25,17 +24,20 @@
         classes (cond-> base-classes
                   class (str " " class)
                   (= active-panel key) (str " is-active"))]
-    [:a {:href (routes/url-for route)
+    ;; The map and the catalogue reopen where the visitor left them.
+    [:a {:href (routes/resume-url-for route)
          :class classes}
      label]))
 
 (defn language-switcher
+  "A real link to this page in the other language, so the router records one
+   history entry and the keyboard can reach it."
   [is-arabic]
   [:a.language-toggle
-   {:on-click #(rf/dispatch [::events/set-route-params
-                            {:language (if is-arabic "en" "ar")}])
-    :style {:cursor "pointer"
-            :padding-left "1rem"
+   {:href @(rf/subscribe [::model/switch-language-url])
+    :hrefLang (if is-arabic "en" "ar")
+    :aria-label (if is-arabic "English" "العربية")
+    :style {:padding-left "1rem"
             :padding-right "1rem"
             :background "none"
             :border "none"

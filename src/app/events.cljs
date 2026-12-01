@@ -1,57 +1,66 @@
 (ns app.events
   (:require [re-frame.core :as re-frame]
-             [clojure.string :as str]
-             [app.model :as model]
-             [bidi.bidi :as bidi]))
+            [reagent.core :as reagent]))
 
-(re-frame/reg-event-fx
- ::set-active-panel
- (fn [{:keys [db]} [_ active-panel]]
-   {:db (assoc db :active-panel (keyword active-panel))
-    :scroll-to-top true}))
+(def ^:private language-storage-key "mapbh-lang")
 
-(defn ^:private get-current-panel-from-url
-  "Extract current panel from URL as fallback when active-panel is unreliable"
+(defn stored-language
+  "Language the visitor last used, as \"en\" or \"ar\". Arabic when unknown."
   []
-  (try
-    (let [pathname (-> js/window .-location .-pathname)
-          matched (or (bidi/match-route model/routes pathname)
-                      (when (and (> (count pathname) 1)
-                                 (str/ends-with? pathname "/"))
-                        (bidi/match-route model/routes
-                                          (subs pathname 0 (dec (count pathname))))))]
-      (when matched (:handler matched)))
-    (catch js/Error _
-      :home)))
+  (let [stored (try (.getItem js/localStorage language-storage-key)
+                    (catch js/Error _ nil))]
+    (if (#{"en" "ar"} stored) stored "ar")))
 
-
+;; The single event for every route change: first load, link click, Back and
+;; Forward. The router has already updated the URL by the time this runs, so
+;; the handler only mirrors it into the db.
+;;
+;;   :nav-type  :load | :push | :pop
+;;   :query     parsed query string, as of this navigation
+;;   :search    raw query string ("?a=b" or ""), used to build links
+;;   :scroll-y  position saved for this history entry, when there is one
 (re-frame/reg-event-fx
- ::set-route-params
- (fn [{:keys [db]} [_ rp]]
-   (let [current-panel (or (get-current-panel-from-url)
-                           (:active-panel db)
-                           :home)
-         language (:language rp)
-         new-db (assoc db :language (keyword language) :route-params rp)]
-     (try
-       (let [current-search (-> js/window .-location .-search)
-             new-url (str (bidi/path-for model/routes current-panel :language (keyword language))
-                         (or current-search ""))]
-         {:db new-db
-          :history-push new-url})
-       (catch js/Error _
-         (.warn js/console "Language switch failed:")
-         {:db new-db})))))
+ ::navigated
+ (fn [{:keys [db]} [_ {:keys [panel language query search nav-type scroll-y]}]]
+   (let [language-switch? (and (= nav-type :push)
+                               (= panel (:active-panel db))
+                               (not= language (:language db)))]
+     (cond-> {:db (-> db
+                      (assoc :active-panel panel
+                             :language language
+                             :route-params (assoc query :language (name language))
+                             :search search
+                             :nav-id (inc (:nav-id db 0)))
+                      (assoc-in [:resume panel] search))
+              :remember-language language}
+       ;; Switching language keeps the reader where they were on the page.
+       (not language-switch?)
+       (assoc :scroll-to (if (= nav-type :push) 0 (or scroll-y 0)))))))
 
-;; Effect handler for navigation using History API
-(re-frame/reg-fx
- :history-push
- (fn [url]
-   ;; Just update the URL without triggering navigation
-   (.pushState js/window.history nil "" url)))
+;; A page rewrote its own query string (map moved, catalogue filtered).
+(re-frame/reg-event-db
+ ::query-replaced
+ (fn [db [_ panel search]]
+   (-> db
+       (assoc :search search)
+       (assoc-in [:resume panel] search))))
 
-;; Effect handler to scroll to top of page
 (re-frame/reg-fx
- :scroll-to-top
- (fn [_]
-   (.scrollTo js/window 0 0)))
+ :remember-language
+ (fn [language]
+   (try (.setItem js/localStorage language-storage-key (name language))
+        (catch js/Error _ nil))))
+
+(defn- scroll-when-reachable!
+  "Scroll to y once the page is tall enough to reach it. Pages whose images
+   carry no dimensions keep growing after first render, so retry for a while."
+  [y attempts]
+  (let [max-y (- (.-scrollHeight js/document.documentElement) (.-innerHeight js/window))]
+    (if (or (<= y max-y) (zero? attempts))
+      (.scrollTo js/window 0 y)
+      (js/requestAnimationFrame #(scroll-when-reachable! y (dec attempts))))))
+
+(re-frame/reg-fx
+ :scroll-to
+ (fn [y]
+   (reagent/after-render #(scroll-when-reachable! y 60))))

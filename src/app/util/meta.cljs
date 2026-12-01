@@ -36,6 +36,9 @@
    :description "Explore Bahrain's history through interactive historical maps from the 19th century onwards. Highlighting urban development, land reclamation, green belt, and geographical changes over time."
    :image "https://mapbh.org/img/ogbrand.png"
    :image-alt "mapBH - Digital Map Archive"
+   ;; Same value as the tag in index.html. Set on every page so that leaving
+   ;; the not-found page restores it.
+   :robots "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
    :keywords ["Bahrain historical maps" "historical cartography" "Bahrain geography" "land reclamation" "urban development" "Middle East history" "interactive maps" "GIS Bahrain" "historical research" "Arabian Gulf maps"]})
 
 ;; Static page meta configurations
@@ -71,6 +74,11 @@
          :ar {:title "استكشف"
               :description "استكشف خرائط البحرين التاريخية بشكل تفاعلي. قارن بين الخرائط التاريخية وصور الأقمار الصناعية الحديثة مع إمكانية التحكم في الشفافية والعرض جنباً إلى جنب."
               :keywords ["خرائط تفاعلية" "خرائط تاريخية" "خرائط البحرين" "عارض الخرائط" "رسم الخرائط"]}}
+
+   :not-found {:en {:title "Page not found"
+                    :robots "noindex"}
+               :ar {:title "الصفحة غير موجودة"
+                    :robots "noindex"}}
 
    :article-index {:en {:title "Articles"
                         :description "In-depth articles about Bahrain's history, historical maps, urban development, and cartographic heritage."
@@ -110,7 +118,7 @@
   (let [current-url (get-current-url)
         ;; Merge config with defaults
         meta-config (merge default-meta config)
-        {:keys [title description image image-alt keywords]} meta-config
+        {:keys [title description image image-alt keywords robots]} meta-config
         title (str title " - mapBH")]
 
     ;; Set document title
@@ -135,6 +143,7 @@
 
       ;; Update basic meta tags
       (update-name-meta-tag! "description" description)
+      (update-name-meta-tag! "robots" robots)
       (when keywords
         (update-name-meta-tag! "keywords" (if (string? keywords) keywords (str/join ", " keywords))))
 

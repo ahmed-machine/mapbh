@@ -1,6 +1,12 @@
 (ns app.util.url
   "URL parameter utilities for shareable map links"
-  (:require [app.data :refer [default-map-state]]))
+  (:require [re-frame.core :as rf]
+            [app.data :refer [default-map-state]]))
+
+;; Path and query string the router last saw. A page that rewrites its own
+;; query records the new value here, so the router can tell a real navigation
+;; from a change of #fragment.
+(defonce current-token (atom nil))
 
 ;; Constants
 (def ^:private coordinate-precision 5)
@@ -40,16 +46,23 @@
       {})))
 
 (defn set-query-params!
-  "Update URL query parameters without page reload"
-  [params]
-  (let [search-params (js/URLSearchParams.)]
-    (doseq [[k v] params]
-      (when (some? v)
-        (.set search-params (name k) (str v))))
-    (let [new-url (str (-> js/window .-location .-origin)
-                       (-> js/window .-location .-pathname)
-                       "?" (.toString search-params))]
-      (.replaceState js/window.history nil "" new-url))))
+  "Replace the query string of `panel`'s page without adding a history entry.
+   Does nothing unless that page is the one on screen, so a page that has been
+   left cannot rewrite the URL of the page that replaced it."
+  [panel params]
+  (let [path (.-pathname js/location)]
+    (when (re-matches (re-pattern (str "/(en|ar)/" (name panel) "/?")) path)
+      (let [search-params (js/URLSearchParams.)]
+        (doseq [[k v] params]
+          (when (some? v)
+            (.set search-params (name k) (str v))))
+        (let [query  (.toString search-params)
+              search (if (seq query) (str "?" query) "")]
+          (when (not= search (.-search js/location))
+            ;; Keep history.state: the router stores this entry's key there.
+            (.replaceState js/history (.-state js/history) "" (str path search (.-hash js/location)))
+            (reset! current-token (str path search))
+            (rf/dispatch [:app.events/query-replaced panel search])))))))
 
 (defn parse-coords
   "Parse coordinate string 'lat,lng' to [lat lng]"
@@ -125,17 +138,21 @@
     (= "true" (:flyTo params))))
 
 (defn parse-url-params
-  "Parse URL parameters into map state, with fallbacks to defaults"
+  "Parse URL parameters into map state, with fallbacks to defaults.
+   Position (:lat :lng :zoom) is left out when the URL has no coordinates, so
+   the viewer can choose a view that fits its window."
   [map-data]
   (try
     (let [params (get-query-params)]
       (if (empty? params)
         {}
-        (let [coords (parse-coords (:coords params))
-              [lat lng] (or coords [(:lat default-map-state) (:lng default-map-state)])
-              zoom (or (parse-zoom (:zoom params)) (:zoom default-map-state))
-              map-id (url-decode-map-id (:map params))
+        (let [[lat lng] (parse-coords (:coords params))
+              zoom (when (and lat lng)
+                     (or (parse-zoom (:zoom params)) (:zoom default-map-state)))
+              map-id (:map params)
               selected-layer (or (find-layer-by-map-id map-data map-id)
+                                 ;; Links shared while the id was encoded twice
+                                 (find-layer-by-map-id map-data (url-decode-map-id map-id))
                                  [(:group default-map-state) (:map-id default-map-state)])
               mode (get params :mode (:mode default-map-state))
               base-raw (get params :base (:base default-map-state))
@@ -175,7 +192,8 @@
         truncated-lat (truncate-decimal lat coordinate-precision)
         truncated-lng (truncate-decimal lng coordinate-precision)]
     (cond-> {}
-      map-id (assoc :map (url-encode-map-id map-id))
+      ;; URLSearchParams encodes the value; encoding it here too wrote %2520.
+      map-id (assoc :map map-id)
       (and truncated-lat truncated-lng) (assoc :coords (str truncated-lat "," truncated-lng))
       zoom (assoc :zoom zoom)
       (not= mode (:mode default-map-state)) (assoc :mode mode)
@@ -186,4 +204,4 @@
   "Update browser URL with current map state"
   [state]
   (let [params (serialize-map-state state)]
-    (set-query-params! params)))
+    (set-query-params! :map params)))

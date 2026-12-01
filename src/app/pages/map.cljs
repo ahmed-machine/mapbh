@@ -2,13 +2,33 @@
   (:require [re-frame.core :as rf]
             [reagent.core :as reagent]
             [app.model :as model]
-            [app.data :refer [base-satellite default-map-state maps get-map-text get-grouped-maps get-viewable-maps get-cdn-url]]
+            [app.data :refer [base-satellite default-map-state maps get-map-text get-grouped-maps get-viewable-maps get-cdn-url layer-opts]]
+            [app.routes :as routes]
             [app.util.url :as url]
             [clojure.string :as str]))
 
 ;; Constants
 (def ^:private transparency-mode "transparency")
 (def ^:private side-by-side-mode "side-by-side")
+
+;; How far the map can be dragged, as [[south west] [north east]]. Every map in
+;; the archive sits inside 25.5-26.6 N, 50.2-51.0 E; the area is much larger
+;; than that so that it is always bigger than the window at the lowest zoom.
+;; An area smaller than the window makes Leaflet snap the map back to the
+;; centre on every drag.
+(def ^:private pannable-bounds [[23.5 46.55] [28.6 54.55]])
+(def ^:private min-zoom 9)
+
+;; The main islands, used to choose the opening view.
+(def ^:private bahrain-extent [[25.78 50.36] [26.34 50.84]])
+
+;; Delay before the map state is written to the URL. Long enough to merge the
+;; burst of events from one gesture; browsers also limit how often a page may
+;; rewrite its URL.
+(def ^:private url-update-delay-ms 150)
+
+;; How long taps on the layer list are ignored after it opens.
+(def ^:private ghost-tap-window-ms 400)
 
 ;; Helper function to get map data
 (defn get-map-from-maps
@@ -42,14 +62,16 @@
 
 (defn auto-center-map-from-tilejson
   "Auto-center map using TileJSON data for the selected layer"
-  [map map-id]
+  [state* map map-id]
   (when (and map map-id)
     (-> (fetch-tilejson-center map-id)
         (.then (fn [center]
-                 (.flyTo map
-                         (-> js/L (.latLng (:lat center) (:lng center)))
-                         (:zoom center)
-                         #js {:animate true :duration 1.5})))
+                 ;; The viewer may have been rebuilt or left while this loaded.
+                 (when (identical? map (:map @state*))
+                   (.flyTo map
+                           (-> js/L (.latLng (:lat center) (:lng center)))
+                           (:zoom center)
+                           #js {:animate true :duration 1.5}))))
         (.catch (fn [_])))))
 
 
@@ -63,6 +85,7 @@
                               :source-header "Source"
                               :issuer-header "Issuer"
                               :submitter-header "Submitted by"
+                              :info-page "Full map details"
                               :additional-link "Additional Link"
                               :additional-link-2 "Additional Link 2"
                               :additional-link-3 "Additional Link 3"} details)
@@ -76,6 +99,7 @@
                               :source-header  "المصدر"
                               :issuer-header "الناشر"
                               :submitter-header " مساهمة"
+                              :info-page "صفحة الخريطة"
                               :additional-link "رابط إضافي"
                               :additional-link-2 "رابط إضافي ثاني"
                               :additional-link-3 "رابط إضافي ثالث"} ar-details)
@@ -108,6 +132,11 @@
      (when (:description txt)
        [:p.panel-block.description-text
         (:description txt)])
+     (when selected-map-id
+       [:a {:href (routes/map-info-url (first (:selected @state*)) selected-map-id)}
+        [:div.panel-block.modal-link-block
+         [:span.icon.home [:i.fas.fa-info-circle]]
+         (:info-page txt)]])
      (when (:link-1 details)
        [:a {:href (get-cdn-url (:link-1 details))
             :target "_blank"}
@@ -131,11 +160,15 @@
              (:additional-link-3 txt))]])
      [:p.panel-block.description-text
       [:strong (:notes-header txt)] ": " (:notes txt)]
-     [:a.modal-link {:href (get-cdn-url (:source-link details))}
+     [:a.modal-link {:href (get-cdn-url (:source-link details))
+                     :target "_blank"
+                     :rel "noopener"}
       [:div.panel-block.modal-link-block [:strong (:source-header txt)] ": " (:source txt) " - "
        [:span.icon.home [:i.fas.fa-download]] "(original)"]]
      (when (:issuer txt)
-       [:a {:href (get-cdn-url (:issuer-link txt))}
+       [:a {:href (get-cdn-url (:issuer-link txt))
+            :target "_blank"
+            :rel "noopener"}
         [:div.panel-block.modal-issuer-block
          [:strong (:issuer-header txt)] ": " (str " " (:issuer txt)) " - "
          [:span.icon.home [:i.fas.fa-download]] "(georectified)"]])
@@ -185,9 +218,26 @@
             lat (.-lat center)
             lng (.-lng center)
             current-state (merge @state* {:lat lat :lng lng :zoom zoom})]
-        (url/update-url-from-map-state! current-state))
+        (url/update-url-from-map-state! current-state)
+        ;; Remember what the viewer wrote, to recognise a URL it did not write.
+        (swap! (:rt @state*) assoc :own-search (.-search js/location)))
       (catch js/Error e
         (.warn js/console "Failed to update URL from map state:" e)))))
+
+(defn- schedule-url-update!
+  "Write the map state to the URL shortly. Only one write is ever pending: a
+   later call replaces an earlier one, and nothing is written once the viewer
+   has been left."
+  ([state*] (schedule-url-update! state* url-update-delay-ms))
+  ([state* delay-ms]
+   (let [rt (:rt @state*)]
+     (some-> (:url-timer @rt) js/clearTimeout)
+     (swap! rt assoc :url-timer
+            (js/setTimeout (fn []
+                             (swap! rt assoc :url-timer nil)
+                             (when (:alive? @rt)
+                               (update-url-from-current-state! (:map @state*) state*)))
+                           delay-ms)))))
 
 (defn transparency-slider
   [state* arabic?]
@@ -200,14 +250,10 @@
                               (update-transparency layer (.. e -target -value))
                               (swap! state* assoc :transparency new-transparency)
                               ;; Update URL when transparency changes
-                              (js/setTimeout #(when (:map @state*) (update-url-from-current-state! (:map @state*) state*)) 100)))
+                              (schedule-url-update! state*)))
                :step 1 :min 0 :max 100 :default-value (* transparency 100) :type "range"}])))
 
 
-
-(defn pan-map
-  [lat long zoom map]
-  (when (and zoom lat long) (.flyTo map (-> js/L (.latLng lat long)) zoom #js {:animate false})))
 
 (defn download-button
   [state*]
@@ -256,7 +302,7 @@
                               (swap! state* assoc :selected [gname lname])
                               ;; Auto-center map based on TileJSON if should-auto-center flag is set
                               (when (:should-auto-center @state*)
-                                (auto-center-map-from-tilejson map lname)
+                                (auto-center-map-from-tilejson state* map lname)
                                 ;; Clear the auto-center flag after first use
                                 (swap! state* dissoc :should-auto-center))
                               ;; In side-by-side mode, recreate the control with current layers
@@ -264,6 +310,8 @@
                                 ;; Use setTimeout to let the initial control creation finish first
                                 (js/setTimeout
                                   (fn []
+                                   ;; Skip if the map was rebuilt or left in the meantime
+                                   (when (identical? map (:map @state*))
                                     ;; Remove any existing control
                                     (when-let [existing-sbs (:sbs-control @state*)]
                                       (try
@@ -289,32 +337,97 @@
                                             (let [new-sbs (-> js/L .-control (.sideBySide pinned-base layer-obj) (.addTo map))]
                                               (swap! state* assoc :sbs-control new-sbs)
                                               (.setOpacity pinned-base 1.0)
-                                              (.setOpacity layer-obj 1.0))))))) 100))
+                                              (.setOpacity layer-obj 1.0)))))))) 100))
                               ;; If we have a pinned base in transparency mode, ensure the new overlay appears on top
                               (when (and (get-pinned-layer state*) (= (:mode @state*) transparency-mode))
                                 (.bringToFront layer-obj))
                               ;; Update URL when layer changes
-                              (js/setTimeout #(when map (update-url-from-current-state! map state*)) 100)))))
+                              (schedule-url-update! state*)))))
   (.on map "baselayerchange" (fn [layer]
                                (let [lname (-> layer js->clj (get "name"))]
                                  (when (or (= lname "Terrain") (= lname "Satellite"))
                                    (swap! state* assoc :base (get (js->clj layer) "name"))
                                    ;; Update URL when base layer changes
-                                   (js/setTimeout #(when map (update-url-from-current-state! map state*)) 100)))))
+                                   (schedule-url-update! state*)))))
   ;; Update URL when map is moved or zoomed
-  (.on map "moveend" (fn [] (when map (update-url-from-current-state! map state*))))
+  (.on map "moveend" (fn [] (when (identical? map (:map @state*)) (schedule-url-update! state*))))
   nil)
+
+(defn- zoom-to-fit
+  "Whole zoom level at which `extent` fits the map window, less `pad-x` and
+   `pad-y` pixels. Leaflet's own fitBounds always rounds down, which drops a
+   whole level on a phone a few pixels too narrow; this lets the extent run up
+   to a tenth over, which the padding absorbs. Returns nil if the window has
+   no size yet."
+  [map extent pad-x pad-y]
+  (let [bounds (.latLngBounds js/L (clj->js extent))
+        size   (.getSize map)
+        nw     (.project map (.getNorthWest bounds) min-zoom)
+        se     (.project map (.getSouthEast bounds) min-zoom)
+        scale  (min (/ (- (.-x size) pad-x) (- (.-x se) (.-x nw)))
+                    (/ (- (.-y size) pad-y) (- (.-y se) (.-y nw))))]
+    (when (pos? scale)
+      (let [zoom (.getScaleZoom map scale min-zoom)]
+        (when (js/isFinite zoom)
+          (-> (js/Math.floor (+ zoom 0.15)) (max min-zoom) (min 12)))))))
+
+(defn- opening-view
+  "Where the map starts: the position in `state*` when there is one (from the
+   URL, or carried over a rebuild), otherwise Bahrain fitted to the window."
+  [map state*]
+  (let [{:keys [lat lng zoom]} @state*]
+    (if (and lat lng zoom)
+      {:lat lat :lng lng :zoom zoom}
+      (let [[[south west] [north east]] bahrain-extent]
+        {:lat  (/ (+ south north) 2)
+         :lng  (/ (+ west east) 2)
+         ;; Room for the controls along the top and bottom edges
+         :zoom (or (zoom-to-fit map bahrain-extent 24 120)
+                   (:zoom default-map-state))}))))
+
+(defn- remove-sbs-control!
+  [state*]
+  (when-let [existing-sbs (:sbs-control @state*)]
+    (try
+      (.remove existing-sbs)
+      (catch js/Error _))
+    (swap! state* dissoc :sbs-control)))
+
+(defn- guard-against-ghost-tap!
+  "The layer list opens under the pointer, on the spot where its button was.
+   The tap or click that opened it then lands on whichever option appeared
+   there and switches the base map. Ignore the list for a moment after it
+   opens. Call before the control is added to the map."
+  [control]
+  (let [opened-at (atom 0)
+        expand    (.-_expand control)]
+    (set! (.-_expand control)
+          (fn []
+            (when-not (some-> (.-_container control) .-classList
+                              (.contains "leaflet-control-layers-expanded"))
+              (reset! opened-at (.now js/Date)))
+            (.call expand control)))
+    (fn [container]
+      (.addEventListener
+       container "click"
+       (fn [e]
+         (when (and (< (- (.now js/Date) @opened-at) ghost-tap-window-ms)
+                    (.closest (.-target e) ".leaflet-control-layers-list"))
+           (.preventDefault e)
+           (.stopPropagation e)))
+       ;; Capture phase: before the control's own handlers on each option
+       true))))
 
 (defn init-map
   [state*]
   (let [map (:map @state*)]
     (when map (do (.off map) (.remove map)
-                  (-> js/document (.getElementById "mapid") (aset "innerHTML" "")))))
+                  (some-> js/document (.getElementById "mapid") (aset "innerHTML" "")))))
   (let [standard-base-layers (->> base-satellite
                                       (mapv (fn [[k selected-layer]]
                                               [k (-> js/L (.tileLayer (:url selected-layer) (-> selected-layer :opts clj->js)))]))
                                       (into {}))
-        process-layers (fn [layers] (->> layers (mapv (fn [[k selected-layer]] [k (-> js/L (.tileLayer (:url selected-layer) (-> selected-layer :opts clj->js)))]))
+        process-layers (fn [layers] (->> layers (mapv (fn [[k selected-layer]] [k (-> js/L (.tileLayer (:url selected-layer) (-> selected-layer layer-opts clj->js)))]))
                                          (sort-by first)
                                          (into (sorted-map))))
         overlay-layers ;; Create grouped layers from maps
@@ -328,15 +441,13 @@
                             pinned-name (str "📌 " layer-key " (Pinned)")]
                         (assoc standard-base-layers pinned-name pinned))
                       standard-base-layers)
-        {:keys [zoom lat lng]} @state*
-        ;; Use coordinates from state (which may come from URL params) or defaults
-        init-lat (or lat (:lat default-map-state))
-        init-lng (or lng (:lng default-map-state))
-        init-zoom (or zoom (:zoom default-map-state))
-        map (-> js/L (.map "mapid" (clj->js {:maxBounds (-> js/L (.latLngBounds (-> js/L (.latLng 25.5 50))
-                                                                                (-> js/L (.latLng 26.5 51))))}))
-
-                (.setView #js [init-lat init-lng] init-zoom))
+        map (-> js/L (.map "mapid" (clj->js {:maxBounds pannable-bounds
+                                             ;; A hard edge, not one that springs back
+                                             :maxBoundsViscosity 1.0
+                                             :minZoom min-zoom})))
+        ;; Use coordinates from state (which may come from URL params), or fit Bahrain
+        {:keys [zoom lat lng]} (opening-view map state*)
+        _ (.setView map #js [lat lng] zoom)
         pinned-layer (get-pinned-layer state* overlay-layers)
         base (if pinned-layer
                pinned-layer  ; Use pinned layer as base
@@ -350,18 +461,20 @@
         selected (if (and pinned-layer selected-layer-data (= pinned-layer selected-layer-data))
                    ;; Create new instance of the same layer for overlay
                    (let [layer-config (get-map-from-maps (:selected @state*))]
-                     (-> js/L (.tileLayer (:url layer-config) (-> layer-config :opts clj->js))))
+                     (-> js/L (.tileLayer (:url layer-config) (-> layer-config layer-opts clj->js))))
                    selected-layer-data)
         ]
     ;; Add all layers in control
-    (let [all-exclusive (not (boolean pinned-layer))]
-      (-> js/L .-control (.groupedLayers (clj->js base-layers)
-                                         (clj->js overlay-layers)
-                                         (clj->js {"exclusiveGroups" (keys overlay-layers)
-                                                   "allExclusive" all-exclusive
-                                                   "groupCheckboxes" false
-                                                   "groupsCollapsible" true}))
-          (.addTo map)))
+    (let [all-exclusive (not (boolean pinned-layer))
+          control (-> js/L .-control (.groupedLayers (clj->js base-layers)
+                                                     (clj->js overlay-layers)
+                                                     (clj->js {"exclusiveGroups" (keys overlay-layers)
+                                                               "allExclusive" all-exclusive
+                                                               "groupCheckboxes" false
+                                                               "groupsCollapsible" true})))
+          watch-container! (guard-against-ghost-tap! control)]
+      (.addTo control map)
+      (watch-container! (.getContainer control)))
 
     ;; Add option to locate user
     (-> js/L .-control (.locate (clj->js {:keepCurrentZoomLevel true
@@ -371,9 +484,6 @@
 
      ;; Register handlers to update state with new layer so other components can pull the data
     (when map (base-layer-change map state*))
-
-    ;; Zoom to location (pan-map expects lat lng zoom map)
-    (pan-map init-lat init-lng init-zoom map)
 
     ;; Add base layer first (which could be standard base or pinned layer)
     (when (and map base)
@@ -409,11 +519,7 @@
   [state*]
   (let [_  (swap! state* assoc :transparency 1.0)
         ;; Clean up existing side-by-side control before initializing
-        _ (when-let [existing-sbs (:sbs-control @state*)]
-            (try
-              (.remove existing-sbs)
-              (catch js/Error _))
-            (swap! state* dissoc :sbs-control))
+        _ (remove-sbs-control! state*)
         {:keys [map base selected base-layers]} (init-map state*)
         is-pinned-base (get-pinned-layer state*)
         standard-base (or (-> base-layers (get (:base default-map-state)))
@@ -517,14 +623,12 @@
         ;; Show unpin button if there's a pinned base
         [:button.pin-button.button.is-warning.is-small.is-light.is-outlined
          {:on-click #(do (unpin-base state*)
-                        (js/setTimeout (fn [] (when (:map @state*)
-                                               (update-url-from-current-state! (:map @state*) state*))) 100))}
+                        (schedule-url-update! state*))}
          [:i.fas.fa-unlink]]
         ;; Show pin button if no pinned base and there's a selected layer
         [:button.pin-button.button.is-success.is-small.is-light.is-outlined
          {:on-click #(do (pin-current-as-base state*)
-                        (js/setTimeout (fn [] (when (:map @state*)
-                                               (update-url-from-current-state! (:map @state*) state*))) 100))}
+                        (schedule-url-update! state*))}
          [:i.fas.fa-thumbtack]])
       ;; Return empty div if nothing to show (valid Hiccup)
       [:div])))
@@ -545,18 +649,14 @@
                         (swap! state* assoc :mode side-by-side-mode :transparency 1.0)
                         (sbs-init-map state*)
                         ;; Update URL after mode change
-                        (js/setTimeout #(when (:map @state*) (update-url-from-current-state! (:map @state*) state*)) 200))
+                        (schedule-url-update! state*))
                       (do
                         ;; Clean up side-by-side control when switching to transparency mode
-                        (when-let [existing-sbs (:sbs-control @state*)]
-                          (try
-                            (.remove existing-sbs)
-                            (catch js/Error _))
-                          (swap! state* dissoc :sbs-control))
+                        (remove-sbs-control! state*)
                         (swap! state* assoc :mode transparency-mode :transparency 0.65)
                         (init-map state*)
                         ;; Update URL after mode change
-                        (js/setTimeout #(when (:map @state*) (update-url-from-current-state! (:map @state*) state*)) 200)))))}
+                        (schedule-url-update! state*)))))}
      (if (= mode transparency-mode) (:split txt) (:transparency txt))]))
 
 (defn modal-button
@@ -618,40 +718,109 @@
          [modal-description-content state* arabic?]])]]))
 
 
+(defn- build-map!
+  [state*]
+  (if (= transparency-mode (:mode @state*))
+    (init-map state*)
+    (sbs-init-map state*)))
+
+(defn- adopt-url!
+  "Take the map state from the URL and build the map from it."
+  [state*]
+  (try
+    (let [url-state (url/parse-url-params (get-grouped-maps (get-viewable-maps maps)))]
+      (when (seq url-state)
+        (swap! state* merge url-state)))
+    (catch js/Error e
+      (.warn js/console "Failed to parse URL parameters:" e)))
+  (swap! (:rt @state*) assoc :own-search (.-search js/location))
+  (build-map! state*))
+
+(defn- on-navigation!
+  "A navigation arrived while the viewer was on screen: Back or Forward between
+   two map URLs, or a language switch. Rebuild the map only when the URL is not
+   one the viewer wrote itself."
+  [state*]
+  (let [rt     (:rt @state*)
+        map    (:map @state*)
+        search (.-search js/location)]
+    (when (and map (:alive? @rt) (not= search (:own-search @rt)))
+      (if (str/blank? search)
+        ;; A bare /map URL carries no state: keep the map and describe it in the URL.
+        (schedule-url-update! state* 0)
+        (let [center (.getCenter map)]
+          ;; A URL without coordinates keeps the position on screen.
+          (swap! state* assoc :lat (.-lat center) :lng (.-lng center) :zoom (.getZoom map))
+          (remove-sbs-control! state*)
+          (adopt-url! state*))))))
+
+(defn- destroy-map!
+  "Take the map down when the viewer is left. Its listeners and timers would
+   otherwise keep running against a page that is no longer on screen."
+  [state*]
+  (let [rt (:rt @state*)]
+    (swap! rt assoc :alive? false)
+    (some-> (:url-timer @rt) js/clearTimeout))
+  (remove-sbs-control! state*)
+  (when-let [map (:map @state*)]
+    (try
+      (.off map)
+      (.remove map)
+      (catch js/Error e
+        (.warn js/console "Failed to remove map:" e))))
+  (swap! state* dissoc :map :layers))
+
 (defn historical-map []
-  (let [;; Start with safe defaults, URL parsing will happen in component-did-mount
+  (let [;; Not reactive: lifecycle flags and timers, shared with the map's event handlers.
+        ;;   :alive?     false once the viewer has been left
+        ;;   :url-timer  the pending URL write, if any
+        ;;   :own-search the query string the viewer last read or wrote
+        ;;   :nav-id     the navigation the viewer has already handled
+        rt (atom {:alive? true})
+        ;; Start with safe defaults, URL parsing will happen in component-did-mount.
+        ;; No position here: without one in the URL the map opens fitted to the window.
         initial-state (merge {:show-description? false
                              :morphing? false
-                             :selected [(:group default-map-state) (:map-id default-map-state)]}
-                            (dissoc default-map-state :group :map-id))
+                             :selected [(:group default-map-state) (:map-id default-map-state)]
+                             :rt rt}
+                            (dissoc default-map-state :group :map-id :lat :lng :zoom))
         state* (reagent/atom initial-state)
-        language* (rf/subscribe [::model/language])]
+        language* (rf/subscribe [::model/language])
+        nav-id* (rf/subscribe [::model/nav-id])]
     (reagent/create-class
      {:component-did-mount
       (fn [] ;; Setup Map
         ;; Add map-page class to body to prevent scrolling
         (-> js/document .-body .-classList (.add "map-page"))
+        (swap! rt assoc :nav-id @nav-id*)
 
-        ;; Parse URL parameters and update state safely after component mount
-        (try
-          (let [url-state (url/parse-url-params (get-grouped-maps (get-viewable-maps maps)))]
-            (when (seq url-state)
-              (swap! state* merge url-state)))
-          (catch js/Error e
-            (.warn js/console "Failed to parse URL parameters:" e)))
+        ;; Parse URL parameters and initialize the map. When the page loads
+        ;; Leaflet on demand it exposes window.mapbhMapAssets, which returns a
+        ;; promise; wait for it, and do nothing if the viewer was left meanwhile.
+        (let [start! (fn [] (when (:alive? @rt) (adopt-url! state*)))]
+          (if-let [load-assets (.-mapbhMapAssets js/window)]
+            (.then (load-assets)
+                   (fn [_] (start!))
+                   (fn [e] (.error js/console "Map assets failed to load:" e)))
+            (start!))))
 
-        ;; Initialize map with current state
-        (if (= transparency-mode (:mode @state*))
-          (init-map state*)
-          (sbs-init-map state*)))
+      :component-did-update
+      (fn []
+        (let [nav-id @nav-id*]
+          (when (not= nav-id (:nav-id @rt))
+            (swap! rt assoc :nav-id nav-id)
+            (on-navigation! state*))))
 
       :component-will-unmount
       (fn []
         ;; Remove map-page class from body when leaving map page
-        (-> js/document .-body .-classList (.remove "map-page")))
+        (-> js/document .-body .-classList (.remove "map-page"))
+        (destroy-map! state*))
       :render
       (fn []
-        (let [arabic? (= :ar @language*)]
+        (let [arabic? (= :ar @language*)
+              ;; Re-render on every navigation so component-did-update can compare URLs
+              _ @nav-id*]
           [:div#map-history.map-history-container
            [map-container]
            [modal-button state* arabic?]

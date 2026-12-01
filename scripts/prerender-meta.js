@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 
 /**
- * Pre-render meta tags for article pages (no browser required).
+ * Pre-render meta tags for article pages and the two language home pages
+ * (no browser required).
  *
  * Parses article data directly from ClojureScript source files, then
  * generates per-route HTML files with correct OG/Twitter meta tags
@@ -165,12 +166,13 @@ function parseArticleIndexMeta() {
 
 // ── Meta Config Builder ─────────────────────────────────────────────────
 
-function buildMeta(title, description, keywords, routePath) {
+function buildMeta(title, description, keywords, routePath, lang) {
   var fullTitle = title + ' - mapBH';
   var url = PRODUCTION_ORIGIN + routePath;
   var keywordsStr = Array.isArray(keywords) ? keywords.join(', ') : (keywords || '');
 
   return {
+    lang: lang || 'en',
     title: fullTitle,
     description: description || '',
     keywords: keywordsStr,
@@ -230,11 +232,18 @@ function replaceMeta(html, attr, value, content) {
 function renderHtml(template, meta) {
   var html = template;
 
-  // <title>
-  html = html.replace(
-    /<title>[^<]*<\/title>/,
-    '<title>' + escapeHtml(meta.title) + '</title>'
-  );
+  // <html lang>
+  if (meta.lang) {
+    html = html.replace(/<html lang="[^"]*"/, '<html lang="' + meta.lang + '"');
+  }
+
+  // <title> (kept from the template when the route has none of its own)
+  if (meta.title) {
+    html = html.replace(
+      /<title>[^<]*<\/title>/,
+      '<title>' + escapeHtml(meta.title) + '</title>'
+    );
+  }
 
   // Basic meta tags
   html = replaceMeta(html, 'name', 'description', meta.description);
@@ -283,6 +292,17 @@ function main() {
   // Build all routes to prerender
   var routes = [];
 
+  // Language home pages. Pre-rendering the articles creates public/en/ and
+  // public/ar/; without an index.html of their own the web server answers
+  // /en/ and /ar/ with 403 instead of falling back to the app.
+  ['en', 'ar'].forEach(function (lang) {
+    var url = PRODUCTION_ORIGIN + '/' + lang + '/';
+    routes.push({
+      path: '/' + lang,
+      meta: { lang: lang, ogUrl: url, canonical: url }
+    });
+  });
+
   // Article index pages
   routes.push({
     path: '/en/articles',
@@ -290,7 +310,7 @@ function main() {
   });
   routes.push({
     path: '/ar/articles',
-    meta: buildMeta(indexMeta.ar.title, indexMeta.ar.description, indexMeta.ar.keywords, '/ar/articles/')
+    meta: buildMeta(indexMeta.ar.title, indexMeta.ar.description, indexMeta.ar.keywords, '/ar/articles/', 'ar')
   });
 
   // Individual article pages
@@ -303,7 +323,7 @@ function main() {
     routes.push({
       path: '/ar/articles/' + article.route,
       meta: buildMeta(article.arTitle, article.arDescription, article.arKeywords,
-                       '/ar/articles/' + article.route)
+                       '/ar/articles/' + article.route, 'ar')
     });
   });
 
@@ -314,7 +334,7 @@ function main() {
     fs.mkdirSync(outDir, { recursive: true });
     var outFile = path.join(outDir, 'index.html');
     fs.writeFileSync(outFile, html, 'utf-8');
-    console.log('  ' + route.meta.title + ' -> ' + route.path + '/index.html');
+    console.log('  ' + (route.meta.title || 'Home (' + route.meta.lang + ')') + ' -> ' + route.path + '/index.html');
   });
 
   console.log('\nPre-rendering complete. Generated ' + routes.length + ' files.');

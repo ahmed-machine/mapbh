@@ -101,6 +101,10 @@ body.map-page {
 .leaflet-control-layers-toggle {
     background-image: url(../img/control-icon.png) !important;
     background-repeat: no-repeat !important;
+    /* The icon file is 606px wide. Leaflet only sets a size on high-density
+       screens, so on a standard screen the button showed a blank corner of it. */
+    background-size: 26px 26px !important;
+    background-position: center !important;
     width: 36px;
     height: 36px;
 }
