@@ -44,7 +44,7 @@
     /* Width of the text column on article and other text pages. In rem, not
        ch: ch follows each element's own font size, so headings would get a
        wider column than the text under them. */
-    --reading-width: 50rem;
+    --reading-width: 60rem;
 
     /* Map description dialog */
     --modal-width: min(80vw, 540px);
@@ -497,7 +497,7 @@ iframe.video {
     .image {margin: 2rem 8rem !important;
             text-align: center;}
     .columns .column .image {margin: 0 !important;}
-    .about .content pre {width: fit-content; overflow-x: auto;}
+    .about .content pre {overflow-x: auto;}
     .about .content table {width: fit-content; margin-left: auto; margin-right: auto;}
 }
 
@@ -1101,6 +1101,7 @@ body.map-page .install-button {
 .about .content > h3,
 .about .content > h4,
 .about .content > blockquote,
+.about .content > pre,
 .contribute > p,
 .contribute > ul {
     max-width: var(--reading-width);
