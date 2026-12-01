@@ -90,7 +90,7 @@
   {"Bahrain" "البحرين"
    "Fairey Surveys 1:25k (1977-2007)" "فايري سورڤيز 1:25,000 (1977–2007)"
    "Manama" "المنامة"
-   "Satellite Imagery" "صور الأقمار الصناعية"
+   "Declassified Satellites" "اقمار صناعية سرية"
    "Muharraq" "المحرق"
    "Infrastructure" "البنية التحتية"
    "Gulf" "الخليج"
@@ -1040,7 +1040,7 @@ There are many derivative versions of this map; Europeans first republished it i
                 :description " خريطة البحرين رُسمت عام ١٩٦٣ بمقياس ١:٩٧٥٠٠ باللغتين الإنجليزية والفارسية. تحتوي على ثلاث خرائط داخلية تصور: المنامة والمحرق، وخريطة البحرين بمقياس أصغر، وخريطة إقليمية تصور البحرين. رسم هذه الخريطة عباس سحاب، رسام خرائط معروف بلقب “اب الخرائط الايرانية” وينتمي إلى عائلة رسامي خرائط مشهورة في طهران. تتميز بزخارف جميلة: حدود مكونة من أمواج من الأسماك وحرفّي عامل ومنارة ملونة جميلة في المنامة."}}}
 
    "1967 - Bahrain"
-   {:groups #{"Satellite Imagery" "Bahrain"}
+   {:groups #{"Declassified Satellites"}
     :year 1967
     :url (form-tile-url "1967-Bahrain")
     :scale "1:2,400"
@@ -1823,7 +1823,7 @@ There are many derivative versions of this map; Europeans first republished it i
                             :opacity 0.8})}
 
    "2014 - Satellite Imagery"
-   {:groups #{"Satellite Imagery" "Bahrain"}
+   {:groups #{"Bahrain"}
     :year 2014
     :url (form-tile-url "20141112")
     :scale "1:9,000"
@@ -1842,7 +1842,7 @@ There are many derivative versions of this map; Europeans first republished it i
                             :opacity 1.0})}
 
    "2020 - Satellite Imagery"
-   {:groups #{"Satellite Imagery" "Bahrain"}
+   {:groups #{"Bahrain"}
     :year 2020
     :url (form-tile-url "20201216" ".jpg")
     :scale "1:4,500"
@@ -2517,10 +2517,10 @@ There are many derivative versions of this map; Europeans first republished it i
                 :notes nil
                 :labels nil}}}
 
-   ;; ========== DECLASSIFIED SATELLITE IMAGERY (DS1) ==========
+   ;; ========== DECLASSIFIED SATELLITES ==========
 
    "1965 - Bahrain - July"
-   {:groups #{"Satellite Imagery" "Bahrain"}
+   {:groups #{"Declassified Satellites"}
     :year 1965
     :url (form-tile-url "1965-DS1022-1024DA")
     :source "USGS Declassified Satellite Imagery (Declass-1)"
@@ -2542,7 +2542,7 @@ There are many derivative versions of this map; Europeans first republished it i
                             :opacity 0.7})}
 
    "1968 - Bahrain - August - A"
-   {:groups #{"Satellite Imagery" "Bahrain"}
+   {:groups #{"Declassified Satellites"}
     :year 1968
     :url (form-tile-url "1968-DS1104-1057DA")
     :source "USGS Declassified Satellite Imagery (Declass-1)"
@@ -2563,7 +2563,7 @@ There are many derivative versions of this map; Europeans first republished it i
                             :opacity 0.7})}
 
    "1968 - Bahrain - August - F"
-   {:groups #{"Satellite Imagery" "Bahrain"}
+   {:groups #{"Declassified Satellites"}
     :viewable false
     :year 1968
     :source "USGS Declassified Satellite Imagery (Declass-1)"
@@ -2581,7 +2581,7 @@ There are many derivative versions of this map; Europeans first republished it i
                 :labels nil}}}
 
    "1969 - Bahrain - September"
-   {:groups #{"Satellite Imagery" "Bahrain"}
+   {:groups #{"Declassified Satellites"}
     :viewable false
     :year 1969
     :source "USGS Declassified Satellite Imagery (Declass-1)"
@@ -2599,7 +2599,7 @@ There are many derivative versions of this map; Europeans first republished it i
                 :labels nil}}}
 
    "1976 - Bahrain - August"
-   {:groups #{"Satellite Imagery" "Bahrain"}
+   {:groups #{"Declassified Satellites"}
     :year 1976
     :url (form-tile-url "1976-KH9-DZB1212")
     :source "USGS Declassified Satellite Imagery (Declass-2)"
@@ -2620,7 +2620,7 @@ There are many derivative versions of this map; Europeans first republished it i
                             :opacity 0.7})}
 
    "1977 - Bahrain - August"
-   {:groups #{"Satellite Imagery" "Bahrain"}
+   {:groups #{"Declassified Satellites"}
     :viewable false
     :year 1977
     :source "USGS Declassified Satellite Imagery (Declass-3)"
@@ -2640,7 +2640,7 @@ There are many derivative versions of this map; Europeans first republished it i
                 :labels nil}}}
 
    "1978 - Bahrain - May"
-   {:groups #{"Satellite Imagery" "Bahrain"}
+   {:groups #{"Declassified Satellites"}
     :viewable false
     :year 1978
     :source "USGS Declassified Satellite Imagery (Declass-3)"
@@ -2660,7 +2660,7 @@ There are many derivative versions of this map; Europeans first republished it i
                 :labels nil}}}
 
    "1980 - Bahrain - October"
-   {:groups #{"Satellite Imagery" "Bahrain"}
+   {:groups #{"Declassified Satellites"}
     :viewable false
     :year 1980
     :source "USGS Declassified Satellite Imagery (Declass-3)"
@@ -2680,7 +2680,7 @@ There are many derivative versions of this map; Europeans first republished it i
                 :labels nil}}}
 
    "1981 - Bahrain - March - A"
-   {:groups #{"Satellite Imagery" "Bahrain"}
+   {:groups #{"Declassified Satellites"}
     :viewable false
     :year 1981
     :source "USGS Declassified Satellite Imagery (Declass-3)"
@@ -2700,7 +2700,7 @@ There are many derivative versions of this map; Europeans first republished it i
                 :labels nil}}}
 
    "1981 - Bahrain - March - F"
-   {:groups #{"Satellite Imagery" "Bahrain"}
+   {:groups #{"Declassified Satellites"}
     :viewable false
     :year 1981
     :source "USGS Declassified Satellite Imagery (Declass-3)"
@@ -2720,7 +2720,7 @@ There are many derivative versions of this map; Europeans first republished it i
                 :labels nil}}}
 
    "1982 - Bahrain - May"
-   {:groups #{"Satellite Imagery" "Bahrain"}
+   {:groups #{"Declassified Satellites"}
     :viewable false
     :year 1982
     :source "USGS Declassified Satellite Imagery (Declass-3)"
@@ -2740,7 +2740,7 @@ There are many derivative versions of this map; Europeans first republished it i
                 :labels nil}}}
 
    "1982 - Bahrain"
-   {:groups #{"Satellite Imagery" "Bahrain"}
+   {:groups #{"Declassified Satellites"}
     :year 1982
     :url (form-tile-url "1982-D3C1217")
     :source "USGS Declassified Satellite Imagery (Declass-3)"
