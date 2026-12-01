@@ -1,5 +1,14 @@
 (ns app.pages.articles.posts.processing-pipeline
-  (:require [re-frame.core :as rf]))
+  (:require [re-frame.core :as rf]
+            [app.pages.articles.util :refer [img-attrs]]
+            [app.util.core :refer [thumbnail-attrs]]))
+
+(defn- map-image
+  "A map thumbnail from the CDN, in its smaller WebP copy where one exists."
+  [png-url sizes attrs]
+  [:img (merge (thumbnail-attrs png-url sizes #(set! (.. % -style -display) "none"))
+               {:loading "lazy"}
+               attrs)])
 
 (defn en []
   [:div.container.about
@@ -10,12 +19,14 @@
      {}
      "This guide walks through the process of taking a historical map — often a scanned image from a library or archive — and transforming it into a georeferenced, web-ready map overlay that can be compared interactively with modern satellite imagery. It assumes comfort with the command line but no prior experience with geospatial tools." " Techniques described here were developed while building " [:a {:href "https://www.mapbh.org"} "mapBH"] ". Every map on the site passed through some version of this pipeline."]
     [:div {:style {:display :flex :justify-content :center :gap "1rem" :margin "1.5rem 0"}}
-     [:img {:src "https://cdn.mapbh.org/thumbnails/1976.50k.Bahrain%20Geomorphology%20and%20superficial%20materials-source-scan.png"
-            :alt "1976 Bahrain Geomorphology and Superficial Materials"
-            :style {:max-height "600px" :object-fit :contain}}]
-     [:img {:src "https://cdn.mapbh.org/thumbnails/1976.50k.Bahrain%20Geology-source-scan.png"
-            :alt "1976 Bahrain Geology"
-            :style {:max-height "600px" :object-fit :contain}}]]
+     [map-image "https://cdn.mapbh.org/thumbnails/1976.50k.Bahrain%20Geomorphology%20and%20superficial%20materials-source-scan.png"
+      "(max-width: 1008px) 50vw, 480px"
+      {:alt "1976 Bahrain Geomorphology and Superficial Materials"
+       :style {:max-height "600px" :object-fit :contain}}]
+     [map-image "https://cdn.mapbh.org/thumbnails/1976.50k.Bahrain%20Geology-source-scan.png"
+      "(max-width: 1008px) 50vw, 480px"
+      {:alt "1976 Bahrain Geology"
+       :style {:max-height "600px" :object-fit :contain}}]]
 
     [:h2 {} "Prerequisites"]
     [:p {} "You will need the following tools installed:"]
@@ -31,9 +42,10 @@
 
     [:h3 {} [:strong "Step 1: "] [:span {:style {:font-weight :normal}} "get the map"]]
     [:div {:style {:display :flex :justify-content :center :margin "1.5rem 0"}}
-     [:img {:src "https://cdn.mapbh.org/thumbnails/1977_ManamaMuharraq_USSRMap.png"
-            :alt "1977 USSR Military Map of Manama and Muharraq"
-            :style {:max-height "600px" :object-fit :contain}}]]
+     [map-image "https://cdn.mapbh.org/thumbnails/1977_ManamaMuharraq_USSRMap.png"
+      "(max-width: 1008px) 100vw, 960px"
+      {:alt "1977 USSR Military Map of Manama and Muharraq"
+       :style {:max-height "600px" :object-fit :contain}}]]
     [:p
      {}
      "Maps have a certain way of showing up in your life. When I launched mapBH, I only had six maps on hand. Today, I have hundreds of maps. I've found some online, I've found some on dusty library shelves. I've found them in Canada, I've found them in France. Many have come from you, the reader, who have gracefully shared your scans or documents with me. If the data exists digitally somewhere, there's a method for you to scrape it."]
@@ -51,15 +63,20 @@
      {}
      "Most maps of Bahrain in the 20th century are reasonably accurate and provide sufficient projection information for us to automate the process and minimise inaccuracies. Examine the map's margins carefully, most include:"]
     [:div {:style {:display :flex :justify-content :center :gap "1rem" :margin "1.5rem 0" :flex-wrap :wrap}}
-     [:img {:src "/img/posts/processing-pipeline/map-grid-data.png"
-            :alt "Map margin showing grid data: Universal Transverse Mercator Zone 39, International spheroid, Ain Al Abd datum"
-            :style {:max-height "200px" :object-fit :contain}}]
-     [:img {:src "/img/posts/processing-pipeline/map-corner-top-left.png"
-            :alt "Top-left corner of a map showing UTM coordinates: 452000E, 2908000N"
-            :style {:max-height "200px" :object-fit :contain}}]
-     [:img {:src "/img/posts/processing-pipeline/map-corner-bottom-right.png"
-            :alt "Bottom-right corner of a map showing UTM coordinates: 468000E, 2893000N"
-            :style {:max-height "200px" :object-fit :contain}}]]
+     ;; No size attributes on these three: the browser would then draw each box
+     ;; at the image's full width and letterbox the picture inside it.
+     [:img (img-attrs "/img/posts/processing-pipeline/map-grid-data.png"
+                      {:width nil :height nil :sizes "340px"
+                       :alt "Map margin showing grid data: Universal Transverse Mercator Zone 39, International spheroid, Ain Al Abd datum"
+                       :style {:max-height "200px" :object-fit :contain}})]
+     [:img (img-attrs "/img/posts/processing-pipeline/map-corner-top-left.png"
+                      {:width nil :height nil :sizes "340px"
+                       :alt "Top-left corner of a map showing UTM coordinates: 452000E, 2908000N"
+                       :style {:max-height "200px" :object-fit :contain}})]
+     [:img (img-attrs "/img/posts/processing-pipeline/map-corner-bottom-right.png"
+                      {:width nil :height nil :sizes "340px"
+                       :alt "Bottom-right corner of a map showing UTM coordinates: 468000E, 2893000N"
+                       :style {:max-height "200px" :object-fit :contain}})]]
     [:ul
      [:li [:strong "Corner coordinates"] " — latitude/longitude or UTM easting/northing for the map boundaries"]
      [:li [:strong "Projection information"] " — the coordinate reference system (CRS) the map was drawn in (e.g. Universal Transverse Mercator Zone 39)"]
@@ -191,8 +208,9 @@
      {}
      "This example walks through processing a map of Manama from the 1977 Bahrain 1:25,000 series, which uses a UTM Zone 39 projection with the Ain El Abd datum."]
     [:figure.image {:style {:text-align :center}}
-     [:img {:src "https://cdn.mapbh.org/thumbnails/1977.Manama.1.original.png"
-            :alt "1977 Manama 1:25,000 source map"}]]
+     [map-image "https://cdn.mapbh.org/thumbnails/1977.Manama.1.original.png"
+      "(max-width: 1008px) calc(100vw - 3rem), 960px"
+      {:alt "1977 Manama 1:25,000 source map"}]]
 
     [:p {} [:strong "1. Acquire and prepare the image"]]
     [:p
@@ -222,8 +240,8 @@
      {}
      "The output file " [:code "final_manama.tif"] " is correctly positioned and projected. It can be loaded in any GIS software, converted to MBTiles for a tile server, or explored locally."]
     [:figure.image {:style {:text-align :center}}
-     [:img {:src "/img/posts/processing-pipeline/manama-1977-result.png"
-            :alt "1977 Manama georeferenced result overlaid on satellite imagery"}]]
+     [:img (img-attrs "/img/posts/processing-pipeline/manama-1977-result.png"
+                      {:alt "1977 Manama georeferenced result overlaid on satellite imagery"})]]
 
     [:h2 {} "The world is your oyster"]
     [:p

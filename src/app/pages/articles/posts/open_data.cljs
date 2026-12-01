@@ -1,12 +1,12 @@
 (ns app.pages.articles.posts.open-data
-  (:require [app.pages.articles.util :refer [image]]
+  (:require [app.pages.articles.util :refer [image img-attrs]]
             [re-frame.core :as rf]))
 
 (defn linked-image
   [src alt caption-text caption-href]
   [:figure.image
    {:style {:text-align :center}}
-   [:a {:href src} [:img {:alt alt :src src}]]
+   [:a {:href src} [:img (img-attrs src {:alt alt})]]
    [:figcaption [:a {:href caption-href} caption-text]]])
 
 (defn en []
@@ -71,9 +71,10 @@
     [:figure.image
      {:style {:text-align :center}}
      [:a {:href "/img/posts/open-data/1960-lawzi-RAF.jpg"}
-      [:img {:alt "RAF aerial photograph of Al Lawzi, Hamad Town, 1960"
-             :src "/img/posts/open-data/1960-lawzi-RAF.jpg"
-             :style {:max-width "60%" :margin "0 auto"}}]]
+      [:img (img-attrs "/img/posts/open-data/1960-lawzi-RAF.jpg"
+                       {:alt "RAF aerial photograph of Al Lawzi, Hamad Town, 1960"
+                        :sizes "(max-width: 1008px) 60vw, 576px"
+                        :style {:max-width "60%" :margin "0 auto"}})]]
      [:figcaption [:a {:href "https://airphotofinder.ncap.org/image/1646340"} "RAF aerial photograph of Al Lawzi, Hamad Town, 1960 \u2014 NCAP"]]]
 
     [:p

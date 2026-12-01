@@ -16,6 +16,24 @@ get_map_id() {
 }
 
 
+# Write the WebP copies the map-info page asks for first, beside a PNG
+# thumbnail: <name>.png.w600.webp and <name>.png.w1200.webp. Existing copies
+# newer than the PNG are kept.
+make_webp_copies() {
+    local png="$1" width out
+    for width in 600 1200; do
+        out="$png.w$width.webp"
+        if [[ -f "$out" && "$out" -nt "$png" ]]; then
+            continue
+        fi
+        if convert "$png" -resize "${width}x>" -strip -quality 80 -define webp:method=6 "$out" 2>/dev/null; then
+            echo "  ✓ $(basename "$out")"
+        else
+            echo "  ✗ Failed to write $(basename "$out") (does ImageMagick have WebP support?)"
+        fi
+    done
+}
+
 # Create temporary files to track processed map IDs
 TEMP_DIR="/tmp/thumbnails_$$"
 mkdir -p "$TEMP_DIR"
@@ -76,7 +94,20 @@ done
 # Cleanup
 rm -rf "$TEMP_DIR"
 
+# WebP copies for every PNG thumbnail, including ones made earlier. To add
+# copies for thumbnails that are already on the CDN, download them first:
+#   rclone copy mapbh:mapbh/thumbnails public/thumbnails --include "*.png"
+#   ./scripts/generate-thumbnails.sh
+#   rclone copy public/thumbnails mapbh:mapbh/thumbnails --include "*.webp"
+echo ""
+echo "=== WebP copies ==="
+for png in "$THUMBNAILS_DIR"/*.png; do
+    [[ -f "$png" ]] || continue
+    make_webp_copies "$png"
+done
+
 echo ""
 echo "=== Thumbnail generation complete ==="
 echo "Thumbnails saved to: $THUMBNAILS_DIR"
 echo "Total thumbnails: $(find "$THUMBNAILS_DIR" -name "*.png" | wc -l)"
+echo "WebP copies: $(find "$THUMBNAILS_DIR" -name "*.webp" | wc -l)"

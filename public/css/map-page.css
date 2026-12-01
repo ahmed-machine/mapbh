@@ -237,3 +237,14 @@ body.map-page {
 .modal-button.arabic.large-font {
     font-size: 105%;
 }
+
+/* Shown in place of the map when Leaflet could not be downloaded */
+.map-load-failed {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(90%, 28rem);
+    text-align: center;
+    z-index: 500;
+}

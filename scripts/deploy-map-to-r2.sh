@@ -18,6 +18,24 @@ R2_REMOTE="mapbh:mapbh"
 echo "=== Deploying maps to R2 CDN ==="
 echo ""
 
+# Write the WebP copies the map-info page asks for first, beside a PNG
+# thumbnail: <name>.png.w600.webp and <name>.png.w1200.webp. Existing copies
+# newer than the PNG are kept.
+make_webp_copies() {
+    local png="$1" width out
+    for width in 600 1200; do
+        out="$png.w$width.webp"
+        if [[ -f "$out" && "$out" -nt "$png" ]]; then
+            continue
+        fi
+        if convert "$png" -resize "${width}x>" -strip -quality 80 -define webp:method=6 "$out" 2>/dev/null; then
+            echo "  ✓ $(basename "$out")"
+        else
+            echo "  ✗ Failed to write $(basename "$out") (does ImageMagick have WebP support?)"
+        fi
+    done
+}
+
 # Create thumbnails directory if it doesn't exist
 mkdir -p "$THUMBNAILS_DIR"
 
@@ -50,6 +68,9 @@ for map_file in "$@"; do
         fi
     fi
 
+    # Step 1b: WebP copies of the thumbnail (the map-info page uses these first)
+    make_webp_copies "$thumbnail_path"
+
     # Step 2: Upload source file to R2
     echo "  → Uploading source file to R2..."
     if rclone copy --s3-no-check-bucket "$map_file" "$R2_REMOTE/" --progress; then
@@ -67,6 +88,14 @@ for map_file in "$@"; do
         echo "  ✗ Failed to upload thumbnail"
         continue
     fi
+    for webp in "$thumbnail_path".w*.webp; do
+        [[ -f "$webp" ]] || continue
+        if rclone copy --s3-no-check-bucket "$webp" "$R2_REMOTE/thumbnails/" --progress; then
+            echo "  ✓ Uploaded: $(basename "$webp")"
+        else
+            echo "  ✗ Failed to upload $(basename "$webp")"
+        fi
+    done
 
     echo "  ✓ Successfully deployed: $filename"
     echo ""
@@ -81,3 +110,4 @@ echo "3. Deploy code to production"
 echo ""
 echo "Note: Source files are served from https://cdn.mapbh.org/"
 echo "      Thumbnails are served from https://cdn.mapbh.org/thumbnails/"
+echo "      (each as <name>.png, <name>.png.w600.webp and <name>.png.w1200.webp)"

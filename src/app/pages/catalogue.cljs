@@ -42,7 +42,7 @@
              :issuer "Issuer"
              :needs-processing "Needs Processing"}}))
 
-(defn generate-json-ld
+(defn- generate-json-ld*
   "Generate JSON-LD structured data for the map catalogue dataset. Primarily used for SEO indexing."
   [language all-data]
   (let [arabic? (= language :ar)
@@ -108,6 +108,10 @@
     ;; Return as JSON string for script tag
     (js/JSON.stringify (clj->js dataset) nil 2)))
 
+;; The map data never changes while the page is open, so this is built once
+;; per language rather than on every keystroke in the search box.
+(def generate-json-ld (memoize generate-json-ld*))
+
 (defn safe-parse-int
   "Safely parse integer with radix, returning nil if invalid"
   [s]
@@ -115,7 +119,7 @@
     (let [parsed (js/parseInt s 10)]
       (when-not (js/isNaN parsed) parsed))))
 
-(defn flatten-map-data
+(defn- flatten-map-data*
   "Convert map data structure to flat list for table display"
   [language]
   (for [[map-id map-info] maps]
@@ -140,6 +144,9 @@
        :has-notes (not (str/blank? notes))
        :has-english true
        :has-arabic (not (str/blank? (get-map-text map-info :ar :title)))})))
+
+;; Built once per language; a vector, so the memoised value is fully realised.
+(def flatten-map-data (memoize (comp vec flatten-map-data*)))
 
 (defn clean-and-parse-number
   "Clean comma-separated number and parse safely"
@@ -313,6 +320,10 @@
                  (and sort-dir (not= sort-dir :asc)) (assoc :dir (name sort-dir)))]
     (url/set-query-params! :catalogue params)))
 
+(def ^:private search-url-delay-ms
+  "Pause in typing before the search is written to the URL."
+  300)
+
 (defn catalogue
   []
   (let [language* (rf/subscribe [::model/language])
@@ -321,18 +332,34 @@
         selected-group-filter (r/atom (:group initial-params))
         sort-state (r/atom {:sort-key (:sort initial-params)
                            :sort-dir (:dir initial-params)})
-        ]
-    (fn []
+        url-timer (atom nil)
+        update-url-fn (fn []
+                        (some-> @url-timer js/clearTimeout)
+                        (reset! url-timer nil)
+                        (update-catalogue-url!
+                         @search-term
+                         @selected-group-filter
+                         (:sort-key @sort-state)
+                         (:sort-dir @sort-state)))
+        ;; Typing writes the URL once the visitor pauses, not on every key.
+        ;; Leaving the box writes it at once, so a link clicked straight
+        ;; after typing still leaves the search in this page's history entry.
+        update-url-soon-fn (fn []
+                             (some-> @url-timer js/clearTimeout)
+                             (reset! url-timer (js/setTimeout update-url-fn search-url-delay-ms)))
+        flush-url-fn (fn []
+                       (when @url-timer (update-url-fn)))]
+    (r/create-class
+     {;; A write still pending when the page is left would land on whichever
+      ;; catalogue entry comes next (Back from one search to another).
+      :component-will-unmount (fn []
+                                (some-> @url-timer js/clearTimeout)
+                                (reset! url-timer nil))
+      :reagent-render
+      (fn []
       (let [language @language*
             arabic? (= language :ar)
             txt (text arabic?)
-            update-url-fn (fn []
-                            (update-catalogue-url!
-                             @search-term
-                             @selected-group-filter
-                             (:sort-key @sort-state)
-                             (:sort-dir @sort-state)
-))
             all-data (flatten-map-data language)
             group-filtered-data (group-filter @selected-group-filter all-data)
             filtered-data (search-filter @search-term group-filtered-data)
@@ -355,7 +382,8 @@
               :value @search-term
               :on-change #(do
                            (reset! search-term (-> % .-target .-value))
-                           (update-url-fn))}]
+                           (update-url-soon-fn))
+              :on-blur flush-url-fn}]
             [:span.icon (if arabic? {:class "is-right"} {:class "is-left"})
              [:i.fas.fa-search]]]]
 
@@ -394,4 +422,4 @@
                [:div.tags.has-addons
                 [:span.tag.is-small (get-in txt [:page :sort-by])]
                 [:span.tag.is-info.is-small (name (:sort-key @sort-state))]]]]]]]
-          [catalogue-table filtered-data sort-state language selected-group-filter update-url-fn]]))))
+          [catalogue-table filtered-data sort-state language selected-group-filter update-url-fn]]))})))

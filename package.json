@@ -6,13 +6,13 @@
     "sc": "shadow-cljs",
     "server": "shadow-cljs stop && shadow-cljs start",
     "start": "shadow-cljs watch app",
-    "build": "yarn clean && ./scripts/inject-sw-version.sh && shadow-cljs release app",
+    "build": "npm run clean && shadow-cljs release release && ./scripts/inject-sw-version.sh && node scripts/prerender-meta.js",
     "test": "shadow-cljs compile test && node out/test.js",
     "test:watch": "shadow-cljs watch test --config-merge \"{:autorun true}\"",
     "report": "shadow-cljs run shadow.cljs.build-report app report.html",
     "lint": "clj-kondo --lint src",
     "format": "zprint-clj --hang -i \"./src/**/*.{clj,cljs,cljc,edn}\" -o ./ && zprint-clj -i \"./*.edn\" -o ./",
-    "clean": "rimraf public/js"
+    "clean": "rimraf public/js/main.js public/js/main.js.map public/js/manifest.edn public/js/cljs-runtime"
   },
   "devDependencies": {
     "@testing-library/dom": "^6.11.0",

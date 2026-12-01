@@ -3,7 +3,7 @@
             [app.data :refer [get-thumbnail-path get-collection-thumbnail-paths maps get-map-text get-cdn-url]]
             [app.routes :as routes]
             [app.model :as model]
-            [app.util.core :refer [rtl-attrs icon-margin]]
+            [app.util.core :refer [rtl-attrs icon-margin thumbnail-attrs]]
             [clojure.string :as str]
             [app.util.meta :as meta]))
 
@@ -199,24 +199,27 @@
           (for [thumb-path collection-thumbnails]
             [:div.column.is-one-third {:key thumb-path}
              [:figure.image
-              [:img {:src thumb-path
-                     :alt (:title map-info)
-                     :style {:width "100%"
-                             :height "auto"
-                             :border "1px solid #ddd"
-                             :border-radius "4px"
-                             :box-shadow "0 2px 4px rgba(0,0,0,0.1)"}
-                     :on-error "this.style.display='none'"}]]])]
+              [:img (merge (thumbnail-attrs thumb-path
+                                            "(max-width: 768px) 100vw, 33vw"
+                                            #(set! (.. % -style -display) "none"))
+                           {:alt (:title map-info)
+                            :loading "lazy"
+                            :style {:width "100%"
+                                    :height "auto"
+                                    :border "1px solid #ddd"
+                                    :border-radius "4px"
+                                    :box-shadow "0 2px 4px rgba(0,0,0,0.1)"}})]]])]
          ;; Single map: display one thumbnail
          [:figure.image
-          [:img {:src single-thumbnail
-                 :alt (:title map-info)
-                 :style {:max-width "600px"
-                         :height "auto"
-                         :border "1px solid #ddd"
-                         :border-radius "4px"
-                         :box-shadow "0 2px 4px rgba(0,0,0,0.1)"}
-                 :on-error "this.parentElement.parentElement.style.display='none'"}]])
+          [:img (merge (thumbnail-attrs single-thumbnail
+                                        "(max-width: 640px) 100vw, 600px"
+                                        #(set! (.. % -parentElement -parentElement -style -display) "none"))
+                       {:alt (:title map-info)
+                        :style {:max-width "600px"
+                                :height "auto"
+                                :border "1px solid #ddd"
+                                :border-radius "4px"
+                                :box-shadow "0 2px 4px rgba(0,0,0,0.1)"}})]])
 
        ;; Hidden structured data elements
        [:div {:style {:display "none"}}

@@ -801,7 +801,10 @@
           (if-let [load-assets (.-mapbhMapAssets js/window)]
             (.then (load-assets)
                    (fn [_] (start!))
-                   (fn [e] (.error js/console "Map assets failed to load:" e)))
+                   (fn [e]
+                     (.error js/console "Map assets failed to load:" e)
+                     (when (:alive? @rt)
+                       (swap! state* assoc :load-failed? true))))
             (start!))))
 
       :component-did-update
@@ -823,6 +826,14 @@
               _ @nav-id*]
           [:div#map-history.map-history-container
            [map-container]
+           (when (:load-failed? @state*)
+             [:div.notification.is-light.map-load-failed (when arabic? {:lang "ar" :dir "rtl"})
+              (if arabic?
+                "تعذّر تحميل الخريطة. تحقق من اتصالك بالإنترنت ثم "
+                "The map could not be loaded. Check your connection and ")
+              [:a {:href (.-href js/location) :data-pushy-ignore "true"}
+               (if arabic? "أعد تحميل الصفحة" "reload the page")]
+              "."])
            [modal-button state* arabic?]
            [switch-mode state* arabic?]
            [pin-button state* arabic?]

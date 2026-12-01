@@ -45,7 +45,6 @@
 
     <!-- Favicons -->
     <link rel="icon" type="image/png" href="/icons/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
     <link rel="shortcut icon" href="/icons/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
 
@@ -139,25 +138,72 @@
 
     <!-- Cloudflare Web Analytics -->
     <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "703452750a5d4facb9914c1fbbe5fc46"}'></script>
-    <!-- Critical CSS first -->
-    <link rel="stylesheet" href="/css/bulma.min.css" type="text/css">
-    <link rel="stylesheet" href="/css/style.css" type="text/css">
-    <link rel="stylesheet" href="/fonts/fonts.css" type="text/css">
-    <link rel="stylesheet" href="/css/map-page.css" type="text/css">
-    <link rel="stylesheet" href="/css/modal-animation.css" type="text/css">
+    <!--
+      The "?v=" value on the URLs below is a placeholder. On deploy,
+      scripts/inject-sw-version.sh replaces it with the build version, so a new
+      build is fetched under new URLs and never mixed with files cached from
+      the previous one.
+    -->
 
-    <!-- Preload main JS -->
-    <link rel="modulepreload" href="/js/main.js">
+    <!-- Styles every page needs. icons.css must come after style.css. -->
+    <link rel="stylesheet" href="/css/bulma.min.css?v=BUILD_TIMESTAMP" type="text/css">
+    <link rel="stylesheet" href="/css/style.css?v=BUILD_TIMESTAMP" type="text/css">
+    <link rel="stylesheet" href="/fonts/fonts.css?v=BUILD_TIMESTAMP" type="text/css">
+    <link rel="stylesheet" href="/css/icons.css?v=BUILD_TIMESTAMP" type="text/css">
+    <link rel="stylesheet" href="/css/map-page.css?v=BUILD_TIMESTAMP" type="text/css">
+    <link rel="stylesheet" href="/css/modal-animation.css?v=BUILD_TIMESTAMP" type="text/css">
 
-    <!-- Load CSS synchronously to avoid styling issues -->
-    <link rel="stylesheet" href="/css/leaflet.css" type="text/css">
-    <link rel="stylesheet" href="/css/slider.css" type="text/css">
-    <link rel="stylesheet" href="/css/leaflet.groupedlayercontrol.css" type="text/css">
-    <link rel="stylesheet" href="/css/Control.Geocoder.css" type="text/css">
-    <link rel="stylesheet" href="/css/L.Control.Locate.min.css" type="text/css">
+    <!--
+      Leaflet, its plugins and their stylesheets are only needed by the map
+      viewer, so they are not loaded with every page. window.mapbhMapAssets()
+      loads them once and returns a promise; the viewer waits for it. When the
+      page being opened is the viewer, loading starts here, alongside the app.
+      The files download in parallel and the scripts run in the order listed.
+    -->
+    <script>
+      window.mapbhMapAssets = (function () {
+        var pending;
+        var version = '?v=BUILD_TIMESTAMP';
+        var styles = [
+          '/css/leaflet.css',
+          '/css/slider.css',
+          '/css/leaflet.groupedlayercontrol.css',
+          '/css/L.Control.Locate.min.css'
+        ];
+        var scripts = [
+          '/js/leaflet.js',
+          '/js/leaflet-side-by-side.js',
+          '/js/leaflet.groupedlayercontrol.js',
+          '/js/L.Control.Locate.min.js',
+          '/js/LeafletExport.js'
+        ];
+        function add(tag, attrs) {
+          return new Promise(function (resolve, reject) {
+            var el = document.createElement(tag);
+            for (var key in attrs) el[key] = attrs[key];
+            el.onload = resolve;
+            el.onerror = function () { reject(new Error('Could not load ' + (attrs.src || attrs.href))); };
+            document.head.appendChild(el);
+          });
+        }
+        return function () {
+          if (!pending) {
+            pending = Promise.all(
+              styles.map(function (href) { return add('link', { rel: 'stylesheet', href: href + version }); })
+                .concat(scripts.map(function (src) { return add('script', { src: src + version, async: false }); }))
+            ).catch(function (error) {
+              pending = null; // let the next call try again
+              throw error;
+            });
+          }
+          return pending;
+        };
+      })();
+      if (/^\/(en|ar)\/map\/?$/.test(location.pathname)) window.mapbhMapAssets();
+    </script>
 
-    <!-- Font Awesome - load asynchronously -->
-    <script async src="/js/669ffff4fe.js" crossorigin="anonymous"></script>
+    <!-- The app. "defer": downloads while the page is parsed, runs once it is. -->
+    <script defer src="/js/main.js?v=BUILD_TIMESTAMP"></script>
 
     <!-- Additional SEO and Performance Meta Tags -->
     <meta name="theme-color" content="#3273dc">
@@ -236,40 +282,7 @@
     <footer role="contentinfo">
       <!-- Footer content will be inserted here by React/ClojureScript -->
     </footer>
-    <!-- Preload critical Leaflet library -->
-    <link rel="preload" href="/js/leaflet.js" as="script">
-    <script src="/js/leaflet.js" type="text/javascript"></script>
-
-    <!-- Load scripts that depend on Leaflet synchronously but after Leaflet -->
-    <script src="/js/leaflet-side-by-side.js" type="text/javascript"></script>
-    <script src="/js/leaflet.groupedlayercontrol.js" type="text/javascript"></script>
-    <script src="/js/Control.Geocoder.js" type="text/javascript"></script>
-    <script src="/js/L.Control.Locate.min.js" charset="utf-8" type="text/javascript"></script>
-
-    <!-- Load independent scripts asynchronously -->
-    <script async src="/js/dom-to-image.min.js" type="text/javascript"></script>
-    <script async src="/js/LeafletExport.js" type="text/javascript"></script>
-
     <!-- Service Worker Registration -->
-    <script async src="/js/sw-registration.js"></script>
-
-    <!-- Load main JS after page loads -->
-    <script>
-      window.addEventListener('load', function(){
-        var scriptElement = document.createElement('script');
-        scriptElement.type = 'text/javascript';
-        scriptElement.src = "/js/main.js";
-        document.head.appendChild(scriptElement);
-      });
-    </script>
-
-    <!-- Noscript fallback for CSS -->
-    <noscript>
-      <link rel="stylesheet" href="/css/leaflet.css">
-      <link rel="stylesheet" href="/css/slider.css">
-      <link rel="stylesheet" href="/css/leaflet.groupedlayercontrol.css">
-      <link rel="stylesheet" href="/css/Control.Geocoder.css">
-      <link rel="stylesheet" href="/css/L.Control.Locate.min.css">
-    </noscript>
+    <script async src="/js/sw-registration.js?v=BUILD_TIMESTAMP"></script>
   </body>
 </html>

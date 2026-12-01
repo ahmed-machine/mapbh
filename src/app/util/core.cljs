@@ -43,6 +43,34 @@
             [ar-component]
             [en-component]))))))
 
+(defn srcset-url
+  "A URL made safe for an <img> srcset, where a space or a comma would split
+   the entry. Image and map filenames contain both. Accepts the URL encoded
+   or not."
+  [url]
+  (let [plain (try (js/decodeURI url) (catch js/Error _ url))]
+    (.replace (js/encodeURI plain) (js/RegExp. "," "g") "%2C")))
+
+(defn thumbnail-attrs
+  "Attributes for an <img> of a map thumbnail on the CDN
+   (https://cdn.mapbh.org/thumbnails/<name>.png). Uses the 600 and 1200 px
+   WebP copies stored beside the PNG (<name>.png.w600.webp and
+   <name>.png.w1200.webp, made by scripts/generate-thumbnails.sh). A map whose
+   copies are not there yet shows the PNG instead; if that is missing too,
+   `on-missing` gets the <img>."
+  [png-url sizes on-missing]
+  (let [url (srcset-url png-url)]
+    {:src      (str url ".w1200.webp")
+     :src-set  (str url ".w600.webp 600w, " url ".w1200.webp 1200w")
+     :sizes    sizes
+     :decoding "async"
+     :on-error (fn [e]
+                 (let [img (.-target e)]
+                   (if (.hasAttribute img "srcset")
+                     (do (.removeAttribute img "srcset")
+                         (set! (.-src img) png-url))
+                     (on-missing img))))}))
+
 (defn icon-margin
   "Returns appropriate margin for icons based on language direction.
    In English (LTR), icons have margin-right.
