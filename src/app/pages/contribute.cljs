@@ -2,11 +2,11 @@
   (:require [app.util.core :refer [arabic-attrs bilingual-component]]))
 
 (defn en []
-  [:div.container.contribute
-   [:h1.title "How to contribute"]
+  [:div.container.contribute.page
+   [:h1.title.page-title "How to contribute"]
    [:p "All contributions are welcome! The code and dataset are "
     [:a {:href "https://github.com/ahmed-machine/mapbh"} "open-sourced and freely available."] " The current needs revolve around adding as many interesting maps as possible. This involves:"]
-   [:ul {:style {:margin "2% 12%"}}
+   [:ul
     [:li "• Acquistion/digitization of historic maps."]
     [:li "• Translating old map projections to Web Mercator."]
     [:li "• Creating compelling social media content."]
@@ -18,10 +18,10 @@
 
 
 (defn ar []
-  [:div.container.contribute (arabic-attrs)
-   [:h1.title "المساهمة في المشروع"]
+  [:div.container.contribute.page (arabic-attrs)
+   [:h1.title.page-title "المساهمة في المشروع"]
    [:p "نرحب بجميع المساهمات! الموقع ومجموعة البيانات " [:a {:href "https://github.com/ahmed-machine/mapbh"} "مفتوح المصدر و مجاني."] " الاحتياجات الحالية تتمحور حول إضافة أكبر عدد ممكن من الخرائط، وهذا يتضمن العمل التالي:"]
-   [:ul {:style {:margin "2% 12%"}}
+   [:ul
     [:li "• اقتناء وترقيم خرائط تاريخية"]
     [:li "• ترجمة إسقاطات خرائطية قديمة إلى إسقاط «مركاتور» الشبكي"]
     [:li "• تصميم محتوى لوسائل التواصل الاجتماعي"]

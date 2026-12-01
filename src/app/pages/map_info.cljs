@@ -94,7 +94,7 @@
   [title content _]
   (when (and content (not (str/blank? content)))
     [:div.content
-     [:h4.title.is-5 {:style {:margin-bottom "0.5rem"}} title]
+     [:h2.title.is-5.map-info-section-title title]
      [:div.box
       [:p content]]]))
 
@@ -187,13 +187,12 @@
                          (when (and (:source map-info) (:issuer map-info)) " / ")
                          (:issuer map-info))]
     (when (or single-thumbnail collection-thumbnails)
-      [:div.content.map-thumbnail-section {:style {:margin-bottom "2rem"}
-                                           :vocab "https://schema.org/"
+      [:div.content.map-thumbnail-section {:vocab "https://schema.org/"
                                            :typeof "ImageObject"}
        ;; Display thumbnails - multiple for collections, single otherwise
        (if collection-thumbnails
          ;; Collection: display all thumbnails in a grid
-         [:div.columns.is-multiline {:style {:margin-top "1rem"}}
+         [:div.columns.is-multiline
           (for [thumb-path collection-thumbnails]
             [:div.column.is-one-third {:key thumb-path}
              [:figure.image
@@ -202,25 +201,17 @@
                                             #(set! (.. % -style -display) "none"))
                            {:alt (:title map-info)
                             :loading "lazy"
-                            :style {:width "100%"
-                                    :height "auto"
-                                    :border "1px solid #ddd"
-                                    :border-radius "4px"
-                                    :box-shadow "0 2px 4px rgba(0,0,0,0.1)"}})]]])]
+                            :class "map-thumbnail-img"})]]])]
          ;; Single map: display one thumbnail
          [:figure.image
           [:img (merge (thumbnail-attrs single-thumbnail
                                         "(max-width: 640px) 100vw, 600px"
                                         #(set! (.. % -parentElement -parentElement -style -display) "none"))
                        {:alt (:title map-info)
-                        :style {:max-width "600px"
-                                :height "auto"
-                                :border "1px solid #ddd"
-                                :border-radius "4px"
-                                :box-shadow "0 2px 4px rgba(0,0,0,0.1)"}})]])
+                        :class "map-thumbnail-img is-single"})]])
 
        ;; Hidden structured data elements
-       [:div {:style {:display "none"}}
+       [:div {:hidden true}
         ;; Proper contentUrl with full URL
         [:meta {:property "contentUrl" :content full-thumbnail-url}]
         ;; Creator information
@@ -298,25 +289,19 @@
     (if map-info
       (let [year (:year map-info)
             breadcrumb-ld (generate-breadcrumb-ld map-info language)]
-        [:div.container.map-info-page (when is-arabic (rtl-attrs))
+        [:div.container.page.map-info-page (when is-arabic (rtl-attrs))
          ;; BreadcrumbList structured data
          [:script {:type "application/ld+json"
                    :dangerouslySetInnerHTML {:__html breadcrumb-ld}}]
          [breadcrumb-nav map-info language]
          [:div.content
           [:div
-           [:h1.title.is-2 (:title map-info)]
-           [:h2.subtitle.is-4
-            (if (and (:all-groups map-info) (> (count (:all-groups map-info)) 1))
-              [:div.field.is-grouped.is-grouped-multiline
-               (for [group (:all-groups map-info)]
-                 [:div.control {:key group}
-                  [:span.tag.is-primary.is-medium group]])]
-              [:span.tag.is-primary.is-medium (:group map-info)])
-            (when year [:span.tag.is-info.is-medium {:style (if is-arabic
-                                                              {:margin-right "0.5rem"}
-                                                              {:margin-left "0.5rem"})} year])]
-           [:div.content {:style {:margin-top "1rem"}}
+           [:h1.title.page-title.is-start (:title map-info)]
+           [:div.map-info-tags
+            (for [group (:all-groups map-info)]
+              ^{:key group} [:span.tag.is-medium.tag-group group])
+            (when year [:span.tag.is-medium.tag-year year])]
+           [:div.content.map-info-actions
             [action-buttons map-info language]]]
 
           [:hr]
@@ -328,10 +313,9 @@
            [info-section (get-in (text is-arabic) [:sections :notes]) (:notes map-info) language]
            [info-section (get-in (text is-arabic) [:sections :submitted-by]) (:submitted-by map-info) language]]]])
 
-      [:div.container (cond-> {:style {:margin-top "6rem"}}
-                        is-arabic (assoc :lang "ar" :dir "rtl"))
-       [:div.content
-        [:h1.title.is-2 (get-in (text is-arabic) [:errors :not-found])]
+      [:div.container.page (when is-arabic (rtl-attrs))
+       [:div.content.has-text-centered
+        [:h1.title.page-title (get-in (text is-arabic) [:errors :not-found])]
         [:p (get-in (text is-arabic) [:errors :not-found-desc])]
-        [:a.button.is-primary {:href (routes/resume-url-for :catalogue)}
+        [:a.button.is-brand {:href (routes/resume-url-for :catalogue)}
          (get-in (text is-arabic) [:errors :return-catalogue])]]])))

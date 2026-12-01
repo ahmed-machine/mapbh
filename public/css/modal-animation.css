@@ -59,7 +59,7 @@
 
 .map-dialog-close:hover,
 .map-dialog-close:focus-visible {
-    background: #f2f2f2;
+    background: var(--grey-100);
     color: var(--accent-color);
 }
 
@@ -95,7 +95,7 @@
 .modal-inner-content {
     overflow-y: auto;
     padding: 1rem 1.25rem 1rem;
-    color: #333;
+    color: var(--text-color);
     line-height: 1.6;
     overflow-wrap: break-word;
 }
@@ -107,7 +107,7 @@
 .modal-inner-content .map-dialog-title {
     margin: 0.25rem 0 0.5rem;
     margin-inline-end: 2.75rem; /* clear of the close button */
-    font-size: 1.15rem;
+    font-size: var(--text-md);
     font-weight: 600;
     line-height: 1.4;
     color: var(--text-color);
@@ -117,25 +117,25 @@
     display: block;
     padding: 0.4rem 0;
     border: none;
-    color: #333;
+    color: inherit;
     line-height: 1.5;
 }
 
 .modal-inner-content .panel-block.description-text {
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid var(--grey-200);
     padding-bottom: 0.75rem;
     margin-bottom: 0.5rem;
 }
 
 .modal-inner-content a,
 .modal-inner-content a .panel-block {
-    color: #DA291C;
+    color: var(--accent-color);
     text-decoration: underline;
 }
 
 .modal-inner-content a:hover,
 .modal-inner-content a:hover .panel-block {
-    color: #b71c1c;
+    color: var(--accent-color-dark);
 }
 
 .modal-inner-content .icon {

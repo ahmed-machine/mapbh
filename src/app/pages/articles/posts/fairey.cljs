@@ -3,10 +3,10 @@
             [re-frame.core :as rf]))
 
 (defn en []
-  [:div.container.about
+  [:div.container.about.page
    {}
-   [:h1.title {} "Fairey Surveys:"]
-   [:h4.title {} "History of modern map-making in Bahrain"]
+   [:h1.title.page-title {} "Fairey Surveys:"]
+   [:p.page-subtitle {} "History of modern map-making in Bahrain"]
    [:p
     {}
     "Manama is a city of contrasts. As one walks through its streets, you can easily believe its development to be a matter of inevitability.. Emerging from one alley, thorough-way right back into another alley, alley-turns tuck-in between bakery ovens and modest tailoring shops, effortlessly guiding you towards a seafront that’s no longer there. A few times a year, these sleepy alleys fill to the brim in a crescendo of mourners and rejoicers of the many ethnicities and beliefs that make their home here. The annual marches lead you down well-trodden loops along curved streets like a metronome. The city gently breathes in and out this constant flow of pedestrians as if its every step was carefully and painstakingly constructed to accommodate life in its quietest nights and its loudest days. This is the natural ebb and flow of the once port-city now engulfed in concrete. Manama is a sleepy city, built-up over centuries, to accommodate many lifestyles as they bustled to and from the port and from the rest of the island on foot or donkey. As Manama gently carries you through its arteries, it’s hard not to hear the clanking of its roads and alleys slamming against the monstrous motorway today. Manama's old city is bounded by honking cars; these winding alleys and narrow streets were only the most natural way for it to develop organically for centuries."]
@@ -15,7 +15,7 @@
     {}
     "Today, a ten minute walk in any direction from the city centre provides evidence of the transformation from an organic web of collapsing histories into regimented grids of homes, business and  neatly ordered zoning categories. While it might take a moment for a wandering guest to notice this sudden change in scenery from the street-level, from space old and new Manama are vividly distinguishable without a single label or place-mark. The old meandering alleys and roads, densely built around the different historic loci of power and trade, clash dramatically against a wall of ordered intersections and uniform rows of eight identical houses, each with a car garage, stretching out over many identical blocks. The how’s and why’s of Bahrain’s puzzling development in the post-independence era might seem inexplicable but it is carefully tucked in the margins of the aerial photos taken by the pilots tasked with surveying Bahrain in the mid-seventies. It’s only when you soar high above the city that you begin to glean an idea of how this story could have unfolded."]
    [:p {} "From a pilot’s birds-eye view, travelling on a uniform surveying path along an imagined grid, one can imagine a grid around an ancient city and through the green belt cradling it. Yes, one can even draw a grid of intersections and eight-a-row houses over a green-blue seabed. From five hundred feet above ground, you’re almost forgiven for not noticing the creatures living in the natural divisions of city, meadow, and sea. On such a map, you could design a grid where only a single creature could freely roam with four wheels and a black cough. There are people today who will proudly proclaim that this, too, was the only manner in which Bahrain could’ve possibly developed. Yet, fifty years ago this trajectory was still only the subject of debate and conjecture."]
-   [:span.level {:style {:display :block}}
+   [:div
     [image "/img/posts/fairey/02 77  148 R7.jpg" "1977, West Manama, greenbelt against the recently buried sea" "1977, West Manama, recently buried sea against the greenbelt"]
     [image "/img/posts/fairey/03 77  050 R5.jpg" "1977, East Manama, recently buried sea from Ras Rumman to Adliya" "1977, East Manama, recently buried sea from Ras Rumman to Adliya"]]
    [:p
@@ -26,7 +26,7 @@
     "Surveying wasn’t any different. With the creation of large national plans to radically transform Bahrain, the new state required a set of detailed surveys to build a new country off of. The colonial state apparatus would be called upon once more to establish a new basis."]
    [:p
     {}
-    [image "/img/posts/fairey/Screenshot_2022-08-07_at_10.51.32.png" "" ""]]
+    [image "/img/posts/fairey/Screenshot_2022-08-07_at_10.51.32.png" "Fairey Surveys newsletter no. 16, November 1976, announcing the Bahrain survey contract" ""]]
    [:p
     {}
     "In November 1976, Fairey Surveys "
@@ -36,8 +36,8 @@
     " that it signed a contract with the State of Bahrain to produce topographic maps in “1:100,000 [scale] designed as a single sheet; 1:50,000 in two sheets; 1:25,000 in a nine sheet series” and would also include “larger scales selected for detailed planning and engineering purposes” consisting of “1:10,000 in line-map and orthophotomap forms; 1:2,000 and 1:1,000 for the developed areas defined by the State Government”. "]
    [:span.level
     {}
-    [image "/img/posts/fairey/map-scale-extracts.png" "" ""]
-    [image  "/img/posts/fairey/overview-scale.png" "" ""]]
+    [image "/img/posts/fairey/map-scale-extracts.png" "Extracts of the Fairey Surveys maps of Bahrain at each scale, from 1:1,000 to 1:200,000" ""]
+    [image  "/img/posts/fairey/overview-scale.png" "Sheet index diagrams for the 1:1,000 to 1:2,000 and the 1:10,000 map series" ""]]
    [:p
     {}
     "Fairey Surveys began its life in 1923 as the Air Survey Company to carry out an aerial survey of the Irrawaddy Delta for the Forestry Department in Burma. The Company worked as a private concern under contract to the British Indian Government. After close development under the War Office and Royal Airforce, it would become a private entity to “to increase the slender monetary provision on which the Committee relies, and so to hasten the day when the Empire at large may obtain full profit from the ability to carry out air-surveys of its more remote parts with certainty and with all necessary exactitude”. In 1929, the Air Survey Company became a subsidiary of a large British conglomerate called the Fairey Aviation Company which manufactured military aircraft, bombers, boats, and included numerous subsidiaries. This reorganisation would herald in Fairey Survey's first venture into the Middle East: "
@@ -62,9 +62,8 @@
     "While it’s unclear when contact between the Bahraini state and Fairey Surveys began, it’s safe to assume that, much like other British protectorates and colonies, it would’ve been facilitated by the British Political Agency in Bahrain as the state transitioned into an independent state. One can extrapolate off the process that led to the hiring of a town planner in 1968:"]
    [:p.quote
     [:blockquote.content
-     {:style {:margin "1rem" :padding "1rem"}}
      " There was no government agency for Master Planning or Structural Planning. There was no qualified Town Planner in the Government or indeed in the country. The Government requested the services of a qualified Town Planner from the British Government and the British Ministry of Overseas Development sent Mr. A.M. Munro as Physical Planning Advisor to the Government of Bahrain in 1968. Mr. Munro was a qualified and well experienced Town planner. Before coming to Bahrain he worked in Malaysia and several other foreign countries as an Advisor of British Ministry of Overseas Development. "]
-    [:em {:style {:display :block :text-align :right :margin-right "1rem"}} "(The History of Land Use and Development in Bahrain, Mohammed Noor Al-Nabi, 2012)"]]
+    [:em "(The History of Land Use and Development in Bahrain, Mohammed Noor Al-Nabi, 2012)"]]
    [:p
     {}
     "Prior to Fairey Survey's 1977 maps, the most recent maps of Bahrain had been issued by the British Ministry of Defence in 1973 and various British governmental apparatus. Nearly all 20th century modern maps of pre-independence Bahrain were created by the British Ministry of Defence, the United States Military, and a host of private corporations like Standard Oil (American) and the surveying companies contracted by the British. Yet, it " [:i {} "should"] " serve as an unfortunate surprise that the transition into post-independence would continue to involve many of the same British figures, norms, and bodies that existed pre-independence."]
@@ -86,7 +85,7 @@
    [:p
     {}
     "While little insight into the local decision-making process exists, many often cite colonial underdevelopment across centuries, instability, corruption, and continued aggression/pressure radiating from the imperial core towards its colonies as primary obstacles in nationalising these sectors and developing homegrown talent. Given this background, the responsibility remains solely with the local government to counter this reality with a set of strong national priorities and policies set forward to secure its domestic interests. Heavy reliance on foreign consultancies is a security risk, undermines development, and serves as a primary contributor to economic malaise. Continued failure to develop a homegrown self-sufficient industry in this particular arena is itself negligent policy and not an inevitability."]
-   [:h1 {} [:strong "The Commissioned Maps"]]
+   [:h2 {} [:strong "The Commissioned Maps"]]
    [:p
     {}
     "Given the heavy reliance on British map-makers and a non-existent domestic sector, the first edition of this Fairey Surveys series would come to constitute the concrete base of nearly all surveys used by Bahrain’s government and ministries into the modern era and to this day. The commission from 1977 would eventually come to include one large national map in 1:100,000 scale, three colour sheets in 1:50,000 scale (titled: North, South, Hawar Islands), seven colour sheets in 1:25,000 scale with an additional two sheets including Hawar Islands, and twenty-eight black-white line-map sheets covering the main Awal islands in 1:10,000 scale with an additional twelve sheets covering Hawar. Notably, the delayed timing of the release of the Hawar Islands sheets in 1993 coincides with the start of "
@@ -128,9 +127,9 @@
     [:em
      {}
      "We do not work for any official state bodies. Given that there exists little information available to the public, we can only speculate and make informed guesses to extrapolate based on known information."]]
-   [:p {:style {:margin :auto :text-align :center}}
+   [:div.has-text-centered
     [:h3 [:strong "Missing Maps"]]
-    [:table.table {:style {:margin :auto}}
+    [:table.table.is-centered
      [:thead
       [:th "Scale"]
       [:th "Sheet"]

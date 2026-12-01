@@ -39,7 +39,7 @@
 (defn image
   [src alt caption]
   [:figure.image
-   {:style {:text-align :center}}
-   ;; The link opens the full-size original
+   ;; The link opens the full-size original; the image's alt text names it
    [:a {:href src} [:img (img-attrs src {:alt alt})]]
-   [:figcaption caption]])
+   (when-not (str/blank? caption)
+     [:figcaption caption])])

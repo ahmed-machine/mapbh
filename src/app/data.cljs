@@ -73,6 +73,17 @@
   (when-let [file-basenames (:collection-thumbnails map-data)]
     (mapv #(str cdn-base-url "/thumbnails/" % ".png") file-basenames)))
 
+(defn catalogue-thumbnail-name
+  "Name of the map's small picture in the catalogue
+   (public/img/catalogue/<name>.webp, made by
+   scripts/make-catalogue-thumbnails.sh): the name of its thumbnail on the CDN,
+   for a collection its first one. Nil when the map has none."
+  [map-data]
+  (some->> (or (first (get-collection-thumbnail-paths map-data))
+               (get-thumbnail-path map-data))
+           (re-find #"/thumbnails/(.+)\.png$")
+           second))
+
 (defn get-map-text
   "Get localized text for a map entry. Falls back to English if Arabic not available."
   [map-entry language field]

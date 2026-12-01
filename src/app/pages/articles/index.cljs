@@ -58,15 +58,15 @@
            entries))))
 
 (defn en []
-  [:div.container.about
-   [:h1.title "Articles"]
+  [:div.container.about.page
+   [:h1.title.page-title "Articles"]
    [:div.columns.is-multiline.articles-container
     (for [entry (sort-by :date #(compare %2 %1) entries)]
       [:div.column.is-one-third-desktop.is-half-tablet {:key (:route entry)}
        [:div.article-card
         [:a {:href (str (:route entry))}
          [:div.article-card-content
-          [:h3.article-card-title (:en-title entry)]
+          [:h2.article-card-title (:en-title entry)]
           [:p.article-card-subtitle (or (:en-subtitle entry) "\u00a0")]
           [:p.article-card-date
            [:span.icon.is-small [:i.far.fa-calendar-alt]]
@@ -74,15 +74,15 @@
           [:p.article-card-description (:en-description entry)]]]]])]])
 
 (defn ar []
-  [:div.container.about (arabic-attrs)
-   [:h1.title "مقالات"]
+  [:div.container.about.page (arabic-attrs)
+   [:h1.title.page-title "مقالات"]
    [:div.columns.is-multiline.articles-container
     (for [entry (sort-by :date #(compare %2 %1) entries)]
       [:div.column.is-one-third-desktop.is-half-tablet {:key (:route entry)}
        [:div.article-card
         [:a {:href (str (:route entry))}
          [:div.article-card-content
-          [:h3.article-card-title (:ar-title entry)]
+          [:h2.article-card-title (:ar-title entry)]
           [:p.article-card-subtitle (or (:ar-subtitle entry) "\u00a0")]
           [:p.article-card-date
            [:span.icon.is-small [:i.far.fa-calendar-alt]]

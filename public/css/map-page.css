@@ -9,6 +9,14 @@
     --z-index-modal-backdrop: 1000;
     --z-index-modal: 1001;
     --control-button-left: 12px;
+    /* Map controls: white, rounded, with the shadow Leaflet gives its own */
+    --map-control-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
+    /* Space between the top bar and the controls along the top of the map */
+    --map-top-gap: 16px;
+}
+
+#map-history .leaflet-top .leaflet-control {
+    margin-top: var(--map-top-gap);
 }
 
 /*
@@ -80,23 +88,66 @@ body.map-page {
     }
 }
 
-/* Map control buttons - positioned relative to map container */
-.download-button, .pin-button {
+/* Download and pin buttons, under Leaflet's zoom and locate buttons and
+   drawn like them */
+.map-control-button {
     position: fixed;
-    height: 30px;
-    width: 30px;
-    border-radius: 2px;
-    font-size: 0.6rem;
     left: var(--control-button-left);
     z-index: var(--z-index-elevated);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    border-radius: var(--border-radius);
+    background: white;
+    box-shadow: var(--map-control-shadow);
+    color: #333;
+    font-size: 0.8rem;
+    cursor: pointer;
 }
 
+.map-control-button:hover {
+    background: var(--grey-100);
+    color: var(--accent-color);
+}
+
+/* The pin button while a base map is pinned */
+.map-control-button.is-pressed {
+    color: var(--accent-color);
+}
+
+/* Leaflet's own controls take the same corners and shadow */
+#map-history .leaflet-bar,
+#map-history .leaflet-control-layers {
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--map-control-shadow);
+}
+
+#map-history .leaflet-bar a:first-child {
+    border-top-left-radius: var(--border-radius);
+    border-top-right-radius: var(--border-radius);
+}
+
+#map-history .leaflet-bar a:last-child {
+    border-bottom-left-radius: var(--border-radius);
+    border-bottom-right-radius: var(--border-radius);
+}
+
+#map-history .leaflet-control-layers-toggle {
+    border-radius: var(--border-radius);
+}
+
+/* Below the zoom and locate buttons, which start --map-top-gap down */
 .download-button {
-    top: calc(130px + var(--navbar-height)); /* Account for navbar when fixed positioned */
+    top: calc(124px + var(--map-top-gap) + var(--navbar-height));
 }
 
 .pin-button {
-    top: calc(170px + var(--navbar-height)); /* Account for navbar when fixed positioned */
+    top: calc(164px + var(--map-top-gap) + var(--navbar-height));
 }
 
 /* Leaflet control customization */
@@ -115,14 +166,14 @@ body.map-page {
 .leaflet-control-layers-base input[value*="📌"] + span {
     font-style: italic !important;
     font-weight: bold !important;
-    color: #2c3e50 !important;
+    color: var(--text-color) !important;
 }
 
 /* Modal link styles - consolidated */
 .modal-link,
 .modal-link-block,
 .modal-issuer-block {
-    color: #DA291C !important;
+    color: var(--accent-color) !important;
 }
 
 .modal-issuer-block,
@@ -133,14 +184,14 @@ body.map-page {
 /* Overlay | Split switch, beside the zoom buttons */
 .mode-switch {
     position: absolute;
-    top: 10px;
+    top: var(--map-top-gap);
     left: 52px;
     z-index: var(--z-index-controls);
     display: inline-flex;
     padding: 2px;
     background: white;
     border-radius: 999px;
-    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--map-control-shadow);
 }
 
 .mode-switch button {
@@ -203,7 +254,9 @@ body.map-page {
     max-width: min(60vw, 24rem);
     min-height: 44px;
     background: white;
-    border: 1px solid #d4d4d8;
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--map-control-shadow);
 }
 
 .modal-button-title {
@@ -242,19 +295,18 @@ body.map-page {
         height: 44px;
     }
 
-    .download-button,
-    .pin-button {
+    .map-control-button {
         width: 44px;
         height: 44px;
-        font-size: 0.9rem;
+        font-size: 1rem;
     }
 
     .download-button {
-        top: calc(170px + var(--navbar-height));
+        top: calc(160px + var(--map-top-gap) + var(--navbar-height));
     }
 
     .pin-button {
-        top: calc(224px + var(--navbar-height));
+        top: calc(214px + var(--map-top-gap) + var(--navbar-height));
     }
 
     .mode-switch {
@@ -293,8 +345,8 @@ body.map-page {
         padding: 0 0 env(safe-area-inset-bottom);
         max-height: 65vh;
         max-height: 65dvh;
-        border-radius: 12px 12px 0 0;
-        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
+        border-radius: var(--border-radius-large) var(--border-radius-large) 0 0;
+        box-shadow: var(--shadow-md);
     }
 
     #map-history .leaflet-control-layers-expanded .leaflet-control-layers-list {

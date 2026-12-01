@@ -5,16 +5,15 @@
 (defn linked-image
   [src alt caption-text caption-href]
   [:figure.image
-   {:style {:text-align :center}}
    [:a {:href src} [:img (img-attrs src {:alt alt})]]
    [:figcaption [:a {:href caption-href} caption-text]]])
 
 (defn en []
-  [:div.container.about
+  [:div.container.about.page
    {}
-   [:h1.title {} "mapping bahrain: the politics of open data"]
+   [:h1.title.page-title {} "mapping bahrain: the politics of open data"]
    [:div.content
-    [:p {:style {:text-align :center}} [:em "decommodification is the point"]]
+    [:p.has-text-centered [:em "decommodification is the point"]]
 
     [:p
      {}
@@ -32,7 +31,7 @@
      {}
      "This project isn\u2019t an ode to empty nostalgia either; we repudiate hollow notions of romantic defeatism or nihilism about the present. Our purpose was never to display black-white maps in art exhibitions or to write tragic sonnets: it\u2019s to organise for a future that resembles this land and its people. The future we strive for is a land of a million palm trees, an endless public shoreline, the preservation of our cultural heritage, and children swimming again in the ancient water springs that defined Dilmun, Tylos, Awal, and Bahrain for centuries. By fighting to keep it alive, we continue to reject the destruction of our land and sea. We want a Bahrain we can live in. This is just one era, of many, in history: we can always define the next."]
 
-    [:h2 {:style {:font-size "2.25em" :font-weight "600" :margin-top "1.5em" :margin-bottom "0.5em"}} "the terrain"]
+    [:h2.article-heading "the terrain"]
 
     [:p
      {}
@@ -48,7 +47,7 @@
 
     [linked-image "/img/posts/open-data/fairey-line-map.png" "Fairey Surveys line map of Bahrain" "State of Bahrain, 1985 \u2014 Fairey Surveys 1:10,000 line map" "https://mapbh.org/en/map-info?group=Bahrain&map-id=1985%20-%20Bahrain%20(10k)"]
 
-    [:h2 {:style {:font-size "2.25em" :font-weight "600" :margin-top "1.5em" :margin-bottom "0.5em"}} "the trek"]
+    [:h2.article-heading "the trek"]
 
     [:p
      {}
@@ -58,7 +57,7 @@
      [:a {:href "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-1"} "declassified to the public after a few decades"]
      ". Bahrain's missing maps represent a small part of a more encompassing issue of access; a continued abdication of duty to bring our own libraries and archives up to modern standards and make this information public. There was a widely felt desire in the community to change the existing terrain, but we had to first incentivise and build a new prevailing consensus ourselves:"]
 
-    [:h3 {:style {:font-size "1.35em" :font-weight "600" :margin-top "1.25em" :margin-bottom "0.5em"}} "1. high-quality data, free forever"]
+    [:h3.article-subheading "1. high-quality data, free forever"]
 
     [:p
      {}
@@ -69,12 +68,11 @@
      "Maps of Bahrain are scattered across global archives. Archives in the US, UK, Canada, France, India, and beyond each filled gaps in the catalogue. To find Bahrain, we had to inexplicably look everywhere except Bahrain for " [:i "public"] " access. Most maps in Bahrain prior to the \u201980s were created by foreign surveying companies, worked on by academics and professionals from those countries, who often donated their materials to their local libraries and archives. Bahrain has also long-relied on foreign companies to fill expertise gaps in key national industries who donated their annotated maps back to their home countries\u2019 archives. Some material, such as the reconnaissance missions of the US and USSR, were captured independently and declassified in their countries to public archives or discovered second-hand. Many now-defunct UK private companies from the colonial era donated their archives to the respective national British archives. Do you see the pattern?"]
 
     [:figure.image
-     {:style {:text-align :center}}
      [:a {:href "/img/posts/open-data/1960-lawzi-RAF.jpg"}
       [:img (img-attrs "/img/posts/open-data/1960-lawzi-RAF.jpg"
                        {:alt "RAF aerial photograph of Al Lawzi, Hamad Town, 1960"
                         :sizes "(max-width: 1008px) 60vw, 576px"
-                        :style {:max-width "60%" :margin "0 auto"}})]]
+                        :class "is-narrow"})]]
      [:figcaption [:a {:href "https://airphotofinder.ncap.org/image/1646340"} "RAF aerial photograph of Al Lawzi, Hamad Town, 1960 \u2014 NCAP"]]]
 
     [:p
@@ -99,7 +97,7 @@
 
     [linked-image "/img/posts/open-data/spy-satellite-bahrain-1.png" "Declassified CORONA satellite image of Bahrain" "CORONA-LANYARD satellite imagery, August 11, 1968" "https://mapbh.org/en/map-info?group=Bahrain&map-id=1968%20-%20Bahrain%20-%20August%20-%20A"]
 
-    [:h3 {:style {:font-size "1.35em" :font-weight "600" :margin-top "1.25em" :margin-bottom "0.5em"}} "2. high-quality tools, free forever"]
+    [:h3.article-subheading "2. high-quality tools, free forever"]
 
     [:p
      {}
@@ -117,7 +115,7 @@
      [:div.column
       [linked-image "/img/posts/open-data/orthophoto-map.png" "Orthophoto map of Bilad al Qadim" "Bilad al Qadim and Adhari, 1969" "https://mapbh.org/en/map?map=1969%2520-%2520Manama%2520%2526%2520AlJufayr&coords=26.20512%2C50.55151&zoom=16&base=Satellite&transparency=1"]]]
 
-    [:h3 {:style {:font-size "1.35em" :font-weight "600" :margin-top "1.25em" :margin-bottom "0.5em"}} "3. open source is a fort"]
+    [:h3.article-subheading "3. open source is a fort"]
 
     [:p
      {}
@@ -128,7 +126,7 @@
      [:a {:href "https://www.youtube.com/watch?v=-6BsiVyC1kM"} "code " [:em "is"] " data"]
      ". Our code, the tools we've built and the methods of digital transformation of historic maps to modern projections, changes how we perceive this information at a fine-grained level. In the past, cartographers made mistakes; map projections came with manuals to allow other experts to reproduce their observations and identify them. Similarly, mistakes made in digital depiction, transformation, and tooling can also misplace a building or plot dozens of meters away from where it actually was. Our open source code allows others to audit how we make our current observations and also serves as data to reproduce past versions. As the project progressed and we gained expertise, our maps also gained precision and we eventually revisited older work to address mistakes made transforming them."]
 
-    [:h3 {:style {:font-size "1.35em" :font-weight "600" :margin-top "1.25em" :margin-bottom "0.5em"}} "4. build the institute"]
+    [:h3.article-subheading "4. build the institute"]
 
     [:p
      {}
@@ -156,7 +154,7 @@
      {}
      "People will always try to capitalise on gaps in access in pursuit of profit-making enterprises, whether through exorbitantly priced courses or towards private career interests, but we wanted to demonstrate an alternative model in Bahrain that remains true to our starting principles: knowledge should be free, and information should be accessible."]
 
-    [:h2 {:style {:font-size "2.25em" :font-weight "600" :margin-top "1.5em" :margin-bottom "0.5em"}} "the summit"]
+    [:h2.article-heading "the summit"]
 
     [:p
      {}
@@ -231,7 +229,7 @@
      {}
      "Maps of Bahrain aren\u2019t worth a " [:em "fils"] " today. Even initial hold-outs now proactively share their map materials with the project as we've inverted the scarcity equation. With every addition to the catalogue, it becomes less rational to hoard source map materials. In the past, a collector may possess a single prized sheet from a 30 sheet map set with the rest unknown. Today, 29 of those sheets are freely available and only one is unknown. Archival materials shouldn't be treated like a luxury good. Knowledge, like housing and food, shouldn\u2019t be subject to market forces that are a detriment to our society."]
 
-    [:h2 {:style {:font-size "2.25em" :font-weight "600" :margin-top "1.5em" :margin-bottom "0.5em"}} "descent"]
+    [:h2.article-heading "descent"]
 
     [:p
      {}

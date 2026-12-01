@@ -1,7 +1,8 @@
 (ns app.pages.catalogue
   (:require [reagent.core :as r]
             [re-frame.core :as rf]
-            [app.data :as data :refer [maps get-map-text]]
+            [app.data :as data :refer [maps get-map-text catalogue-thumbnail-name]]
+            [app.catalogue-thumbnails :as catalogue-thumbnails]
             [app.routes :as routes]
             [app.util.url :as url]
             [app.util.core :refer [rtl-attrs icon-margin]]
@@ -15,9 +16,6 @@
             :subtitle "تصفح وابحث جميع الخرائط"
             :search-placeholder "ابحث في الخرائط..."
             :search-label "ابحث في الخرائط"
-            :sort-by "ترتيب حسب:"
-            :ascending "تصاعدي"
-            :descending "تنازلي"
             :showing-count (fn [filtered total] (str "عرض " filtered " من " total " خريطة"))
             :no-results (fn [term group]
                           (str "لا توجد خرائط تطابق «" term "»"
@@ -33,14 +31,12 @@
              :group "المجموعة"
              :scale "المقياس"
              :source "المصدر"
-             :issuer "الناشر"}}
+             :issuer "الناشر"
+             :links "روابط"}}
     {:page {:title "Catalogue"
             :subtitle "Browse and search through maps"
             :search-placeholder "Search maps..."
             :search-label "Search maps"
-            :sort-by "Sort by:"
-            :ascending "Ascending"
-            :descending "Descending"
             :showing-count (fn [filtered total] (str "Showing " filtered " of " total " maps"))
             :no-results (fn [term group]
                           (str "No maps match “" term "”"
@@ -56,7 +52,8 @@
              :group "Group"
              :scale "Scale"
              :source "Source"
-             :issuer "Issuer"}}))
+             :issuer "Issuer"
+             :links "Links"}}))
 
 (defn- generate-json-ld*
   "Generate JSON-LD structured data for the map catalogue dataset. Primarily used for SEO indexing."
@@ -156,6 +153,9 @@
                (str/join ", " groups)
                (first groups))
        :all-groups (vec groups)
+       :thumbnail (let [name (catalogue-thumbnail-name map-info)]
+                    (when (contains? catalogue-thumbnails/available name)
+                      (js/encodeURI (str "/img/catalogue/" name ".webp"))))
        :has-description (not (str/blank? description))
        :has-notes (not (str/blank? notes))
        :has-english true
@@ -219,10 +219,24 @@
              (assoc state :sort-dir (if (= (:sort-dir state) :asc) :desc :asc))
              (assoc state :sort-key key :sort-dir :asc)))))
 
+(defn- thumbnail
+  "A small picture of the map beside its title; a blank square when it has
+   none, so titles stay lined up. The title next to it names the map, so the
+   picture has no text of its own."
+  [item]
+  (if-let [src (:thumbnail item)]
+    [:img.catalogue-thumb {:src src
+                           :alt ""
+                           :width 128
+                           :height 128
+                           :loading "lazy"
+                           :decoding "async"}]
+    [:span.catalogue-thumb.is-empty]))
+
 (defn- group-button
   "A group name that filters the catalogue to that group."
   [group txt selected-group-filter update-url-fn]
-  [:button.tag.is-info.is-light
+  [:button.tag.tag-group
    {:type "button"
     :aria-label ((get-in txt [:page :show-group]) group)
     :on-click #(do (reset! selected-group-filter group)
@@ -248,11 +262,12 @@
                     (when (= sort-key key)
                       (if (= sort-dir :asc) "↑" "↓"))]]])]
 
-    [:div.table-container {:style {:overflow-x "auto"}}
+    [:div.table-container
      [:table.table.is-striped.is-hoverable.is-fullwidth.is-narrow-mobile
       [:thead
        [:tr
-        [:th {:style {:width "120px"}}] ;; Actions column - no text, fixed width
+        ;; Links to each map's page and to the map viewer
+        [:th.catalogue-actions-col [:span.is-sr-only (get-in txt [:table :links])]]
         (for [key sort-keys]
           ^{:key key} [header key])]]
       [:tbody
@@ -262,7 +277,7 @@
            ;; Actions column moved to first position
            [:td
             (let [is-viewable (not= false (:viewable item))]
-              [:div.buttons.are-small {:style (when arabic? {:justify-content "flex-end"})}
+              [:div.buttons.are-small.catalogue-actions
                [:a.button.is-light.is-small
                 {:href (routes/map-info-url (primary-group item) (:map-id item))}
                 [:i.fas.fa-info-circle {:style (icon-margin language)}]
@@ -274,7 +289,10 @@
                               "&flyTo=true")}
                   [:i.fas.fa-map {:style (icon-margin language)}]
                   (get-in txt [:buttons :view])])])]
-           [:td [:strong (:title item)]]
+           [:td
+            [:div.catalogue-title-cell
+             [thumbnail item]
+             [:strong (:title item)]]]
            [:td (when (:year item) (:year item))]
            [:td
             [:div.field.is-grouped.is-grouped-multiline
@@ -294,6 +312,7 @@
      ^{:key (:map-id item)}
      [:li
       [:a.catalogue-row {:href (routes/map-info-url (primary-group item) (:map-id item))}
+       [thumbnail item]
        ;; dir "auto": a title shown in English on an Arabic page is cut at its
        ;; end, not its beginning
        [:span.catalogue-row-text
@@ -302,30 +321,6 @@
          (str/join " · " (remove str/blank? [(some-> (:year item) str) (:group item) (:scale item)]))]]
        ;; Mirrors itself in right-to-left text
        [:span.catalogue-row-chevron {:aria-hidden true} "›"]]])])
-
-(defn sort-control
-  "Sort key and direction, shown at every width."
-  [sort-state txt update-url-fn]
-  (let [{:keys [sort-key sort-dir]} @sort-state
-        ascending? (= sort-dir :asc)
-        direction (get-in txt [:page (if ascending? :ascending :descending)])]
-    [:div.catalogue-sort
-     [:label {:for "catalogue-sort"} (get-in txt [:page :sort-by])]
-     [:div.select
-      [:select#catalogue-sort
-       {:value (name sort-key)
-        :on-change (fn [e]
-                     (swap! sort-state assoc :sort-key (keyword (.. e -target -value)) :sort-dir :asc)
-                     (update-url-fn))}
-       (for [key sort-keys]
-         ^{:key key} [:option {:value (name key)} (get-in txt [:table key])])]]
-     [:button.button.catalogue-sort-dir
-      {:type "button"
-       :aria-label direction
-       :title direction
-       :on-click #(do (swap! sort-state assoc :sort-dir (if ascending? :desc :asc))
-                      (update-url-fn))}
-      [:span {:aria-hidden true} (if ascending? "↑" "↓")]]]))
 
 (defn search-filter
   "Filter data based on search term, matching all words"
@@ -425,14 +420,13 @@
             filtered-data (search-filter @search-term group-filtered-data)
             sorted-data (sort-data filtered-data (:sort-key @sort-state) (:sort-dir @sort-state))
             json-ld (generate-json-ld language all-data)]
-        [:div.container (merge {:style {:margin-top "4rem" :margin-bottom "2rem" :padding "0 1rem"}}
-                               (when arabic? (rtl-attrs)))
+        [:div.container.page (when arabic? (rtl-attrs))
          ;; JSON-LD structured data script tag (SEO)
          [:script {:type "application/ld+json"
                    :dangerouslySetInnerHTML {:__html json-ld}}]
          [:div.content
-          [:h1.title.is-2.has-text-centered-mobile (get-in txt [:page :title])]
-          [:p.subtitle.has-text-centered-mobile (get-in txt [:page :subtitle])]
+          [:h1.title.page-title (get-in txt [:page :title])]
+          [:p.page-subtitle (get-in txt [:page :subtitle])]
 
           ;; Mobile-first search field
           [:div.field.catalogue-search
@@ -453,19 +447,19 @@
           (when (not (str/blank? @selected-group-filter))
             [:div.field
              [:div.control
-              [:button.button.is-small.is-info.is-light.catalogue-group-filter
+              [:button.button.is-small.is-brand-light.catalogue-group-filter
                {:type "button"
                 :aria-label ((get-in txt [:page :remove-group]) @selected-group-filter)
                 :on-click #(do
                             (reset! selected-group-filter "")
                             (update-url-fn))}
                [:span @selected-group-filter]
-               [:span.icon.is-small [:i.fas.fa-times]]]]])
+               [:i.fas.fa-times {:aria-hidden true}]]]])
 
+          ;; Sorting is done with the table's column headers
           [:div.catalogue-toolbar
-           [:p.has-text-grey.catalogue-count {:aria-live "polite"}
-            ((get-in txt [:page :showing-count]) (count filtered-data) (count all-data))]
-           [sort-control sort-state txt update-url-fn]]
+           [:p.catalogue-count {:aria-live "polite"}
+            ((get-in txt [:page :showing-count]) (count filtered-data) (count all-data))]]
 
           (cond
             (empty? sorted-data)

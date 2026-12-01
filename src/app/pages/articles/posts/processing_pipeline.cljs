@@ -11,22 +11,22 @@
                attrs)])
 
 (defn en []
-  [:div.container.about
+  [:div.container.about.page
    {}
-   [:h1.title {} "how to georeference a historical map"]
+   [:h1.title.page-title {} "how to georeference a historical map"]
    [:div.content
     [:p
      {}
      "This guide walks through the process of taking a historical map — often a scanned image from a library or archive — and transforming it into a georeferenced, web-ready map overlay that can be compared interactively with modern satellite imagery. It assumes comfort with the command line but no prior experience with geospatial tools." " Techniques described here were developed while building " [:a {:href "https://www.mapbh.org"} "mapBH"] ". Every map on the site passed through some version of this pipeline."]
-    [:div {:style {:display :flex :justify-content :center :gap "1rem" :margin "1.5rem 0"}}
+    [:div.image-row
      [map-image "https://cdn.mapbh.org/thumbnails/1976.50k.Bahrain%20Geomorphology%20and%20superficial%20materials-source-scan.png"
       "(max-width: 1008px) 50vw, 480px"
       {:alt "1976 Bahrain Geomorphology and Superficial Materials"
-       :style {:max-height "600px" :object-fit :contain}}]
+       :class "is-tall"}]
      [map-image "https://cdn.mapbh.org/thumbnails/1976.50k.Bahrain%20Geology-source-scan.png"
       "(max-width: 1008px) 50vw, 480px"
       {:alt "1976 Bahrain Geology"
-       :style {:max-height "600px" :object-fit :contain}}]]
+       :class "is-tall"}]]
 
     [:h2 {} "Prerequisites"]
     [:p {} "You will need the following tools installed:"]
@@ -40,12 +40,12 @@
     [:h2 {} "Processing Pipeline"]
     [:p {} "The pipeline has nine steps. Not every map requires all of them, but most do."]
 
-    [:h3 {} [:strong "Step 1: "] [:span {:style {:font-weight :normal}} "get the map"]]
-    [:div {:style {:display :flex :justify-content :center :margin "1.5rem 0"}}
+    [:h3 {} [:strong "Step 1: "] [:span.heading-detail "get the map"]]
+    [:div.image-row
      [map-image "https://cdn.mapbh.org/thumbnails/1977_ManamaMuharraq_USSRMap.png"
       "(max-width: 1008px) 100vw, 960px"
       {:alt "1977 USSR Military Map of Manama and Muharraq"
-       :style {:max-height "600px" :object-fit :contain}}]]
+       :class "is-tall"}]]
     [:p
      {}
      "Maps have a certain way of showing up in your life. When I launched mapBH, I only had six maps on hand. Today, I have hundreds of maps. I've found some online, I've found some on dusty library shelves. I've found them in Canada, I've found them in France. Many have come from you, the reader, who have gracefully shared your scans or documents with me. If the data exists digitally somewhere, there's a method for you to scrape it."]
@@ -58,25 +58,25 @@
     [:pre [:code "dezoomify-rs \"<tile-url>\" output.jpg"]]
     [:p {} "The tool's README covers usage in detail."]
 
-    [:h3 {} [:strong "Step 2a: "] [:span {:style {:font-weight :normal}} "extract geographic metadata"]]
+    [:h3 {} [:strong "Step 2a: "] [:span.heading-detail "extract geographic metadata"]]
     [:p
      {}
      "Most maps of Bahrain in the 20th century are reasonably accurate and provide sufficient projection information for us to automate the process and minimise inaccuracies. Examine the map's margins carefully, most include:"]
-    [:div {:style {:display :flex :justify-content :center :gap "1rem" :margin "1.5rem 0" :flex-wrap :wrap}}
+    [:div.image-row.is-wrapping
      ;; No size attributes on these three: the browser would then draw each box
      ;; at the image's full width and letterbox the picture inside it.
      [:img (img-attrs "/img/posts/processing-pipeline/map-grid-data.png"
                       {:width nil :height nil :sizes "340px"
                        :alt "Map margin showing grid data: Universal Transverse Mercator Zone 39, International spheroid, Ain Al Abd datum"
-                       :style {:max-height "200px" :object-fit :contain}})]
+                       :class "is-short"})]
      [:img (img-attrs "/img/posts/processing-pipeline/map-corner-top-left.png"
                       {:width nil :height nil :sizes "340px"
                        :alt "Top-left corner of a map showing UTM coordinates: 452000E, 2908000N"
-                       :style {:max-height "200px" :object-fit :contain}})]
+                       :class "is-short"})]
      [:img (img-attrs "/img/posts/processing-pipeline/map-corner-bottom-right.png"
                       {:width nil :height nil :sizes "340px"
                        :alt "Bottom-right corner of a map showing UTM coordinates: 468000E, 2893000N"
-                       :style {:max-height "200px" :object-fit :contain}})]]
+                       :class "is-short"})]]
     [:ul
      [:li [:strong "Corner coordinates"] " — latitude/longitude or UTM easting/northing for the map boundaries"]
      [:li [:strong "Projection information"] " — the coordinate reference system (CRS) the map was drawn in (e.g. Universal Transverse Mercator Zone 39)"]
@@ -95,7 +95,7 @@
      [:a {:href "http://mapwarper.net"} "MapWarper"]
      " — though the results may be significantly less precise. (see step 2b)"]
 
-    [:h3 {} [:strong "Step 2b: "] [:span {:style {:font-weight :normal}} "straight to QGIS's georeferencer"]]
+    [:h3 {} [:strong "Step 2b: "] [:span.heading-detail "straight to QGIS's georeferencer"]]
     [:p
      {}
      "With some older maps, projection information is just not available or lost to history or the inaccuracies in the actual map are too great to overcome. These maps can't be transformed programmatically, and we attempt to georectify them manually. Try "
@@ -105,7 +105,7 @@
      " can also serve as a tool to do the same and serve as a temporary tile server for testing. "
      [:i "Note: exhaust all attempts to do this programmatically (step 2a, 3-8) for maximum precision. Manually georeferenced maps are less accurate due to added human bias."]]
 
-    [:h3 {} [:strong "Step 3: "] [:span {:style {:font-weight :normal}} "prepare the image"]]
+    [:h3 {} [:strong "Step 3: "] [:span.heading-detail "prepare the image"]]
     [:p
      {}
      "I won't dive deeply here, but Photoshop skills can be very useful in salvaging poor scans. Distorted, overexposed, and unclear images can often be cleaned up with some careful masking, curve manipulation, and colour profiles."]
@@ -119,12 +119,12 @@
      [:strong "Honourable mention: "]
      "Photoshop's photomerge automation (" [:code "File > Automate > Photomerge"] ") has saved me a tonne of time in spots where I didn't have access to large format scanners and had to manually stitch several images/scans together."]
 
-    [:h3 {} [:strong "Step 4: "] [:span {:style {:font-weight :normal}} "convert to TIFF"]]
+    [:h3 {} [:strong "Step 4: "] [:span.heading-detail "convert to TIFF"]]
     [:p {} "GDAL works best with TIFF files. Convert your cleaned image:"]
     [:pre [:code "magick input.jpg output.tif"]]
     [:p {} "There are other tools, but this is the fastest."]
 
-    [:h3 {} [:strong "Step 5: "] [:span {:style {:font-weight :normal}} "assign geographic data"]]
+    [:h3 {} [:strong "Step 5: "] [:span.heading-detail "assign geographic data"]]
     [:p
      {}
      "Now we tell GDAL what projection the map is in and where its corners fall geographically. This is done with " [:code "gdal_translate"] " using two key options:"]
@@ -143,7 +143,7 @@
      {}
      "After this step, opening the file in QGIS or any GIS software should place it in roughly the correct location — but still in its original projection."]
 
-    [:h3 {} [:strong "Step 6: "] [:span {:style {:font-weight :normal}} "warp to web mercator"]]
+    [:h3 {} [:strong "Step 6: "] [:span.heading-detail "warp to web mercator"]]
     [:p
      {}
      "Maps on the web often use the Web Mercator projection (EPSG:3857). We need to re-project our georeferenced map to match. "
@@ -156,7 +156,7 @@
      [:li [:code "-t_srs"] " — target projection (Web Mercator)"]
      [:li [:code "-r lanczos"] " — resampling algorithm. The default (" [:code "nearest_neighbor"] ") is fast but produces blocky results. " [:code "cubicspline"] " is slower but yields smoother output, and " [:code "lanczos"] " is generally best."]]
 
-    [:h3 {} [:strong "Step 7: "] [:span {:style {:font-weight :normal}} "verify alignment"]]
+    [:h3 {} [:strong "Step 7: "] [:span.heading-detail "verify alignment"]]
     [:p
      {}
      "Load the warped TIFF in QGIS alongside satellite imagery and check whether coastlines, roads, and landmarks line up."]
@@ -165,7 +165,7 @@
      [:li [:strong "If it is slightly offset"] " — use the " [:em "Raster Freehand Georeferencer"] " plugin in QGIS to nudge it into place, then export as GeoTIFF. Alternatively, open the TIFF in Photoshop and use transform tools for precise adjustments."]
      [:li [:strong "If it needs significant warping or distortion"] " — something may be wrong with your coordinate or projection assumptions. Particularly at higher scale ratios (i.e. 1:10,000 and higher), mistakes show up more drastically. Examine your original geographic metadata for accuracy and the source image for any visible distortion (sometimes map scans aren't flat and need to be manually corrected in post)"]]
 
-    [:h3 {} [:strong "Step 8: "] [:span {:style {:font-weight :normal}} "(optional) stitch multi-sheet maps"]]
+    [:h3 {} [:strong "Step 8: "] [:span.heading-detail "(optional) stitch multi-sheet maps"]]
     [:p
      {}
      "Many historical map sets cover a region across multiple sheets. If you have georeferenced each sheet individually, you can merge them into a single file:"]
@@ -175,7 +175,7 @@
      [:li [:code "-co COMPRESS=LZW"] " — lossless compression to manage file size"]
      [:li [:code "-n 0.0"] " — treats pure black (0,0,0) as nodata/transparent, which helps when sheets have black borders"]]
 
-    [:h3 {} [:strong "Step 9: "] [:span {:style {:font-weight :normal}} "convert for tile serving"]]
+    [:h3 {} [:strong "Step 9: "] [:span.heading-detail "convert for tile serving"]]
     [:p
      {}
      "The final georeferenced TIFF needs to be converted into a format suitable for a tile server. MBTiles is a common choice:"]
@@ -203,11 +203,11 @@
      [:a {:href "https://kokoalberti.com/articles/georeferencing-and-digitizing-old-maps-with-gdal/"} "article"]
      " which takes a similar approach."]
 
-    [:h2 {} [:strong "Worked Example: "] [:span {:style {:font-weight :normal}} "UTM Zone 39 (Ain El Abd Datum)"]]
+    [:h2 {} [:strong "Worked Example: "] [:span.heading-detail "UTM Zone 39 (Ain El Abd Datum)"]]
     [:p
      {}
      "This example walks through processing a map of Manama from the 1977 Bahrain 1:25,000 series, which uses a UTM Zone 39 projection with the Ain El Abd datum."]
-    [:figure.image {:style {:text-align :center}}
+    [:figure.image
      [map-image "https://cdn.mapbh.org/thumbnails/1977.Manama.1.original.png"
       "(max-width: 1008px) calc(100vw - 3rem), 960px"
       {:alt "1977 Manama 1:25,000 source map"}]]
@@ -239,7 +239,7 @@
     [:p
      {}
      "The output file " [:code "final_manama.tif"] " is correctly positioned and projected. It can be loaded in any GIS software, converted to MBTiles for a tile server, or explored locally."]
-    [:figure.image {:style {:text-align :center}}
+    [:figure.image
      [:img (img-attrs "/img/posts/processing-pipeline/manama-1977-result.png"
                       {:alt "1977 Manama georeferenced result overlaid on satellite imagery"})]]
 
@@ -263,12 +263,12 @@
 
      [:li [:a {:href "https://kokoalberti.com/articles/georeferencing-and-digitizing-old-maps-with-gdal/"} [:strong "Georeferencing and digitizing old maps with GDAL"]] " — basically this article, but slightly different."]]
     [:hr]
-    [:h2 {} [:strong "Addendum A: "] [:span {:style {:font-weight :normal}} "processed map boundaries reference"]]
+    [:h2 {} [:strong "Addendum A: "] [:span.heading-detail "processed map boundaries reference"]]
     [:p
      {}
      "This section collects the projection and geographic boundary data for common maps processed through the pipeline above for future reference. Each entry includes the PROJ.4 definition for the source projection and the " [:code "-a_ullr"] " values (easting/northing or longitude/latitude) used with " [:code "gdal_translate"] "."]
 
-    [:h3 {} [:strong "1977 Bahrain 1:25,000 "] [:span {:style {:font-weight :normal}} "(UTM zone 39, Ain El Abd)"]]
+    [:h3 {} [:strong "1977 Bahrain 1:25,000 "] [:span.heading-detail "(UTM zone 39, Ain El Abd)"]]
     [:p {} "PROJ.4: " [:code "+proj=utm +zone=39 +ellps=intl +towgs84=-143,-236,7,0,0,0,0 +units=m +no_defs"]]
     [:table.table
      [:thead
@@ -284,7 +284,7 @@
       [:tr [:td "Zallaq"] [:td [:code "436000 2893000 452000 2878000"]]]
       [:tr [:td "Ras Al Bar"] [:td [:code "452000 2863000 468000 2848000"]]]]]
 
-    [:h3 {} [:strong "1969 Manama & Al Jufayr 1:5,000 "] [:span {:style {:font-weight :normal}} "(UTM zone 39, Ain El Abd)"]]
+    [:h3 {} [:strong "1969 Manama & Al Jufayr 1:5,000 "] [:span.heading-detail "(UTM zone 39, Ain El Abd)"]]
     [:p {} "PROJ.4: " [:code "+proj=utm +zone=39 +ellps=intl +towgs84=-143,-236,7,0,0,0,0 +units=m +no_defs"]]
     [:table.table
      [:thead
@@ -298,7 +298,7 @@
       [:tr [:td "1-4"] [:td [:code "453000 2898900 456600 2896500"]]]
       [:tr [:td "1-5"] [:td [:code "453000 2901300 456600 2898900"]]]]]
 
-    [:h3 {} [:strong "1973 Bahrain 1:50,000 "] [:span {:style {:font-weight :normal}} "(UTM zone 39, Nahrawan)"]]
+    [:h3 {} [:strong "1973 Bahrain 1:50,000 "] [:span.heading-detail "(UTM zone 39, Nahrawan)"]]
     [:p {} "PROJ.4: " [:code "+proj=utm +zone=39 +ellps=clrk80 +towgs84=-242.2,-144.9,370.3,0,0,0,0 +units=m +no_defs"]]
     [:table.table
      [:thead
@@ -310,7 +310,7 @@
       [:tr [:td "North (1-1)"] [:td "50.383 26.3 → 50.683 26.033"] [:td [:code "438300.4 2908710 468316.7 2879179.2"]]]
       [:tr [:td "South (1-2)"] [:td "50.383 26.033 → 50.683 25.767"] [:td [:code "438300.4 2879286.5 468245.4 2849649.5"]]]]]
 
-    [:h3 {} [:strong "1956 Bahrain 1:63,360 "] [:span {:style {:font-weight :normal}} "(UTM zone 39R, Clarke 1880)"]]
+    [:h3 {} [:strong "1956 Bahrain 1:63,360 "] [:span.heading-detail "(UTM zone 39R, Clarke 1880)"]]
     [:p {} "PROJ.4: " [:code "+proj=utm +zone=39 +ellps=clrk80 +towgs84=-242.2,-144.9,370.3,0,0,0,0 +units=m +no_defs"]]
     [:ul
      [:li [:strong "Projection: "] "UTM Zone 39R, Spheroid: Clarke 1880, Origin: Long. 51°E, Lat. Equator"]
@@ -318,7 +318,7 @@
      [:li [:strong "Bottom-right: "] "50°46'E, 25°47'N (50.767, 25.783)"]
      [:li [:strong "Easting/Northing: "] [:code "436777 2908826 476605 2851478"]]]
 
-    [:h3 {} [:strong "1962 Bahrain 1:63,360 "] [:span {:style {:font-weight :normal}} "(UTM zone 39R, Clarke 1880)"]]
+    [:h3 {} [:strong "1962 Bahrain 1:63,360 "] [:span.heading-detail "(UTM zone 39R, Clarke 1880)"]]
     [:p {} "PROJ.4: " [:code "+proj=utm +zone=39 +ellps=clrk80 +towgs84=-242.2,-144.9,370.3,0,0,0,0 +units=m +no_defs"]]
     [:ul
      [:li [:strong "Projection: "] "UTM Zone 39R, Spheroid: Clarke 1880, Origin: Long. 51°E, Lat. Equator"]
@@ -326,7 +326,7 @@
      [:li [:strong "Bottom-right: "] "50°46'E, 25°47'N (50.767, 25.783)"]
      [:li [:strong "Easting/Northing: "] [:code "436777 2908826 476605 2851478"]]]
 
-    [:h3 {} [:strong "1977 Bahrain 1:50,000 "] [:span {:style {:font-weight :normal}} "(UTM zone 39, Ain El Abd)"]]
+    [:h3 {} [:strong "1977 Bahrain 1:50,000 "] [:span.heading-detail "(UTM zone 39, Ain El Abd)"]]
     [:p {} "PROJ.4: " [:code "+proj=utm +zone=39 +ellps=intl +towgs84=-143,-236,7,0,0,0,0 +units=m +no_defs"]]
     [:table.table
      [:thead
@@ -339,7 +339,7 @@
       [:tr [:td "1-2"] [:td "50.367 26.033 → 50.683 25.767"] [:td [:code "436633 2879295 468245 2849650"]]]
       [:tr [:td "1-3"] [:td "50.517 25.85 → 50.833 25.533"] [:td [:code "451566 2858928 483255 2823785"]]]]]
 
-    [:h3 {} [:strong "1968 Al Jufayr "] [:span {:style {:font-weight :normal}} "(UTM zone 39, Nahrawan / Clarke 1880)"]]
+    [:h3 {} [:strong "1968 Al Jufayr "] [:span.heading-detail "(UTM zone 39, Nahrawan / Clarke 1880)"]]
     [:p {} "PROJ.4: " [:code "+proj=utm +zone=39 +ellps=clrk80 +towgs84=-242.2,-144.9,370.3,0,0,0,0 +units=m +no_defs"]]
     [:table.table
      [:thead
@@ -353,12 +353,12 @@
 
     [:hr]
 
-    [:h2 {} [:strong "Addendum B: "] [:span {:style {:font-weight :normal}} "Bahrain government spatial reference"]]
+    [:h2 {} [:strong "Addendum B: "] [:span.heading-detail "Bahrain government spatial reference"]]
     [:p
      {}
      "The spatial reference system used by Bahrain government maps, provided here for reference when working with official cartographic data."]
 
-    [:h3 {} [:strong "Spatial Reference "] [:span {:style {:font-weight :normal}} "(WKT)"]]
+    [:h3 {} [:strong "Spatial Reference "] [:span.heading-detail "(WKT)"]]
     [:pre [:code "PROJCS[\"UTM_Zone_39_Northern_Hemisphere\",\n  GEOGCS[\"GCS_Ain_el_Abd_1970\",\n    DATUM[\"D_Ain_el_Abd_1970\",\n      SPHEROID[\"International_1924\", 6378388.0, 297.0]],\n    PRIMEM[\"Greenwich\", 0.0],\n    UNIT[\"Degree\", 0.0174532925199433]],\n  PROJECTION[\"Transverse_Mercator\"],\n  PARAMETER[\"false_easting\", 500000.0],\n  PARAMETER[\"false_northing\", 0.0],\n  PARAMETER[\"central_meridian\", 51.0],\n  PARAMETER[\"scale_factor\", 0.9996],\n  PARAMETER[\"latitude_of_origin\", 0.0],\n  UNIT[\"Meter\", 1.0]]"]]
 
     [:h3 {} "Initial Extent"]

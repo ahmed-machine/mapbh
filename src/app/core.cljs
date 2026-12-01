@@ -26,15 +26,14 @@
   "Shown for an address that matches no page."
   []
   (let [arabic? (= :ar @(rf/subscribe [::model/language]))]
-    [:div.container (merge {:style {:margin-top "6rem" :margin-bottom "3rem"}}
-                           (when arabic? (rtl-attrs)))
+    [:div.container.page (when arabic? (rtl-attrs))
      [:div.content
-      [:h1.title.is-2 (if arabic? "الصفحة غير موجودة" "Page not found")]
-      [:p (if arabic?
-            "هذا العنوان لا يطابق أي صفحة في mapBH."
-            "This address doesn't match any page on mapBH.")]
-      [:div.buttons
-       [:a.button.is-light {:href (routes/url-for :home)}
+      [:h1.title.page-title (if arabic? "الصفحة غير موجودة" "Page not found")]
+      [:p.has-text-centered (if arabic?
+                              "هذا العنوان لا يطابق أي صفحة في mapBH."
+                              "This address doesn't match any page on mapBH.")]
+      [:div.buttons.is-centered
+       [:a.button.is-brand {:href (routes/url-for :home)}
         (if arabic? "الصفحة الرئيسية" "Go to the homepage")]
        [:a.button.is-light {:href (routes/url-for :catalogue)}
         (if arabic? "فهرس الخرائط" "Browse the catalogue")]]]]))

@@ -1,5 +1,6 @@
 (ns app.pages.homepage
   (:require [re-frame.core :as rf]
+            [app.components.nav :as nav]
             [app.model :as model]
             [app.routes :as routes]
             [app.util.core :refer [arabic-attrs]]))
@@ -13,24 +14,14 @@
                :articles "مقالات"
                :catalogue "فهرس الخرائط"
                :contribute "ساهم"
-               :language "English"}
-     :aria {:twitter "تويتر"
-            :github "جيت هب"
-            :email "بريد إلكتروني"
-            :instagram "إنستغرام"
-            :coffee "ادعمنا"}}
+               :language "English"}}
     {:tagline "Visualising Bahrain through historic maps."
      :buttons {:explore "Explore Maps"
                :about "About"
                :articles "Articles"
                :catalogue "Catalogue"
                :contribute "Contribute"
-               :language "العربية"}
-     :aria {:twitter "Twitter"
-            :github "GitHub"
-            :email "Email"
-            :instagram "Instagram"
-            :coffee "Buy Me a Coffee"}}))
+               :language "العربية"}}))
 
 (defn homepage
   []
@@ -43,7 +34,7 @@
          [:div.main-content
           [:div.has-text-centered
            [:h1.logo "mapBH"]
-           [:p {:style {:color "var(--text-muted)" :margin-top "0.5rem"}} (:tagline txt)]]
+           [:p.home-tagline (:tagline txt)]]
           [:nav.navbar {:role "navigation"}
            [:div.navbar-menu
             [:div.primary-button-container
@@ -54,27 +45,12 @@
              [:a.navbar-item.button {:href (routes/resume-url-for :catalogue)} (get-in txt [:buttons :catalogue])]
              [:a.navbar-item.button {:href (routes/url-for :contribute)} (get-in txt [:buttons :contribute])]]]]]
          [:div.footer-content
-          [:div.content.has-text-centered {:style {:margin-top "var(--spacing-md)"}}
-           [:span.icon.home [:a {:style {:color "var(--text-muted)"}
-                                 :href "https://twitter.com/map_bh"
-                                 :aria-label (get-in txt [:aria :twitter])} [:i.fab.fa-twitter]]]
-           [:span.icon.home [:a {:style {:color "var(--text-muted)"}
-                                 :href "https://github.com/ahmed-machine/mapbh"
-                                 :aria-label (get-in txt [:aria :github])} [:i.fab.fa-github]]]
-           [:span.icon.home [:a {:style {:color "var(--text-muted)"}
-                                 :href "mailto:mapbh.org@gmail.com"
-                                 :aria-label (get-in txt [:aria :email])} [:i.fas.fa-envelope]]]
-           [:span.icon.home [:a {:style {:color "var(--text-muted)"}
-                                 :href "https://instagram.com/map_bh"
-                                 :aria-label (get-in txt [:aria :instagram])} [:i.fab.fa-instagram]]]
-           [:span.icon.home [:a {:style {:color "var(--text-muted)"}
-                                 :href "https://buymeacoffee.com/mapbh"
-                                 :aria-label (get-in txt [:aria :coffee])} [:i.fas.fa-heart]]]]
-          [:div.has-text-centered {:style {:margin-top "var(--spacing-lg)"}}
+          ;; The same labelled links as the footer of the other pages
+          [nav/footer-content]
+          [:div.has-text-centered.home-language
            [:a.button.is-outlined.is-rounded.language-switch
             {:href @(rf/subscribe [::model/switch-language-url])
              :hrefLang (if arabic? "en" "ar")
-             :lang (if arabic? "en" "ar")
-             :style {:font-family "Roboto, Helvetica, sans-serif"}}
+             :lang (if arabic? "en" "ar")}
             (get-in txt [:buttons :language])]]]]))))
 

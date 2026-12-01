@@ -97,7 +97,11 @@
                    :close "Close"
                    :original "(original)"
                    :georectified "(georectified)"
-                   :close-layers "Close the map list"}}
+                   :close-layers "Close the map list"
+                   :transparency "Transparency"
+                   :download "Download this view as an image"
+                   :pin "Pin this map as the base map"
+                   :unpin "Unpin the base map"}}
     :ar {:description (merge {:panel  "تفاصيل"
                               :title-header "العنوان"
                               :scale-header "مقياس"
@@ -118,7 +122,11 @@
                    ;; Still English: translated with the other interface strings
                    :original "(original)"
                    :georectified "(georectified)"
-                   :close-layers "إغلاق قائمة الخرائط"}}} (if arabic? :ar :en)))
+                   :close-layers "إغلاق قائمة الخرائط"
+                   :transparency "الشفافية"
+                   :download "تنزيل هذا العرض كصورة"
+                   :pin "تثبيت هذه الخريطة كخريطة أساس"
+                   :unpin "إلغاء تثبيت خريطة الأساس"}}} (if arabic? :ar :en)))
 
 (defn close-modal
   [state*]
@@ -288,8 +296,9 @@
   [state* arabic?]
   (if-let [layer (get-layer state*)]
     (if-let [transparency (-> layer (aget "options") (aget "opacity"))]
-      [:input {:title "Adjust Transparency"
-               :class (str "slider transparency-slider " (if arabic? "arabic" "english") " " (:selected @state*))
+      [:input {:aria-label (get-in (text nil nil arabic?) [:buttons :transparency])
+               :title (get-in (text nil nil arabic?) [:buttons :transparency])
+               :class (str "slider transparency-slider " (if arabic? "arabic" "english"))
                :on-change (fn [e]
                             (let [new-transparency (/ (.. e -target -value) 100)]
                               (update-transparency layer (.. e -target -value))
@@ -301,12 +310,16 @@
 
 
 (defn download-button
-  [state*]
+  [_ _]
   (let [export-state (reagent/atom :ready)]  ; :ready, :exporting
-    (fn []
-      (let [map (:map @state*)]  ; Get map from current state
-        [:button.download-button.button.is-small.is-light.is-outlined
-         {:class (if (= @export-state :exporting) "is-warning" "is-success") ; yellow when loading, green when ready
+    (fn [state* arabic?]
+      (let [map (:map @state*)  ; Get map from current state
+            label (get-in (text nil nil arabic?) [:buttons :download])]
+        [:button.download-button.map-control-button
+         {:type "button"
+          :aria-label label
+          :title label
+          :aria-busy (= @export-state :exporting)
           :on-click (fn []
                       (when map  ; Only proceed if map exists
                         (reset! export-state :exporting)
@@ -559,8 +572,8 @@
     ;; Add option to locate user
     (-> js/L .-control (.locate (clj->js {:keepCurrentZoomLevel true
                                           :locateOptions (clj->js {:enableHighAccuracy true})
-                                          :followMarkerStyle (clj->js {:radius 5 :fillColor "rgb(241, 70, 104, 0.7)" :weight 5})
-                                          :markerStyle (clj->js {:radius 5 :fillColor "rgb(241, 70, 104, 0.7)" :weight 5})})) (.addTo map));
+                                          :followMarkerStyle (clj->js {:radius 5 :fillColor "rgba(218, 41, 28, 0.7)" :weight 5})
+                                          :markerStyle (clj->js {:radius 5 :fillColor "rgba(218, 41, 28, 0.7)" :weight 5})})) (.addTo map));
 
      ;; Register handlers to update state with new layer so other components can pull the data
     (when map (base-layer-change map state*))
@@ -694,22 +707,30 @@
 
 (defn pin-button
   "Button to pin/unpin current overlay as base layer"
-  [state* _]
+  [state* arabic?]
   (let [base (:base @state*)
         is-pinned (and base (string? base) (.startsWith base "pinned-"))
         selected (:selected @state*)]
     (if (or is-pinned selected)  ; Return button if there's something to show
       (if is-pinned
         ;; Show unpin button if there's a pinned base
-        [:button.pin-button.button.is-warning.is-small.is-light.is-outlined
-         {:on-click #(do (unpin-base state*)
-                        (schedule-url-update! state*))}
-         [:i.fas.fa-unlink]]
+        (let [label (get-in (text nil nil arabic?) [:buttons :unpin])]
+          [:button.pin-button.map-control-button.is-pressed
+           {:type "button"
+            :aria-label label
+            :title label
+            :on-click #(do (unpin-base state*)
+                           (schedule-url-update! state*))}
+           [:i.fas.fa-unlink]])
         ;; Show pin button if no pinned base and there's a selected layer
-        [:button.pin-button.button.is-success.is-small.is-light.is-outlined
-         {:on-click #(do (pin-current-as-base state*)
-                        (schedule-url-update! state*))}
-         [:i.fas.fa-thumbtack]])
+        (let [label (get-in (text nil nil arabic?) [:buttons :pin])]
+          [:button.pin-button.map-control-button
+           {:type "button"
+            :aria-label label
+            :title label
+            :on-click #(do (pin-current-as-base state*)
+                           (schedule-url-update! state*))}
+           [:i.fas.fa-thumbtack]]))
       ;; Return empty div if nothing to show (valid Hiccup)
       [:div])))
 
@@ -883,5 +904,5 @@
            [modal-button state* arabic?]
            [switch-mode state* arabic?]
            [pin-button state* arabic?]
-           (when (= transparency-mode (:mode @state*)) [download-button state*])
+           (when (= transparency-mode (:mode @state*)) [download-button state* arabic?])
            (when (= transparency-mode (:mode @state*)) [transparency-slider state* arabic?])]))})))

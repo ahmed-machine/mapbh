@@ -6,7 +6,7 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "theme_color": "#3273dc",
+  "theme_color": "#ffffff",
   "background_color": "#ffffff",
   "categories": ["education", "reference", "maps", "history"],
   "lang": "en",

@@ -1,16 +1,38 @@
 /* CSS Custom Properties for Design System */
 :root {
-    --primary-color: #2c3e50;
+    /* Colour: site palette */
+    --primary-color: #2c3e50;        /* slate: text and headings */
     --secondary-color: #34495e;
-    --accent-color: #DA291C;
-    --background-light: #fafafa;
+    --brand-green: #2d5016;          /* main actions */
+    --brand-green-dark: #1e3510;
+    --brand-green-light: #eaf0e4;    /* group tags, light buttons */
+    --accent-color: #DA291C;         /* hover, selection, map highlights */
+    --accent-color-dark: #b71c1c;
+
+    /* Colour: text and neutrals (each text colour is at least 4.5:1 on the
+       backgrounds it is used on) */
     --text-color: #2c3e50;
-    --text-muted: #7f8c8d;
+    --text-muted: #5e6b6c;           /* secondary text: 5.5:1 on white */
+    --grey-500: #6b6b6b;             /* small labels and icons: 4.9:1 on --grey-100 */
+    --grey-200: #e5e5e5;             /* borders and dividers */
+    --grey-100: #f5f5f5;             /* subtle backgrounds */
+    --background-light: #fafafa;
+
+    /* Type sizes */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-md: 1.125rem;
+    --text-lg: 1.25rem;
+    --text-xl: 1.75rem;
+    --text-2xl: 2.75rem;
+
+    /* Shape */
     --border-radius: 8px;
     --border-radius-large: 12px;
     --shadow-sm: 0 2px 4px rgba(0,0,0,0.06);
     --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
-    --shadow-lg: 0 8px 24px rgba(0,0,0,0.15);
+
     --transition-fast: all 0.2s ease;
     --transition-smooth: all 0.3s ease;
     --spacing-xs: 0.5rem;
@@ -18,6 +40,11 @@
     --spacing-md: 1.5rem;
     --spacing-lg: 2rem;
     --spacing-xl: 3rem;
+
+    /* Width of the text column on article and other text pages. In rem, not
+       ch: ch follows each element's own font size, so headings would get a
+       wider column than the text under them. */
+    --reading-width: 50rem;
 
     /* Map description dialog */
     --modal-width: min(80vw, 540px);
@@ -50,6 +77,10 @@ main {
 
 #app > .container {
     flex: 1;
+    /* Full width, up to Bulma's maximum. Without this a container with auto
+       side margins in this column is only as wide as its content, which
+       changes as images and fonts load and moves the whole page sideways. */
+    width: 100%;
 }
 
 
@@ -196,7 +227,7 @@ a.navbar-item:hover {
 /* Elegant underline for active navbar items */
 .navbar-item.is-active {
     background-color: transparent !important;
-    color: #000 !important;
+    color: var(--text-color) !important;
     font-weight: 500 !important;
     text-decoration: underline !important;
     text-underline-offset: 6px !important;
@@ -240,8 +271,8 @@ a.navbar-item:hover {
     min-height: 44px;
     margin: auto 0;
     padding: 0 0.25rem;
-    color: #6c757d;
-    font-size: 1rem;
+    color: var(--text-muted);
+    font-size: var(--text-base);
     font-weight: 700;
     letter-spacing: 0.05em;
     white-space: nowrap;
@@ -252,31 +283,26 @@ a.navbar-item:hover {
     align-items: center;
     gap: 0.25rem;
     padding: 0 0.4rem;
-    background: #f5f5f5;
-    border: 1px solid #e0e0e0;
-    border-radius: 6px;
+    background: var(--grey-100);
+    border: 1px solid var(--grey-200);
+    border-radius: var(--border-radius);
     transition: all 0.2s ease;
 }
 
 .language-toggle:hover .language-toggle-pill {
-    background: #e9ecef;
+    background: var(--grey-200);
     color: var(--accent-color);
     border-color: var(--accent-color);
     transform: translateY(-1px);
 }
 
-.language-toggle .lang-code,
-.language-toggle .lang-separator {
-    opacity: 0.5;
-}
-
 .language-toggle .lang-code.is-current {
-    opacity: 1;
+    color: var(--text-color);
 }
 
 /* Wordmark and menu text in the top bar */
 .navbar.is-fixed-top .logo {
-    color: black;
+    color: var(--text-color);
     font-family: 'Comfortaa', serif;
     position: relative;
     z-index: 2;
@@ -346,26 +372,38 @@ a.navbar-item:hover {
     .navbar.is-fixed-top .navbar-menu.is-open .navbar-item {
         min-height: 48px;
         padding: 0 1.5rem;
-        font-size: 1.05rem;
+        font-size: var(--text-md);
         justify-content: flex-start;
     }
 
     .navbar.is-fixed-top[dir="rtl"] .navbar-menu.is-open .navbar-item {
-        font-size: 1.25rem !important;
+        font-size: var(--text-lg) !important;
     }
 }
 
-/* Footer links: 44px targets */
-.footer .social-link {
+/* Footer: the same muted social links as the homepage, 44px targets */
+.footer {
+    padding: 1.5rem 1rem 2rem;
+}
+
+.footer .content.has-text-centered {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-xs);
+}
+
+.social-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-width: 44px;
     min-height: 44px;
-    color: black;
+    color: var(--text-muted);
+    font-size: var(--text-md);
+    transition: var(--transition-fast);
 }
 
-.footer .social-link:hover {
+.social-link:hover {
     color: var(--accent-color);
 }
 
@@ -402,9 +440,9 @@ a.navbar-item:hover {
 
 /* Primary button variant for key actions */
 .home .navbar .button.is-primary {
-    background: #2d5016;
+    background: var(--brand-green);
     color: white;
-    border-color: #2d5016;
+    border-color: var(--brand-green);
     font-weight: 600;
     font-size: 1.1rem;
     min-width: 12rem;
@@ -413,10 +451,10 @@ a.navbar-item:hover {
 }
 
 .home .navbar .button.is-primary:hover {
-    background: #1e3510;
-    border-color: #1e3510;
+    background: var(--brand-green-dark);
+    border-color: var(--brand-green-dark);
     color: white !important;
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-md);
     transform: translateY(-3px);
 }
 
@@ -435,23 +473,17 @@ a.navbar-item:hover {
     transform: translateY(-1px);
 }
 
-.home .icon.home {
-    display: inline-block;
-    padding: 0% 2%;
+.home-tagline {
+    margin-top: var(--spacing-xs);
+    color: var(--text-muted);
 }
 
-/* Homepage social links: 44px targets around the icon */
-.home .icon.home {
-    width: auto;
-    height: auto;
+.home .footer-content .content {
+    margin-top: var(--spacing-md);
 }
 
-.home .icon.home a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
+.home-language {
+    margin-top: var(--spacing-lg);
 }
 
 iframe.video {
@@ -465,17 +497,7 @@ iframe.video {
     .image {margin: 2rem 8rem !important;
             text-align: center;}
     .columns .column .image {margin: 0 !important;}
-    .about p, .contribute p, .articles ul {margin: 1rem 4.5rem;
-                                           text-indent: 1.5em;
-                                           line-height: 1.75em;}
-    .articles ul {margin: 1rem 6.5rem;}
-    .about h1, .contribute h1, .articles h1 {margin: 2rem 4.5rem;}
-    .about .content p {margin-left: 2.5rem; margin-right: 2.5rem; text-indent: 0.75em;}
-    .about .content h2 {margin-left: 1.5rem; margin-right: 1.5rem;}
-    .about .content h3 {margin-left: 2.5rem; margin-right: 2.5rem;}
-    .about .content h4 {margin-left: 3.5rem; margin-right: 3.5rem;}
-    .about .content ul, .about .content ol {margin-left: 7rem; margin-right: 7rem;}
-    .about .content pre {margin-left: 3.25rem; margin-right: 3.25rem; width: fit-content; overflow-x: auto;}
+    .about .content pre {width: fit-content; overflow-x: auto;}
     .about .content table {width: fit-content; margin-left: auto; margin-right: auto;}
 }
 
@@ -486,17 +508,7 @@ iframe.video {
     .about .content div {max-width: 100vw; max-width: 100dvw; overflow-x: auto; box-sizing: border-box;}
     .image {margin: 2rem 0.5rem !important;
             text-align: center;}
-    .about p, .contribute p, .articles ul {margin: 1rem .5rem;
-                                           text-indent: 1.5em;
-                                           line-height: 1.75em;}
-    .articles ul {margin: 1rem .5rem;}
-    .about h1, .contribute h1, .articles h1 {margin: 2rem 1.5rem;}
-    .about .content p {margin-left: 0.5rem; margin-right: 0.5rem; text-indent: 0.75em;}
-    .about .content h2 {margin-left: 0.25rem; margin-right: 0.25rem;}
-    .about .content h3 {margin-left: 0.5rem; margin-right: 0.5rem;}
-    .about .content h4 {margin-left: 0.75rem; margin-right: 0.75rem;}
-    .about .content ul, .about .content ol {margin-left: 2rem; margin-right: 2rem;}
-    .about .content pre {margin-left: 1rem; margin-right: 1rem; overflow-x: auto; max-width: calc(100vw - 2rem); max-width: calc(100dvw - 2rem); box-sizing: border-box;}
+    .about .content pre {overflow-x: auto; max-width: calc(100vw - 2rem); max-width: calc(100dvw - 2rem); box-sizing: border-box;}
     .about .content table {max-width: calc(100vw - 2rem); max-width: calc(100dvw - 2rem); margin-left: auto; margin-right: auto; display: block; overflow-x: auto;}
 }
 
@@ -528,7 +540,7 @@ iframe.video {
 }
 
 .article-card:hover {
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-md);
     transform: translateY(-4px);
 }
 
@@ -548,7 +560,7 @@ iframe.video {
 }
 
 .article-card-title {
-    font-size: 1.4rem;
+    font-size: var(--text-lg);
     font-weight: 600;
     color: var(--text-color);
     margin-bottom: 0.25rem;
@@ -561,7 +573,7 @@ iframe.video {
 }
 
 .article-card .article-card-subtitle {
-    font-size: 0.95rem;
+    font-size: var(--text-sm);
     color: var(--text-muted);
     margin: 0 0 0.25rem;
     text-indent: 0;
@@ -573,7 +585,7 @@ iframe.video {
 
 .article-card .article-card-date {
     color: var(--text-muted);
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
     margin: 0 0 var(--spacing-xs);
     text-indent: 0;
     display: flex;
@@ -583,7 +595,7 @@ iframe.video {
 
 .article-card .article-card-description {
     line-height: 1.6;
-    font-size: 1rem;
+    font-size: var(--text-base);
     margin: 0;
     text-indent: 0;
     display: -webkit-box;
@@ -599,9 +611,6 @@ iframe.video {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
 }
-.about:has(.articles-container) > h1.title {
-    margin: 1rem 0 0;
-}
 
 /* Mobile: tighter card padding */
 @media screen and (max-width: 768px) {
@@ -610,16 +619,6 @@ iframe.video {
     }
 }
 
-.about .title {text-align: center;}
-.about h1.title {font-size: 3rem;}
-.about h4.title {font-size: 2rem;}
-
-/* about */
-.about h1.title:lang(ar), .about h4.title:lang(ar) {font-family: "Amiri", "Scheherazade", serif;}
-
-.about h1.title:lang(en), .about h4.title:lang(en) {font-family: "Crimson Text", serif;
-                                                    font-weight: 400;
-                                                    font-style: normal;}
 
 :lang(ar) {font-family: "Amiri", "Scheherazade", serif;
            .logo{
@@ -725,11 +724,6 @@ iframe.video {
     gap: var(--spacing-sm);
 }
 
-.home .icon.home {
-    transition: var(--transition-smooth);
-    border-radius: 50%;
-    border: 2px solid transparent;
-}
 
 
 /* Language switch button styling - matches other buttons but smaller and grayish */
@@ -741,9 +735,10 @@ iframe.video {
     box-shadow: var(--shadow-sm);
     transition: var(--transition-smooth);
     font-weight: 500;
-    font-size: 0.9rem; /* Slightly smaller font */
-    background: #f8f9fa; /* Light grayish background */
-    color: #6c757d; /* Grayish text color */
+    font-size: var(--text-sm);
+    background: var(--grey-100);
+    color: var(--text-muted);
+    font-family: Roboto, Helvetica, sans-serif;
     position: relative;
     margin: 0 3px;
     box-sizing: border-box;
@@ -755,7 +750,7 @@ iframe.video {
     border-color: var(--accent-color);
     box-shadow: var(--shadow-md);
     transform: translateY(-2px);
-    background: #e9ecef; /* Slightly darker gray on hover */
+    background: var(--grey-200);
 }
 
 /* Arabic text sizing for buttons - 125% larger */
@@ -821,7 +816,7 @@ iframe.video {
 iframe {display:block; margin: 0 auto; text-align: center;}
 
 .quote {margin: 3rem;}
-.quote blockquote {margin: 1rem; padding: 1rem; background-color: #efefef}
+.quote blockquote {margin: 1rem; padding: 1rem; background-color: var(--grey-100); border-radius: var(--border-radius);}
 .quote em {display: block; text-align: right; margin-right: 1rem;}
 
 /* Catalogue */
@@ -836,28 +831,8 @@ iframe {display:block; margin: 0 auto; text-align: center;}
 
 .content .catalogue-toolbar .catalogue-count {
     margin: 0;
-    font-size: 0.9rem;
-}
-
-.catalogue-sort {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.catalogue-sort label {
-    font-size: 0.9rem;
-    white-space: nowrap;
-}
-
-.catalogue-sort .select,
-.catalogue-sort .select select,
-.catalogue-sort-dir {
-    height: 2.25rem;
-}
-
-.catalogue-sort-dir {
-    min-width: 2.25rem;
+    font-size: var(--text-sm);
+    color: var(--grey-500);
 }
 
 /* Table headers that sort: buttons that look like header text */
@@ -877,7 +852,7 @@ iframe {display:block; margin: 0 auto; text-align: center;}
 }
 
 .sort-header .sort-icon {
-    color: #6b6b6b;
+    color: var(--grey-500);
 }
 
 /* Group names that filter the catalogue */
@@ -887,8 +862,11 @@ button.tag {
     cursor: pointer;
 }
 
-.catalogue-group-filter .icon {
-    margin-inline-start: 0.3rem;
+/* Active group filter: the name, then the × that removes it */
+.button.catalogue-group-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .catalogue-empty {
@@ -901,12 +879,12 @@ button.tag {
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 1px solid #ededed;
+    border-top: 1px solid var(--grey-200);
 }
 
 .content ul.catalogue-list li {
     margin: 0;
-    border-bottom: 1px solid #ededed;
+    border-bottom: 1px solid var(--grey-200);
 }
 
 .catalogue-row {
@@ -921,7 +899,29 @@ button.tag {
 
 .catalogue-row:hover,
 .catalogue-row:focus-visible {
-    background: #f6f6f6;
+    background: var(--grey-100);
+}
+
+/* Small picture of each map beside its title */
+.catalogue-thumb {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 4px;
+    background: var(--grey-100);
+    box-shadow: inset 0 0 0 1px var(--grey-200);
+}
+
+.catalogue-title-cell {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.catalogue-row .catalogue-thumb {
+    width: 44px;
+    height: 44px;
 }
 
 .catalogue-row-text {
@@ -944,12 +944,12 @@ button.tag {
 }
 
 .catalogue-row-meta {
-    font-size: 0.85rem;
-    color: #6b6b6b;
+    font-size: var(--text-sm);
+    color: var(--grey-500);
 }
 
 [dir="rtl"] .catalogue-row-title {
-    font-size: 1.1rem;
+    font-size: var(--text-md);
 }
 
 /* English text in an Arabic list keeps its own direction but lines up with
@@ -963,20 +963,17 @@ button.tag {
     flex: 0 0 auto;
     font-size: 1.5rem;
     line-height: 1;
-    color: #8a8a8a;
+    color: var(--grey-500);
 }
 
 @media screen and (max-width: 768px) {
     .catalogue-search .input,
-    .catalogue-search .icon,
-    .catalogue-sort .select,
-    .catalogue-sort .select select,
-    .catalogue-sort-dir {
+    .catalogue-search .icon {
         height: 44px;
     }
 
-    .catalogue-sort-dir {
-        min-width: 44px;
+    .button.catalogue-group-filter {
+        min-height: 44px;
     }
 }
 
@@ -991,19 +988,19 @@ button.tag {
     min-height: 44px;
     padding: 12px 20px;
     border: none;
-    border-radius: 25px;
-    background: #3273dc;
+    border-radius: 999px;
+    background: var(--brand-green);
     color: white;
-    font-size: 14px;
+    font-size: var(--text-sm);
     font-weight: 500;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(50, 115, 220, 0.4);
-    transition: all 0.3s ease;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-smooth);
 }
 
 .install-button:hover {
+    background: var(--brand-green-dark);
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(50, 115, 220, 0.5);
 }
 
 .install-button[hidden] {
@@ -1011,24 +1008,15 @@ button.tag {
 }
 
 body.map-page .install-button {
-    top: calc(var(--navbar-height) + 64px);
+    top: calc(var(--navbar-height) + 72px);
     bottom: auto;
     right: 10px;
     padding: 8px 14px;
-    font-size: 13px;
+    font-size: var(--text-sm);
 }
 
 /* Map information page */
-.map-info-page {
-    margin-top: 3rem;
-    margin-bottom: 3rem;
-}
-
 @media screen and (max-width: 768px) {
-    .map-info-page {
-        margin-top: 1.5rem;
-    }
-
     /* The map image straight after the title and buttons */
     .map-info-body {
         display: flex;
@@ -1038,4 +1026,296 @@ body.map-page .install-button {
     .map-info-body > .map-thumbnail-section {
         order: -1;
     }
+}
+
+/* ── Pages ──────────────────────────────────────────────────────────────
+   Every page except the homepage and the map: the same top spacing, the
+   same title, and text set in a readable column. */
+
+.page {
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+}
+
+.title.page-title {
+    margin: 0 auto 1.5rem;
+    color: var(--text-color);
+    font-family: "Crimson Text", serif;
+    font-size: var(--text-2xl);
+    font-weight: 400;
+    line-height: 1.15;
+    text-align: center;
+}
+
+.title.page-title:lang(ar),
+.page-subtitle:lang(ar) {
+    font-family: "Amiri", "Scheherazade", serif;
+}
+
+/* A record, not a text page: the title lines up with the breadcrumb */
+.title.page-title.is-start {
+    text-align: start;
+}
+
+.page-subtitle {
+    max-width: var(--reading-width);
+    margin: -0.75rem auto 1.5rem;
+    color: var(--text-muted);
+    font-family: "Crimson Text", serif;
+    font-size: var(--text-xl);
+    line-height: 1.3;
+    text-align: center;
+}
+
+.page > .page-subtitle:last-child {
+    margin-bottom: 1.5rem;
+}
+
+@media screen and (max-width: 768px) {
+    .page {
+        padding-top: 1.5rem;
+    }
+
+    .title.page-title {
+        font-size: 2.25rem;
+    }
+
+    .page-subtitle {
+        font-size: var(--text-lg);
+    }
+}
+
+/* Reading width: one column for text and headings. Images may be wider. */
+.about > p,
+.about > ul,
+.about > ol,
+.about > h2,
+.about > h3,
+.about > h4,
+.about > blockquote,
+.about > .quote,
+.about .content > p,
+.about .content > ul,
+.about .content > ol,
+.about .content > h2,
+.about .content > h3,
+.about .content > h4,
+.about .content > blockquote,
+.contribute > p,
+.contribute > ul {
+    max-width: var(--reading-width);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.about > p,
+.contribute > p {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    text-indent: 1.5em;
+    line-height: 1.75em;
+}
+
+.about .content > p {
+    text-indent: 0.75em;
+}
+
+.about .content > ul,
+.about .content > ol {
+    padding-inline-start: 2em;
+}
+
+.contribute > ul {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding-inline-start: 2em;
+}
+
+/* Section headings inside articles */
+.about > h2 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    font-size: var(--text-lg);
+}
+
+.about .content > h2.article-heading {
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+    font-size: 2.25em;
+    font-weight: 600;
+}
+
+.about .content > h3.article-subheading {
+    margin-top: 1.25em;
+    margin-bottom: 0.5em;
+    font-size: 1.35em;
+    font-weight: 600;
+}
+
+/* The descriptive part of a heading such as "Step 1: get the map" */
+.heading-detail {
+    font-weight: normal;
+}
+
+/* Links inside running text are underlined: their colour alone is too
+   close to the text around them */
+.about :is(p, li) a,
+.contribute :is(p, li) a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* Article images */
+.image img.is-narrow {
+    max-width: 60%;
+    margin: 0 auto;
+}
+
+.image-row {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.image-row.is-wrapping {
+    flex-wrap: wrap;
+}
+
+.image-row img.is-tall,
+.image-row img.is-short {
+    object-fit: contain;
+}
+
+.image-row img.is-tall {
+    max-height: 600px;
+}
+
+.image-row img.is-short {
+    max-height: 200px;
+}
+
+.table.is-centered {
+    margin: 0 auto;
+}
+
+/* Language link at the top of an article */
+.article-language-link {
+    display: table;
+    margin: 0 auto 1.5rem;
+}
+
+/* ── Site colours for Bulma components ───────────────────────────────── */
+
+/* Group names: light green. Years: grey. */
+.tag.tag-group {
+    background-color: var(--brand-green-light);
+    color: var(--brand-green);
+}
+
+button.tag.tag-group:hover {
+    background-color: #dbe6d2;
+}
+
+.tag.tag-year {
+    background-color: var(--grey-100);
+    color: var(--text-color);
+}
+
+.button.is-brand {
+    background-color: var(--brand-green);
+    border-color: transparent;
+    color: white;
+}
+
+.button.is-brand:hover,
+.button.is-brand:focus {
+    background-color: var(--brand-green-dark);
+    color: white;
+}
+
+.button.is-brand-light {
+    background-color: var(--brand-green-light);
+    border-color: transparent;
+    color: var(--brand-green);
+}
+
+.button.is-brand-light:hover,
+.button.is-brand-light:focus {
+    background-color: #dbe6d2;
+    color: var(--brand-green-dark);
+}
+
+/* ── Keyboard focus ───────────────────────────────────────────────────── */
+
+:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* Bulma draws its own focus style on fields; containers focused by script
+   (the skip link's target, the map dialog) need no ring */
+.input:focus-visible,
+.select select:focus-visible,
+main:focus-visible,
+.map-dialog:focus-visible {
+    outline: none;
+}
+
+/* ── Map information page ─────────────────────────────────────────────── */
+
+.map-info-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: -0.75rem;
+}
+
+.map-info-actions {
+    margin-top: 1rem;
+}
+
+.content .title.map-info-section-title {
+    margin-bottom: 0.5rem;
+}
+
+.map-thumbnail-section {
+    margin-bottom: 2rem;
+}
+
+.map-thumbnail-section > .columns {
+    margin-top: 1rem;
+}
+
+.map-thumbnail-img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--grey-200);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.image .map-thumbnail-img.is-single {
+    width: auto;
+    max-width: min(100%, 600px);
+}
+
+/* ── Catalogue table ──────────────────────────────────────────────────── */
+
+.catalogue-actions-col {
+    width: 120px;
+}
+
+[dir="rtl"] .catalogue-actions {
+    justify-content: flex-end;
+}
+
+/* A centred line in an article is not indented */
+.about .content > p.has-text-centered {
+    text-indent: 0;
+}
+
+/* Inline code: the site's dark red instead of Bulma's pink (3.3:1) */
+code {
+    color: var(--accent-color-dark);
 }

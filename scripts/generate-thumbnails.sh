@@ -106,6 +106,11 @@ for png in "$THUMBNAILS_DIR"/*.png; do
     make_webp_copies "$png"
 done
 
+# The small pictures in the catalogue, kept in the repository
+echo ""
+echo "=== Catalogue pictures ==="
+"$(dirname "$0")/make-catalogue-thumbnails.sh" "$THUMBNAILS_DIR"
+
 echo ""
 echo "=== Thumbnail generation complete ==="
 echo "Thumbnails saved to: $THUMBNAILS_DIR"

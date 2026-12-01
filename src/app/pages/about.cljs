@@ -4,8 +4,8 @@
 
 
 (defn en []
-  [:div.container.about
-   [:h1.title "About this project"]
+  [:div.container.about.page
+   [:h1.title.page-title "About this project"]
    [:p  "Bahrain has always been an archipelago in a state of flux. In antiquity, residents terraformed this landscape with burial mounds spanning one of the world's largest cemeteries and extensive, centuries-old irrigation canals flowing from once-plentiful freshwater springs as recently as the 1980s. Bahrain's green belt and many villages formed around springs and along canals on the northern, western, and eastern coasts. In the sea, many of Bahrain's deep harbours were dredged up thousands of years ago to allow ships to dock in capital cities now in ruins. Bahrain's many towns transformed the islands' shorelines in pursuit of limestone cliffs to build temples and homes. No part of Bahrain was unloved, even its seabed was actively maintained where there were pearl oyster beds, bountiful coral reefs, and bubbling freshwater springs (چواچب)."]
    [:p "Change is a constant in these islands and has only accelerated since the 1970s with explosive population growth. As irrigation canals flowed dry and springs drained empty, Bahrain's plantations, ancient coral reefs, and seabeds were reclaimed by an all-encompassing urban sprawl. Bahrain's numerous villages would disappear with depopulation, absorption into the urban sprawl, and the bulldozing of the green belt surrounding them for commercial and residental projects. With their lifeblood dry and way of life gone, few villages retain any of their historic agricultural signifiers or trades today."]
    [:p "To accommodate its growth, Bahrain's landmass grew with land reclamation from 620km² in 1965 to 780km² in 2020 (roughly a ~25% increase) which accompanied a near doubling in urbanized land cover. Bahrain's largest cities, Manama and Muharraq, virtually retain none of their original shoreline as the coastline now plays host to many artifical islands of varying shapes and sizes. Yet, as climate change marches on at an increasingly rapid pace, Bahrain is once again on the cusp of drastic change as one of the world's most at-risk nations in danger of losing vast swaths of coastlines to rising sea levels."]
@@ -28,8 +28,8 @@
 
 
 (defn ar []
-  [:div.container.about.ar (arabic-attrs)
-   [:h1.title "نبذة عن المشروع"]
+  [:div.container.about.ar.page (arabic-attrs)
+   [:h1.title.page-title "نبذة عن المشروع"]
    [:p  "لم تزل البحرين جزرًا في تبديل دائم وتغيير. في سالف الزمان قلّب أهلها الأرض يشيّدون جثىً فجعلوا منها مقابر دلمون من اعظم ما يكون في العالم وفجّروا فيها قنوات ريّ تجري من عيون عذبة لم ينضب ماؤها حتى الثمانينيات. ومن تلك العيون والقنوات (السيبان) أزهر نطاق البحرين الأخضر على سواحلها شمالا وشرقا وغربا. وفي البحر جُرّفت مواني البحرين العميقة من آلاف السنين لترسو السفن في عواصم صارت اليوم اطلالا. وغيّر حضر البحرين تركيبة سواحل جزرها سعيًا وراء أجراف الحجر الجيري ليتخذوا منها بيوتًا ومعابد. فليس في البحرين شبر لم يغمره الحب والاهتمام، حتى قيعان البحار بمحارها ومرجانها وينابيعها النضّاخة العذبة (الچواچب) كانت تحت رعاية دائمة." ]
    [:p "التغيير سنة الحياة على هذه الجزر ولم يزده التفجّر السكانيّ في السبعينيات الا سرعةً. فلمّا جفّت القنوات ونضبت العيون غمر الزحف العمراني الأخضر واليابس في البحرين من المرجان العتيق والمزارع الخصبة وقيعان البحر، وقفرت القرى بعد الهجر السكاني والتمدين وهدْم ما حولها من نطاق البحرين الأخضر لخدمة مشاريع سكنية وتجارية. بجفاف شريان حياتها وتلاشي أسلوب عيشها لم تبقى سوى قرىً معدودة استطاعت الحفاظ على سماتها الزراعية والحرفية العتيقة."]
    [:p "لاستيعاب هذا النمو كبرت مساحة البحرين الأرضية مع ردم البحر من ٦٢٠ كم² في ١٩٦٥ الى  ٧٨٠ كم² في ٢٠٢٠ اي بنسبة ٢٥٪، صاحبه تضاعفٌ في الغطاء المدني. ولا تكاد مدن البحرين الكبرى المنامة والمحرق تحتفظ على سواحلها الأصلية لما تحمله السواحل من جزر اصطناعية على شتى الاشكال والاحجام. ونتيجة تسارع التحوّل المناخي وارتفاع مستوى البحر أضحت البحرين مجددًا على ابواب تحوّل جذريّ يهدّد بضياع مساحات واسعة من سواحلها."]
