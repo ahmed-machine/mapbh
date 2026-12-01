@@ -76,34 +76,11 @@ window.addEventListener('appinstalled', function(evt) {
 function showInstallButton() {
   // Create install button if it doesn't exist
   if (!installButton) {
+    // Styled by .install-button in style.css
     installButton = document.createElement('button');
-    installButton.innerHTML = '📱 Install mapBH';
-    installButton.style.cssText = `
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 10000;
-      background: #3273dc;
-      color: white;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 25px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(50, 115, 220, 0.4);
-      transition: all 0.3s ease;
-    `;
-
-    installButton.addEventListener('mouseenter', function() {
-      this.style.transform = 'translateY(-2px)';
-      this.style.boxShadow = '0 6px 20px rgba(50, 115, 220, 0.5)';
-    });
-
-    installButton.addEventListener('mouseleave', function() {
-      this.style.transform = 'translateY(0)';
-      this.style.boxShadow = '0 4px 12px rgba(50, 115, 220, 0.4)';
-    });
+    installButton.type = 'button';
+    installButton.className = 'install-button';
+    installButton.textContent = '📱 Install mapBH';
 
     installButton.addEventListener('click', function() {
       if (deferredPrompt) {
@@ -123,11 +100,11 @@ function showInstallButton() {
     document.body.appendChild(installButton);
   }
 
-  installButton.style.display = 'block';
+  installButton.hidden = false;
 }
 
 function hideInstallButton() {
   if (installButton) {
-    installButton.style.display = 'none';
+    installButton.hidden = true;
   }
 }

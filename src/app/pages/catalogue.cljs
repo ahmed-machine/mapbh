@@ -14,9 +14,18 @@
     {:page {:title "فهرس الخرائط"
             :subtitle "تصفح وابحث جميع الخرائط"
             :search-placeholder "ابحث في الخرائط..."
-            :include-backlog "خرائط لم تنشر"
+            :search-label "ابحث في الخرائط"
             :sort-by "ترتيب حسب:"
-            :showing-count (fn [filtered total] (str "عرض " filtered " من " total " خريطة"))}
+            :ascending "تصاعدي"
+            :descending "تنازلي"
+            :showing-count (fn [filtered total] (str "عرض " filtered " من " total " خريطة"))
+            :no-results (fn [term group]
+                          (str "لا توجد خرائط تطابق «" term "»"
+                               (when-not (str/blank? group) (str " في مجموعة " group))
+                               "."))
+            :clear-search "مسح البحث"
+            :show-group (fn [group] (str "عرض خرائط مجموعة " group))
+            :remove-group (fn [group] (str "إزالة تصفية المجموعة " group))}
      :buttons {:info "تفاصيل"
                :view "عرض"}
      :table {:title "العنوان"
@@ -24,14 +33,22 @@
              :group "المجموعة"
              :scale "المقياس"
              :source "المصدر"
-             :issuer "الناشر"
-             :needs-processing "في الارشيف"}}
+             :issuer "الناشر"}}
     {:page {:title "Catalogue"
             :subtitle "Browse and search through maps"
             :search-placeholder "Search maps..."
-            :include-backlog "Include backlog"
+            :search-label "Search maps"
             :sort-by "Sort by:"
-            :showing-count (fn [filtered total] (str "Showing " filtered " of " total " maps"))}
+            :ascending "Ascending"
+            :descending "Descending"
+            :showing-count (fn [filtered total] (str "Showing " filtered " of " total " maps"))
+            :no-results (fn [term group]
+                          (str "No maps match “" term "”"
+                               (when-not (str/blank? group) (str " in " group))
+                               "."))
+            :clear-search "Clear search"
+            :show-group (fn [group] (str "Show maps in " group))
+            :remove-group (fn [group] (str "Remove the " group " filter"))}
      :buttons {:info "Info"
                :view "View"}
      :table {:title "Title"
@@ -39,8 +56,7 @@
              :group "Group"
              :scale "Scale"
              :source "Source"
-             :issuer "Issuer"
-             :needs-processing "Needs Processing"}}))
+             :issuer "Issuer"}}))
 
 (defn- generate-json-ld*
   "Generate JSON-LD structured data for the map catalogue dataset. Primarily used for SEO indexing."
@@ -184,94 +200,132 @@
       (reverse sorted)
       sorted)))
 
+(def ^:private sort-keys [:title :year :group :scale :source :issuer])
+
+;; Below this width the catalogue is a list of rows instead of a table
+(def ^:private phone-query "(max-width: 768px)")
+
+(defn- primary-group [item]
+  (if (:all-groups item)
+    (first (:all-groups item))
+    (:group item)))
+
+(defn- set-sort!
+  "Sort by `key`: a new key starts ascending, the current key flips direction."
+  [sort-state key]
+  (swap! sort-state
+         (fn [state]
+           (if (= (:sort-key state) key)
+             (assoc state :sort-dir (if (= (:sort-dir state) :asc) :desc :asc))
+             (assoc state :sort-key key :sort-dir :asc)))))
+
+(defn- group-button
+  "A group name that filters the catalogue to that group."
+  [group txt selected-group-filter update-url-fn]
+  [:button.tag.is-info.is-light
+   {:type "button"
+    :aria-label ((get-in txt [:page :show-group]) group)
+    :on-click #(do (reset! selected-group-filter group)
+                   (update-url-fn))}
+   group])
+
 (defn catalogue-table
-  "Render the catalogue table"
-  [data sort-state language selected-group-filter update-url-fn]
+  "Tablets and desktops: the catalogue as a table, sorted by its headers."
+  [sorted-data sort-state language selected-group-filter update-url-fn]
   (let [{:keys [sort-key sort-dir]} @sort-state
-        sorted-data (sort-data data sort-key sort-dir)
         arabic? (= language :ar)
         txt (text arabic?)
-
-        header-click (fn [key]
-                       (swap! sort-state
-                              (fn [state]
-                                (if (= (:sort-key state) key)
-                                  (assoc state :sort-dir (if (= (:sort-dir state) :asc) :desc :asc))
-                                  (assoc state :sort-key key :sort-dir :asc))))
-                       (update-url-fn))
-
-        sort-icon (fn [key]
+        header (fn [key]
+                 [:th {:aria-sort (if (= sort-key key)
+                                    (if (= sort-dir :asc) "ascending" "descending")
+                                    "none")}
+                  [:button.sort-header
+                   {:type "button"
+                    :on-click #(do (set-sort! sort-state key)
+                                   (update-url-fn))}
+                   (get-in txt [:table key])
+                   [:span.sort-icon {:aria-hidden true}
                     (when (= sort-key key)
-                      (if (= sort-dir :asc) "↑" "↓")))]
+                      (if (= sort-dir :asc) "↑" "↓"))]]])]
 
     [:div.table-container {:style {:overflow-x "auto"}}
      [:table.table.is-striped.is-hoverable.is-fullwidth.is-narrow-mobile
       [:thead
        [:tr
         [:th {:style {:width "120px"}}] ;; Actions column - no text, fixed width
-        [:th {:on-click #(header-click :title)
-              :style {:cursor "pointer"}}
-         (str (get-in txt [:table :title]) " ") [:span.has-text-grey-light (sort-icon :title)]]
-        [:th {:on-click #(header-click :year)
-              :style {:cursor "pointer"}}
-         (str (get-in txt [:table :year]) " ") [:span.has-text-grey-light (sort-icon :year)]]
-        [:th {:on-click #(header-click :group)
-              :style {:cursor "pointer"}}
-         (str (get-in txt [:table :group]) " ") [:span.has-text-grey-light (sort-icon :group)]]
-        [:th {:on-click #(header-click :scale)
-              :style {:cursor "pointer"}}
-         (str (get-in txt [:table :scale]) " ") [:span.has-text-grey-light (sort-icon :scale)]]
-        [:th {:on-click #(header-click :source)
-              :style {:cursor "pointer"}}
-         (str (get-in txt [:table :source]) " ") [:span.has-text-grey-light (sort-icon :source)]]
-        [:th {:on-click #(header-click :issuer)
-              :style {:cursor "pointer"}}
-         (str (get-in txt [:table :issuer]) " ") [:span.has-text-grey-light (sort-icon :issuer)]]]]
+        (for [key sort-keys]
+          ^{:key key} [header key])]]
       [:tbody
        (doall
         (for [item sorted-data]
-          [:tr {:key (:map-id item)
-}
+          [:tr {:key (:map-id item)}
            ;; Actions column moved to first position
            [:td
-            (let [primary-group (if (:all-groups item)
-                                    (first (:all-groups item))
-                                    (:group item))
-                    is-viewable (not= false (:viewable item))]
-                [:div.buttons.are-small {:style (when (= language :ar) {:justify-content "flex-end"})}
+            (let [is-viewable (not= false (:viewable item))]
+              [:div.buttons.are-small {:style (when arabic? {:justify-content "flex-end"})}
+               [:a.button.is-light.is-small
+                {:href (routes/map-info-url (primary-group item) (:map-id item))}
+                [:i.fas.fa-info-circle {:style (icon-margin language)}]
+                (get-in txt [:buttons :info])]
+               (when is-viewable
                  [:a.button.is-light.is-small
-                  {:href (routes/map-info-url primary-group (:map-id item))}
-                  [:i.fas.fa-info-circle {:style (icon-margin language)}]
-                  (get-in (text (= language :ar)) [:buttons :info])]
-                 (when is-viewable
-                   [:a.button.is-light.is-small
-                    {:href (str (routes/url-for :map)
-                                "?map=" (js/encodeURIComponent (:map-id item))
-                                "&flyTo=true")}
-                    [:i.fas.fa-map {:style (icon-margin language)}]
-                    (get-in (text (= language :ar)) [:buttons :view])])])]
+                  {:href (str (routes/url-for :map)
+                              "?map=" (js/encodeURIComponent (:map-id item))
+                              "&flyTo=true")}
+                  [:i.fas.fa-map {:style (icon-margin language)}]
+                  (get-in txt [:buttons :view])])])]
            [:td [:strong (:title item)]]
            [:td (when (:year item) (:year item))]
            [:td
-            (if (:all-groups item)
-              [:div.field.is-grouped.is-grouped-multiline
-               (for [group (:all-groups item)]
-                 [:div.control {:key group}
-                  [:span.tag.is-info.is-light.is-clickable
-                   {:style {:cursor "pointer"}
-                    :on-click #(do
-                                (reset! selected-group-filter group)
-                                (update-url-fn))}
-                   group]])]
-              [:span.tag.is-info.is-light.is-clickable
-               {:style {:cursor "pointer"}
-                :on-click #(do
-                             (reset! selected-group-filter (:group item))
-                             (update-url-fn))}
-               (:group item)])]
+            [:div.field.is-grouped.is-grouped-multiline
+             (for [group (or (:all-groups item) [(:group item)])]
+               [:div.control {:key group}
+                [group-button group txt selected-group-filter update-url-fn]])]]
            [:td (:scale item)]
            [:td (:source item)]
            [:td (:issuer item)]]))]]]))
+
+(defn catalogue-list
+  "Phones: one two-line row per map (title; year, group and scale). The whole
+   row opens the map's page."
+  [sorted-data]
+  [:ul.catalogue-list
+   (for [item sorted-data]
+     ^{:key (:map-id item)}
+     [:li
+      [:a.catalogue-row {:href (routes/map-info-url (primary-group item) (:map-id item))}
+       ;; dir "auto": a title shown in English on an Arabic page is cut at its
+       ;; end, not its beginning
+       [:span.catalogue-row-text
+        [:span.catalogue-row-title {:dir "auto"} (:title item)]
+        [:span.catalogue-row-meta {:dir "auto"}
+         (str/join " · " (remove str/blank? [(some-> (:year item) str) (:group item) (:scale item)]))]]
+       ;; Mirrors itself in right-to-left text
+       [:span.catalogue-row-chevron {:aria-hidden true} "›"]]])])
+
+(defn sort-control
+  "Sort key and direction, shown at every width."
+  [sort-state txt update-url-fn]
+  (let [{:keys [sort-key sort-dir]} @sort-state
+        ascending? (= sort-dir :asc)
+        direction (get-in txt [:page (if ascending? :ascending :descending)])]
+    [:div.catalogue-sort
+     [:label {:for "catalogue-sort"} (get-in txt [:page :sort-by])]
+     [:div.select
+      [:select#catalogue-sort
+       {:value (name sort-key)
+        :on-change (fn [e]
+                     (swap! sort-state assoc :sort-key (keyword (.. e -target -value)) :sort-dir :asc)
+                     (update-url-fn))}
+       (for [key sort-keys]
+         ^{:key key} [:option {:value (name key)} (get-in txt [:table key])])]]
+     [:button.button.catalogue-sort-dir
+      {:type "button"
+       :aria-label direction
+       :title direction
+       :on-click #(do (swap! sort-state assoc :sort-dir (if ascending? :desc :asc))
+                      (update-url-fn))}
+      [:span {:aria-hidden true} (if ascending? "↑" "↓")]]]))
 
 (defn search-filter
   "Filter data based on search term, matching all words"
@@ -348,13 +402,19 @@
                              (some-> @url-timer js/clearTimeout)
                              (reset! url-timer (js/setTimeout update-url-fn search-url-delay-ms)))
         flush-url-fn (fn []
-                       (when @url-timer (update-url-fn)))]
+                       (when @url-timer (update-url-fn)))
+        phone-mql (.matchMedia js/window phone-query)
+        phone? (r/atom (.-matches phone-mql))
+        on-phone-change (fn [e] (reset! phone? (.-matches e)))]
     (r/create-class
      {;; A write still pending when the page is left would land on whichever
       ;; catalogue entry comes next (Back from one search to another).
       :component-will-unmount (fn []
                                 (some-> @url-timer js/clearTimeout)
-                                (reset! url-timer nil))
+                                (reset! url-timer nil)
+                                (.removeEventListener phone-mql "change" on-phone-change))
+      :component-did-mount (fn []
+                             (.addEventListener phone-mql "change" on-phone-change))
       :reagent-render
       (fn []
       (let [language @language*
@@ -363,6 +423,7 @@
             all-data (flatten-map-data language)
             group-filtered-data (group-filter @selected-group-filter all-data)
             filtered-data (search-filter @search-term group-filtered-data)
+            sorted-data (sort-data filtered-data (:sort-key @sort-state) (:sort-dir @sort-state))
             json-ld (generate-json-ld language all-data)]
         [:div.container (merge {:style {:margin-top "4rem" :margin-bottom "2rem" :padding "0 1rem"}}
                                (when arabic? (rtl-attrs)))
@@ -374,10 +435,11 @@
           [:p.subtitle.has-text-centered-mobile (get-in txt [:page :subtitle])]
 
           ;; Mobile-first search field
-          [:div.field
+          [:div.field.catalogue-search
            [:div.control (if arabic? {:class "has-icons-right"} {:class "has-icons-left"})
             [:input.input
-             {:type "text"
+             {:type "search"
+              :aria-label (get-in txt [:page :search-label])
               :placeholder (get-in txt [:page :search-placeholder])
               :value @search-term
               :on-change #(do
@@ -385,41 +447,38 @@
                            (update-url-soon-fn))
               :on-blur flush-url-fn}]
             [:span.icon (if arabic? {:class "is-right"} {:class "is-left"})
-             [:i.fas.fa-search]]]]
+             [:i.fas.fa-search]]]]]
 
-          ;; Include Backlog checkbox
-          [:div.field
-           [:div.control
-            ]]]
-
-          ;; Group filter button (mobile-friendly)
+          ;; Active group filter, with a button to remove it
           (when (not (str/blank? @selected-group-filter))
             [:div.field
              [:div.control
-              [:button.button.is-small.is-info.is-light
-               {:on-click #(do
+              [:button.button.is-small.is-info.is-light.catalogue-group-filter
+               {:type "button"
+                :aria-label ((get-in txt [:page :remove-group]) @selected-group-filter)
+                :on-click #(do
                             (reset! selected-group-filter "")
                             (update-url-fn))}
-               (if arabic?
-                 [:<>
-                  [:span.icon.is-small [:i.fas.fa-times {:style {:margin-right "0.3rem"}}]]
-                  [:span @selected-group-filter]]
-                 [:<>
-                  [:span @selected-group-filter]
-                  [:span.icon.is-small [:i.fas.fa-times {:style {:margin-left "0.3rem"}}]]])]]])
+               [:span @selected-group-filter]
+               [:span.icon.is-small [:i.fas.fa-times]]]]])
 
-          ;; Mobile-responsive level
-          [:div.level.is-mobile
-           [:div (if arabic? {:class "level-right"} {:class "level-left"})
-            [:div.level-item
-             [:p.has-text-grey.is-size-7-mobile
-              ((get-in txt [:page :showing-count]) (count filtered-data) (count all-data))]]]
-           ;; Sort controls - hidden on mobile, shown on tablet+
-           [:div (if arabic? {:class "level-left is-hidden-mobile"} {:class "level-right is-hidden-mobile"})
-            [:div.level-item
-             [:div.field.is-grouped
-              [:div.control
-               [:div.tags.has-addons
-                [:span.tag.is-small (get-in txt [:page :sort-by])]
-                [:span.tag.is-info.is-small (name (:sort-key @sort-state))]]]]]]]
-          [catalogue-table filtered-data sort-state language selected-group-filter update-url-fn]]))})))
+          [:div.catalogue-toolbar
+           [:p.has-text-grey.catalogue-count {:aria-live "polite"}
+            ((get-in txt [:page :showing-count]) (count filtered-data) (count all-data))]
+           [sort-control sort-state txt update-url-fn]]
+
+          (cond
+            (empty? sorted-data)
+            [:div.catalogue-empty
+             [:p ((get-in txt [:page :no-results]) @search-term @selected-group-filter)]
+             [:button.button.is-light
+              {:type "button"
+               :on-click #(do (reset! search-term "")
+                              (update-url-fn))}
+              (get-in txt [:page :clear-search])]]
+
+            @phone?
+            [catalogue-list sorted-data]
+
+            :else
+            [catalogue-table sorted-data sort-state language selected-group-filter update-url-fn])]))})))

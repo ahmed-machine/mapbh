@@ -89,9 +89,15 @@
                               :additional-link "Additional Link"
                               :additional-link-2 "Additional Link 2"
                               :additional-link-3 "Additional Link 3"} details)
-         :buttons {:switch-mode {:transparency "Transparency Mode"
-                                 :split "Split Mode"}
-                   :description "Description"}}
+         :buttons {:switch-mode {:label "Map view"
+                                 :transparency "Overlay"
+                                 :split "Split"}
+                   :description "Description"
+                   :details "Details: "
+                   :close "Close"
+                   :original "(original)"
+                   :georectified "(georectified)"
+                   :close-layers "Close the map list"}}
     :ar {:description (merge {:panel  "تفاصيل"
                               :title-header "العنوان"
                               :scale-header "مقياس"
@@ -103,33 +109,50 @@
                               :additional-link "رابط إضافي"
                               :additional-link-2 "رابط إضافي ثاني"
                               :additional-link-3 "رابط إضافي ثالث"} ar-details)
-         :buttons {:switch-mode {:transparency "شفاف"
+         :buttons {:switch-mode {:label "طريقة العرض"
+                                 :transparency "شفاف"
                                  :split "ابو قسمين"}
-                   :description  "تفاصيل"}}} (if arabic? :ar :en)))
+                   :description  "تفاصيل"
+                   :details "تفاصيل: "
+                   :close "إغلاق"
+                   ;; Still English: translated with the other interface strings
+                   :original "(original)"
+                   :georectified "(georectified)"
+                   :close-layers "إغلاق قائمة الخرائط"}}} (if arabic? :ar :en)))
 
 (defn close-modal
-  "Close modal with proper transition back to button state"
   [state*]
-  ;; Immediately close modal without opacity fade
-  (swap! state* assoc :show-description? false :morphing? false))
+  (swap! state* assoc :show-description? false))
+
+(defn- selected-details
+  "The selected map's data with its text in the page language."
+  [state* arabic?]
+  (when-let [map-info (get maps (second (:selected @state*)))]
+    (let [lang (if arabic? :ar :en)]
+      (merge map-info
+             {:title (get-map-text map-info lang :title)
+              :description (get-map-text map-info lang :description)
+              :notes (get-map-text map-info lang :notes)
+              :submitted-by (get-map-text map-info lang :submitted-by)}))))
 
 (defn modal-description-content
-  "Reusable modal content component that can be embedded or used in traditional modal"
+  "The selected map's details. Rows with nothing to show are left out."
   [state* arabic?]
-  (let [;; Get map data
+  (let [details (selected-details state* arabic?)
         selected-map-id (second (:selected @state*))
-        details (when-let [map-info (get maps selected-map-id)]
-                  (merge map-info
-                         {:title (get-map-text map-info (if arabic? :ar :en) :title)
-                          :description (get-map-text map-info (if arabic? :ar :en) :description)
-                          :notes (get-map-text map-info (if arabic? :ar :en) :notes)
-                          :submitted-by (get-map-text map-info (if arabic? :ar :en) :submitted-by)}))
-        txt (:description (text details details arabic?))]
+        txt (:description (text details details arabic?))
+        buttons (get-in (text nil nil arabic?) [:buttons])
+        present? (fn [v] (and (some? v) (not (str/blank? (str v)))))
+        extra-link (fn [href label]
+                     [:a {:href (get-cdn-url href) :target "_blank" :rel "noopener"}
+                      [:div.panel-block.modal-link-block
+                       [:span.icon.home [:i.fas.fa-external-link-alt]]
+                       label]])]
     [:div.modal-inner-content {:lang (if arabic? "ar" "en") :dir (if arabic? "rtl" "ltr")}
-     [:p.panel-block [:strong (:title-header txt)] ": "
-      (:title txt)]
-     [:div.panel-block [:strong (:scale-header txt)] ": " (:scale txt)]
-     (when (:description txt)
+     [:h2#map-dialog-title.map-dialog-title (:title txt)]
+     (when (present? (:scale txt))
+       [:div.panel-block [:strong (:scale-header txt)] ": " (:scale txt)])
+     (when (present? (:description txt))
        [:p.panel-block.description-text
         (:description txt)])
      (when selected-map-id
@@ -138,52 +161,74 @@
          [:span.icon.home [:i.fas.fa-info-circle]]
          (:info-page txt)]])
      (when (:link-1 details)
-       [:a {:href (get-cdn-url (:link-1 details))
-            :target "_blank"}
-        [:div.panel-block.modal-link-block
-         [:span.icon.home [:i.fas.fa-external-link-alt]]
-         (or (:link-1-label details)
-             (:additional-link txt))]])
+       (extra-link (:link-1 details) (or (:link-1-label details) (:additional-link txt))))
      (when (:link-2 details)
-       [:a {:href (get-cdn-url (:link-2 details))
-            :target "_blank"}
-        [:div.panel-block.modal-link-block
-         [:span.icon.home [:i.fas.fa-external-link-alt]]
-         (or (:link-2-label details)
-             (:additional-link-2 txt))]])
+       (extra-link (:link-2 details) (or (:link-2-label details) (:additional-link-2 txt))))
      (when (:link-3 details)
-       [:a {:href (get-cdn-url (:link-3 details))
-            :target "_blank"}
-        [:div.panel-block.modal-link-block
-         [:span.icon.home [:i.fas.fa-external-link-alt]]
-         (or (:link-3-label details)
-             (:additional-link-3 txt))]])
-     [:p.panel-block.description-text
-      [:strong (:notes-header txt)] ": " (:notes txt)]
-     [:a.modal-link {:href (get-cdn-url (:source-link details))
-                     :target "_blank"
-                     :rel "noopener"}
-      [:div.panel-block.modal-link-block [:strong (:source-header txt)] ": " (:source txt) " - "
-       [:span.icon.home [:i.fas.fa-download]] "(original)"]]
-     (when (:issuer txt)
-       [:a {:href (get-cdn-url (:issuer-link txt))
-            :target "_blank"
-            :rel "noopener"}
-        [:div.panel-block.modal-issuer-block
-         [:strong (:issuer-header txt)] ": " (str " " (:issuer txt)) " - "
-         [:span.icon.home [:i.fas.fa-download]] "(georectified)"]])
-     (when (:submitted-by txt)
+       (extra-link (:link-3 details) (or (:link-3-label details) (:additional-link-3 txt))))
+     (when (present? (:notes txt))
+       [:p.panel-block.description-text
+        [:strong (:notes-header txt)] ": " (:notes txt)])
+     (when (or (present? (:source txt)) (:source-link details))
+       (let [row [:<> [:strong (:source-header txt)] ": " (:source txt)
+                  (when (:source-link details)
+                    [:<> " - " [:span.icon.home [:i.fas.fa-download]] (:original buttons)])]]
+         (if (:source-link details)
+           [:a.modal-link {:href (get-cdn-url (:source-link details))
+                           :target "_blank"
+                           :rel "noopener"}
+            [:div.panel-block.modal-link-block row]]
+           [:div.panel-block row])))
+     (when (present? (:issuer txt))
+       (let [row [:<> [:strong (:issuer-header txt)] ": " (:issuer txt)
+                  (when (:issuer-link details)
+                    [:<> " - " [:span.icon.home [:i.fas.fa-download]] (:georectified buttons)])]]
+         (if (:issuer-link details)
+           [:a {:href (get-cdn-url (:issuer-link details))
+                :target "_blank"
+                :rel "noopener"}
+            [:div.panel-block.modal-issuer-block row]]
+           [:div.panel-block.modal-issuer-block row])))
+     (when (present? (:submitted-by txt))
        [:div.panel-block.submitter-block [:strong (:submitter-header txt)] ": "
         (if (:submitted-by-url details)
-          [:a {:href (:submitted-by-url txt)}
+          [:a {:href (:submitted-by-url details)}
            (str " " (:submitted-by txt))]
-          (str " " (:submitted-by txt)))])
-     ;; Close button
-     [:button.modal-close.is-large.modal-close-positioned {:aria-label "close"
-                                    :on-click (fn [e]
-                                                (.preventDefault e)
-                                                (.stopPropagation e)
-                                                (close-modal state*))}]]))
+          (str " " (:submitted-by txt)))])]))
+
+(defn- description-dialog
+  "The selected map's details over the map. Escape, the close button or a
+   click outside closes it; focus then returns to the button that opened it."
+  [state* _]
+  (let [on-key (fn [e] (when (= "Escape" (.-key e)) (close-modal state*)))
+        opener (atom nil)]
+    (reagent/create-class
+     {:component-did-mount
+      (fn [this]
+        (reset! opener (.-activeElement js/document))
+        (.addEventListener js/document "keydown" on-key)
+        (some-> (reagent/dom-node this) (.querySelector ".map-dialog") (.focus)))
+      :component-will-unmount
+      (fn []
+        (.removeEventListener js/document "keydown" on-key)
+        (when-let [el @opener]
+          (when (.-isConnected el) (.focus el))))
+      :reagent-render
+      (fn [state* arabic?]
+        [:div.map-dialog-layer
+         [:div.modal-backdrop {:on-click #(close-modal state*)}]
+         [:div.map-dialog {:role "dialog"
+                           :aria-modal true
+                           :aria-labelledby "map-dialog-title"
+                           :tab-index -1
+                           ;; Puts the close button on the side where a line ends
+                           :dir (if arabic? "rtl" "ltr")
+                           :lang (if arabic? "ar" "en")}
+          [:button.map-dialog-close {:type "button"
+                                     :aria-label (get-in (text nil nil arabic?) [:buttons :close])
+                                     :on-click #(close-modal state*)}
+           [:i.fas.fa-times]]
+          [modal-description-content state* arabic?]]])})))
 
 (defn map-container
   []
@@ -418,6 +463,40 @@
        ;; Capture phase: before the control's own handlers on each option
        true))))
 
+(defn- label-layer-sheet!
+  "Name the layer list's close button in the page language."
+  [arabic?]
+  (when-let [button (.querySelector js/document ".layers-sheet-close")]
+    (.setAttribute button "aria-label" (get-in (text nil nil arabic?) [:buttons :close-layers]))))
+
+(defn- add-layer-sheet-header!
+  "On phones the layer list opens as a sheet along the bottom of the screen.
+   This adds the close button at its top (hidden on larger screens).
+
+   The plugin also closes the list when the pointer leaves it. On a phone the
+   sheet opens away from the finger that opened it, and browsers report that
+   as leaving, so the sheet would close at once. There it closes only from its
+   button or a tap on the map."
+  [control]
+  (when (.-matches (.matchMedia js/window "(max-width: 768px)"))
+    (.off js/L.DomEvent (.getContainer control)
+          #js {:mouseenter (.-_expand control) :mouseleave (.-_collapse control)}
+          control))
+  (let [form   (.-_form control)
+        header (.createElement js/document "div")
+        button (.createElement js/document "button")]
+    (set! (.-className header) "layers-sheet-header")
+    (set! (.-type button) "button")
+    (set! (.-className button) "layers-sheet-close")
+    (set! (.-innerHTML button) "<i class=\"fas fa-times\" aria-hidden=\"true\"></i>")
+    (.addEventListener button "click" (fn [e]
+                                        (.preventDefault e)
+                                        (.stopPropagation e)
+                                        (._collapse control)))
+    (.appendChild header button)
+    (.insertBefore form header (.-firstChild form))
+    (label-layer-sheet! (= :ar @(rf/subscribe [::model/language])))))
+
 (defn init-map
   [state*]
   (let [map (:map @state*)]
@@ -474,7 +553,8 @@
                                                                "groupsCollapsible" true})))
           watch-container! (guard-against-ghost-tap! control)]
       (.addTo control map)
-      (watch-container! (.getContainer control)))
+      (watch-container! (.getContainer control))
+      (add-layer-sheet-header! control))
 
     ;; Add option to locate user
     (-> js/L .-control (.locate (clj->js {:keepCurrentZoomLevel true
@@ -634,89 +714,54 @@
       [:div])))
 
 (defn switch-mode
+  "Overlay or split view, as two buttons; the current one is pressed."
   [state* arabic?]
   (let [mode (:mode @state*)
-        map (:map @state*)
-        txt (get-in (text nil nil arabic?) [:buttons :switch-mode])]
-    [:button.button.is-danger.is-small.is-rounded.switch-mode-button
-     {:lang (when arabic? "ar")
-      :on-click (fn []
-                  (let [zoom-level (.getZoom map)
-                        {:keys [lat lng]} (js->clj (.getCenter map) :keywordize-keys true)]
-                    (swap! state* assoc :zoom zoom-level :lat lat :lng lng)
-                    (if (= mode transparency-mode)
-                      (do
-                        (swap! state* assoc :mode side-by-side-mode :transparency 1.0)
-                        (sbs-init-map state*)
-                        ;; Update URL after mode change
-                        (schedule-url-update! state*))
-                      (do
-                        ;; Clean up side-by-side control when switching to transparency mode
-                        (remove-sbs-control! state*)
-                        (swap! state* assoc :mode transparency-mode :transparency 0.65)
-                        (init-map state*)
-                        ;; Update URL after mode change
-                        (schedule-url-update! state*)))))}
-     (if (= mode transparency-mode) (:split txt) (:transparency txt))]))
+        txt (get-in (text nil nil arabic?) [:buttons :switch-mode])
+        choose! (fn [new-mode]
+                  (when-let [map (and (not= new-mode mode) (:map @state*))]
+                    (let [zoom-level (.getZoom map)
+                          {:keys [lat lng]} (js->clj (.getCenter map) :keywordize-keys true)]
+                      (swap! state* assoc :zoom zoom-level :lat lat :lng lng)
+                      (if (= new-mode side-by-side-mode)
+                        (do
+                          (swap! state* assoc :mode side-by-side-mode :transparency 1.0)
+                          (sbs-init-map state*))
+                        (do
+                          ;; Clean up side-by-side control when switching to transparency mode
+                          (remove-sbs-control! state*)
+                          (swap! state* assoc :mode transparency-mode :transparency 0.65)
+                          (init-map state*)))
+                      ;; Update URL after mode change
+                      (schedule-url-update! state*))))]
+    [:div.mode-switch {:role "group"
+                       :aria-label (:label txt)
+                       :lang (when arabic? "ar")}
+     [:button {:type "button"
+               :aria-pressed (= mode transparency-mode)
+               :on-click #(choose! transparency-mode)}
+      (:transparency txt)]
+     [:button {:type "button"
+               :aria-pressed (= mode side-by-side-mode)
+               :on-click #(choose! side-by-side-mode)}
+      (:split txt)]]))
 
 (defn modal-button
+  "A chip naming the map on screen; it opens the map's details."
   [state* arabic?]
-  (let [morphing? (:morphing? @state*)
-        show-description? (:show-description? @state*)]
+  (let [title (:title (selected-details state* arabic?))
+        buttons (get-in (text nil nil arabic?) [:buttons])]
     [:<>
-     ;; Backdrop element - only visible when modal is open
-     (when show-description?
-       [:div.modal-backdrop
-        {:on-click (fn [e]
-                     (.preventDefault e)
-                     (.stopPropagation e)
-                     (close-modal state*))}])
-
      [:button.button.is-light.modal-button
-      {:class (str (if arabic? "arabic " "english ")
-                   (if morphing? "morphing " "normal ")
-                   (when arabic? "large-font ")
-                   (when morphing? "expanding-to-modal ")
-                   (when show-description? "expanded-modal"))
-       :disabled morphing?
-       :on-click (fn [_]
-                   (when-not (or morphing? show-description?)
-                     ;; Start expansion animation
-                     (swap! state* assoc :morphing? true)
-                     ;; After animation completes, show modal content
-                     (js/setTimeout
-                       #(swap! state* assoc :show-description? true :morphing? false)
-                       300)))}
-
-      [:div.button-content.button-content-fade {:class (if morphing? "hidden" "visible")}
-       [:i.fa.fa-list.description-icon]
-       [:span (get-in (text nil nil arabic?) [:buttons :description])]]
-
-      (when show-description?
-        [:div.modal-content-embedded
-         {:ref (fn [el]
-                 (when el
-                   ;; Set up scroll detection
-                   (let [check-scroll (fn []
-                                       (let [inner (.querySelector el ".modal-inner-content")]
-                                         (when inner
-                                           (let [scrollable? (> (.-scrollHeight inner) (.-clientHeight inner))
-                                                 at-bottom? (<= (- (.-scrollHeight inner) (.-scrollTop inner))
-                                                               (+ (.-clientHeight inner) 5))]
-                                             (if scrollable?
-                                               (do
-                                                 (.add (.-classList el) "has-scroll")
-                                                 (if at-bottom?
-                                                   (.add (.-classList el) "at-bottom")
-                                                   (.remove (.-classList el) "at-bottom")))
-                                               (.remove (.-classList el) "has-scroll"))))))]
-                     ;; Initial check
-                     (js/setTimeout check-scroll 100)
-                     ;; Set up scroll listener
-                     (when-let [inner (.querySelector el ".modal-inner-content")]
-                       (.addEventListener inner "scroll" check-scroll)))))}
-         [modal-description-content state* arabic?]])]]))
-
+      {:type "button"
+       :class (if arabic? "arabic" "english")
+       :aria-haspopup "dialog"
+       :on-click #(swap! state* assoc :show-description? true)}
+      [:i.fas.fa-info-circle.description-icon {:aria-hidden true}]
+      [:span.is-sr-only (:details buttons)]
+      [:span.modal-button-title (or title (:description buttons))]]
+     (when (:show-description? @state*)
+       [description-dialog state* arabic?])]))
 
 (defn- build-map!
   [state*]
@@ -812,6 +857,7 @@
         (let [nav-id @nav-id*]
           (when (not= nav-id (:nav-id @rt))
             (swap! rt assoc :nav-id nav-id)
+            (label-layer-sheet! (= :ar @language*))
             (on-navigation! state*))))
 
       :component-will-unmount

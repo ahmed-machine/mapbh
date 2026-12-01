@@ -19,11 +19,8 @@
     --spacing-lg: 2rem;
     --spacing-xl: 3rem;
 
-    /* Modal dimensions */
+    /* Map description dialog */
     --modal-width: min(80vw, 540px);
-    --modal-height: min(80vh, 500px);
-    --modal-width-mobile: 90vw;
-    --modal-height-mobile: calc(72vh - 3.25rem);
     --navbar-height: 3.25rem;
 }
 
@@ -36,6 +33,7 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    min-height: 100dvh; /* excludes the browser bars on phones */
 }
 
 main {
@@ -113,7 +111,7 @@ main {
     }
 
     /* RTL: padding on right instead of left */
-    .navbar[direction="rtl"] .navbar-menu.is-active > div:last-child {
+    .navbar[dir="rtl"] .navbar-menu.is-active > div:last-child {
         padding-left: 0;
         padding-right: 0.75rem;
     }
@@ -133,7 +131,7 @@ main {
     }
 
     /* Arabic text sizing - larger for better readability */
-    .navbar[direction="rtl"] .navbar-menu.is-active .navbar-item {
+    .navbar[dir="rtl"] .navbar-menu.is-active .navbar-item {
         font-size: 1rem;
     }
 }
@@ -153,7 +151,7 @@ main {
         padding-left: 0.5rem;
     }
 
-    .navbar[direction="rtl"] .navbar-menu.is-active > div:last-child {
+    .navbar[dir="rtl"] .navbar-menu.is-active > div:last-child {
         padding-left: 0;
         padding-right: 0.5rem;
     }
@@ -233,41 +231,142 @@ a.navbar-item:hover {
     font-size: clamp(1rem, 3vw, 1.4rem);
 }
 
-/* Language Toggle Switcher */
+/* Language Toggle Switcher: the link is a 44px target, the pill is what shows */
 .language-toggle {
-    background: #f5f5f5;
-    color: #6c757d;
-    border-radius: 6px;
-    padding: 0rem 0.15rem !important;
-    height: fit-content;
-    margin: auto 0;
-    font-size: 1rem !important;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    transition: all 0.2s ease;
-    border: 1px solid #e0e0e0;
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    margin: auto 0;
+    padding: 0 0.25rem;
+    color: #6c757d;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
     white-space: nowrap;
 }
 
-.language-toggle:hover {
+.language-toggle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0 0.4rem;
+    background: #f5f5f5;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.language-toggle:hover .language-toggle-pill {
     background: #e9ecef;
     color: var(--accent-color);
     border-color: var(--accent-color);
     transform: translateY(-1px);
 }
 
-.language-toggle .lang-code {
-    font-weight: 700;
+.language-toggle .lang-code,
+.language-toggle .lang-separator {
+    opacity: 0.5;
 }
 
-/* Arabic text in language toggle - bigger and bolder */
-.language-toggle .lang-code.arabic-text {
-    font-size: 0.8rem;
-    font-weight: 800;
-    padding-right: 0.2rem;
+.language-toggle .lang-code.is-current {
+    opacity: 1;
+}
+
+/* Wordmark and menu text in the top bar */
+.navbar.is-fixed-top .logo {
+    color: black;
+    font-family: 'Comfortaa', serif;
+    position: relative;
+    z-index: 2;
+}
+
+.navbar.is-fixed-top .navbar-menu {
+    font-size: 0.8em;
+}
+
+.navbar.is-fixed-top[dir="rtl"] .navbar-menu {
+    font-size: 1.1em;
+}
+
+/* Phones: a menu button opens the items in a panel under the bar */
+@media screen and (max-width: 768px) {
+    .navbar.is-fixed-top {
+        overflow: visible !important;
+    }
+
+    .navbar.is-fixed-top .navbar-brand {
+        flex: 1 1 auto;
+    }
+
+    .navbar-brand-end {
+        display: flex;
+        align-items: center;
+        margin-inline-start: auto;
+    }
+
+    .navbar-burger {
+        appearance: none;
+        background: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        width: 3.25rem;
+        height: 3.25rem;
+        color: var(--text-color);
+        font: inherit;
+    }
+
+    .navbar.is-fixed-top .navbar-menu.is-active {
+        display: none !important;
+    }
+
+    .navbar.is-fixed-top .navbar-menu.is-active.is-open {
+        display: block !important;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 0.5rem 0;
+        background: white;
+        box-shadow: var(--shadow-md) !important;
+        max-height: calc(100vh - var(--navbar-height));
+        max-height: calc(100dvh - var(--navbar-height));
+        overflow-y: auto !important;
+    }
+
+    .navbar.is-fixed-top .navbar-menu.is-open > div:first-child {
+        flex-direction: column;
+        align-items: stretch;
+        overflow: visible;
+        gap: 0;
+    }
+
+    .navbar.is-fixed-top .navbar-menu.is-open .navbar-item {
+        min-height: 48px;
+        padding: 0 1.5rem;
+        font-size: 1.05rem;
+        justify-content: flex-start;
+    }
+
+    .navbar.is-fixed-top[dir="rtl"] .navbar-menu.is-open .navbar-item {
+        font-size: 1.25rem !important;
+    }
+}
+
+/* Footer links: 44px targets */
+.footer .social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    color: black;
+}
+
+.footer .social-link:hover {
+    color: var(--accent-color);
 }
 
 
@@ -339,6 +438,20 @@ a.navbar-item:hover {
 .home .icon.home {
     display: inline-block;
     padding: 0% 2%;
+}
+
+/* Homepage social links: 44px targets around the icon */
+.home .icon.home {
+    width: auto;
+    height: auto;
+}
+
+.home .icon.home a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
 }
 
 iframe.video {
@@ -519,6 +632,7 @@ iframe.video {
 
 .home .container {
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -620,7 +734,7 @@ iframe.video {
 
 /* Language switch button styling - matches other buttons but smaller and grayish */
 .home .button.language-switch {
-    height: 2.5rem; /* Shorter than other buttons (3.5rem) */
+    height: 2.75rem; /* Shorter than other buttons (3.5rem); still a 44px target */
     min-width: 6rem; /* Smaller than other buttons (9rem) */
     border-radius: var(--border-radius);
     border: 2px solid transparent;
@@ -692,11 +806,6 @@ iframe.video {
     .home .logo {
         font-size: 4rem !important;
     }
-
-    /* Hide contribute button on mobile for all pages */
-    .contribute-button {
-        display: none !important;
-    }
 }
 
 @media screen and (min-width: 551px) and (max-width: 640px) {
@@ -714,3 +823,219 @@ iframe {display:block; margin: 0 auto; text-align: center;}
 .quote {margin: 3rem;}
 .quote blockquote {margin: 1rem; padding: 1rem; background-color: #efefef}
 .quote em {display: block; text-align: right; margin-right: 1rem;}
+
+/* Catalogue */
+.catalogue-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin: 0.5rem 0 1rem;
+}
+
+.content .catalogue-toolbar .catalogue-count {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.catalogue-sort {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.catalogue-sort label {
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.catalogue-sort .select,
+.catalogue-sort .select select,
+.catalogue-sort-dir {
+    height: 2.25rem;
+}
+
+.catalogue-sort-dir {
+    min-width: 2.25rem;
+}
+
+/* Table headers that sort: buttons that look like header text */
+.sort-header {
+    appearance: none;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    padding: 0;
+    margin: 0;
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    cursor: pointer;
+}
+
+.sort-header .sort-icon {
+    color: #6b6b6b;
+}
+
+/* Group names that filter the catalogue */
+button.tag {
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.catalogue-group-filter .icon {
+    margin-inline-start: 0.3rem;
+}
+
+.catalogue-empty {
+    padding: 2rem 0;
+    text-align: center;
+}
+
+/* Phones: one two-line row per map */
+.content ul.catalogue-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid #ededed;
+}
+
+.content ul.catalogue-list li {
+    margin: 0;
+    border-bottom: 1px solid #ededed;
+}
+
+.catalogue-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 56px;
+    padding: 0.5rem 0.25rem;
+    color: inherit;
+    line-height: 1.4;
+}
+
+.catalogue-row:hover,
+.catalogue-row:focus-visible {
+    background: #f6f6f6;
+}
+
+.catalogue-row-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.catalogue-row-title,
+.catalogue-row-meta {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.catalogue-row-title {
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.catalogue-row-meta {
+    font-size: 0.85rem;
+    color: #6b6b6b;
+}
+
+[dir="rtl"] .catalogue-row-title {
+    font-size: 1.1rem;
+}
+
+/* English text in an Arabic list keeps its own direction but lines up with
+   the Arabic */
+[dir="rtl"] .catalogue-row-title,
+[dir="rtl"] .catalogue-row-meta {
+    text-align: right;
+}
+
+.catalogue-row-chevron {
+    flex: 0 0 auto;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #8a8a8a;
+}
+
+@media screen and (max-width: 768px) {
+    .catalogue-search .input,
+    .catalogue-search .icon,
+    .catalogue-sort .select,
+    .catalogue-sort .select select,
+    .catalogue-sort-dir {
+        height: 44px;
+    }
+
+    .catalogue-sort-dir {
+        min-width: 44px;
+    }
+}
+
+/* "Install mapBH" button, added by js/sw-registration.js when the browser
+   offers installation. On the map it sits under the layer button, clear of
+   the transparency slider. */
+.install-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 10000;
+    min-height: 44px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #3273dc;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(50, 115, 220, 0.4);
+    transition: all 0.3s ease;
+}
+
+.install-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(50, 115, 220, 0.5);
+}
+
+.install-button[hidden] {
+    display: none;
+}
+
+body.map-page .install-button {
+    top: calc(var(--navbar-height) + 64px);
+    bottom: auto;
+    right: 10px;
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+/* Map information page */
+.map-info-page {
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+}
+
+@media screen and (max-width: 768px) {
+    .map-info-page {
+        margin-top: 1.5rem;
+    }
+
+    /* The map image straight after the title and buttons */
+    .map-info-body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .map-info-body > .map-thumbnail-section {
+        order: -1;
+    }
+}

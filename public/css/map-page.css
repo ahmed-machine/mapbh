@@ -37,10 +37,12 @@ body.map-page {
     top: 0;
 }
 
-/* Map history wrapper */
+/* Map history wrapper. z-index 0 keeps the map and its controls (which use
+   z-indexes up to 1001) below the top bar, so the phone menu opens over them. */
 #map-history {
     overflow: hidden;
     position: relative;
+    z-index: 0;
     height: var(--map-height);
     height: var(--map-height-mobile); /* Progressive enhancement */
     padding-top: 0; /* Override any inherited padding */
@@ -116,24 +118,6 @@ body.map-page {
     color: #2c3e50 !important;
 }
 
-/* Legacy modal styles - to be removed once confirmed working */
-.modal-close {
-    position: absolute !important;
-    background: rgb(218, 41, 28) !important;
-}
-
-#modal-description {
-    z-index: var(--z-index-modal-backdrop);
-    background: whitesmoke;
-    font-size: 12;
-    width: fit-content;
-    margin: auto auto;
-    height: fit-content;
-    border-radius: 20px;
-    padding: 1rem;
-    box-shadow: 0 0 0 99999px rgba(0, 0, 0, .8);
-}
-
 /* Modal link styles - consolidated */
 .modal-link,
 .modal-link-block,
@@ -146,41 +130,44 @@ body.map-page {
     padding-bottom: 10px;
 }
 
-/* Modal close button positioning */
-.modal-close-positioned {
+/* Overlay | Split switch, beside the zoom buttons */
+.mode-switch {
+    position: absolute;
     top: 10px;
-    position: absolute;
-    z-index: 10;
-}
-
-/* Map controls positioning */
-.switch-mode-button {
-    position: absolute;
-    top: 13px;
-    left: 60px;
+    left: 52px;
     z-index: var(--z-index-controls);
+    display: inline-flex;
+    padding: 2px;
+    background: white;
+    border-radius: 999px;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
 }
 
-.switch-mode-button[lang="ar"] {
-    font-size: 105%;
+.mode-switch button {
+    appearance: none;
+    height: 30px;
+    padding: 0 0.9rem;
+    border: none;
+    border-radius: 999px;
+    background: none;
+    color: var(--text-color);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
 }
 
-/* Button content animation */
-.button-content-fade {
-    transition: opacity 150ms ease;
+.mode-switch button[aria-pressed="true"] {
+    background: var(--accent-color);
+    color: white;
 }
 
-.button-content-fade.hidden {
-    opacity: 0;
-}
-
-.button-content-fade.visible {
-    opacity: 1;
+.mode-switch[lang="ar"] button {
+    font-size: 1rem;
 }
 
 /* Icon spacing */
 .description-icon {
-    margin-right: 1rem;
+    margin-inline-end: 0.5rem;
 }
 
 /* Container overflow control */
@@ -206,36 +193,168 @@ body.map-page {
     right: var(--control-button-left);
 }
 
-/* Modal button base styling */
+/* Chip naming the map on screen; opens its details */
 .modal-button {
     position: absolute;
     bottom: 23px;
-    transition: all 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
-    overflow: hidden;
+    z-index: var(--z-index-controls);
+    display: inline-flex;
+    align-items: center;
+    max-width: min(60vw, 24rem);
+    min-height: 44px;
     background: white;
     border: 1px solid #d4d4d8;
 }
 
+.modal-button-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .modal-button.arabic {
     right: var(--control-button-left);
-    transform-origin: bottom right;
+    font-size: 105%;
 }
 
 .modal-button.english {
     left: var(--control-button-left);
-    transform-origin: bottom left;
 }
 
-.modal-button.morphing {
-    z-index: var(--z-index-modal);
+/* Touch screens: 44px controls. The download and pin buttons sit below the
+   zoom and locate buttons, so they move down as those grow.
+   "#map-history" outweighs Leaflet's own rules, whose stylesheet loads later. */
+@media (pointer: coarse), (max-width: 768px) {
+    #map-history .leaflet-bar a {
+        width: 44px;
+        height: 44px;
+        line-height: 44px;
+        font-size: 22px;
+    }
+
+    #map-history .leaflet-control-locate a .leaflet-control-locate-location-arrow,
+    #map-history .leaflet-control-locate a .leaflet-control-locate-spinner {
+        margin: 14px;
+    }
+
+    #map-history .leaflet-control-layers-toggle {
+        width: 44px;
+        height: 44px;
+    }
+
+    .download-button,
+    .pin-button {
+        width: 44px;
+        height: 44px;
+        font-size: 0.9rem;
+    }
+
+    .download-button {
+        top: calc(170px + var(--navbar-height));
+    }
+
+    .pin-button {
+        top: calc(224px + var(--navbar-height));
+    }
+
+    .mode-switch {
+        left: calc(var(--control-button-left) + 54px);
+        padding: 0;
+    }
+
+    .mode-switch button {
+        height: 44px;
+    }
+
+    /* The track stays where it was; the box around it grows to 44px */
+    #map-history .transparency-slider {
+        height: 44px;
+        bottom: 17px;
+    }
 }
 
-.modal-button.normal {
-    z-index: var(--z-index-controls);
+/* Close button at the top of the layer list; only shown on phones */
+.layers-sheet-header {
+    display: none;
 }
 
-.modal-button.arabic.large-font {
-    font-size: 105%;
+/* Phones: the layer list opens as a sheet along the bottom of the screen,
+   with 44px rows */
+@media (max-width: 768px) {
+    #map-history .leaflet-control-layers.leaflet-control-layers-expanded {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1002;
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        padding: 0 0 env(safe-area-inset-bottom);
+        max-height: 65vh;
+        max-height: 65dvh;
+        border-radius: 12px 12px 0 0;
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    #map-history .leaflet-control-layers-expanded .leaflet-control-layers-list {
+        flex: 1;
+        min-height: 0;
+        max-height: none !important; /* the plugin sets a height for the old layout */
+        overflow-y: auto;
+        padding: 0 1rem 1rem;
+    }
+
+    .leaflet-control-layers-expanded .layers-sheet-header {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        display: flex;
+        justify-content: flex-end;
+        margin: 0 -1rem;
+        background: white;
+    }
+
+    .layers-sheet-close {
+        width: 44px;
+        height: 44px;
+        border: none;
+        background: none;
+        color: var(--text-color);
+        font-size: 1.1rem;
+        cursor: pointer;
+    }
+
+    #map-history .leaflet-control-layers-expanded label {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.3;
+    }
+
+    #map-history .leaflet-control-layers-expanded .leaflet-control-layers-group label:not(.leaflet-control-layers-group-label) {
+        text-indent: 0;
+        padding-inline-start: 1rem;
+    }
+
+    .leaflet-control-layers-expanded .leaflet-control-layers-group-label {
+        font-weight: 600;
+    }
+
+    #map-history .leaflet-control-layers-expanded .leaflet-control-layers-selector {
+        flex: 0 0 auto;
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        margin-inline-end: 0.6rem;
+        vertical-align: middle;
+    }
+
+    .leaflet-control-layers-expanded .leaflet-control-layers-group-name {
+        margin: 0;
+    }
 }
 
 /* Shown in place of the map when Leaflet could not be downloaded */

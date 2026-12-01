@@ -109,9 +109,7 @@
                         (:source map-info) (conj {:label (get-in txt [:metadata :source])
                                                  :value (:source map-info)})
                         (:issuer map-info) (conj {:label (get-in txt [:metadata :issuer])
-                                                 :value (:issuer map-info)})
-                        (:year map-info) (conj {:label (get-in txt [:metadata :year])
-                                               :value (:year map-info)}))]
+                                                 :value (:issuer map-info)}))]
     (when (seq metadata-items)
       [:div.columns.is-multiline
        (for [item metadata-items]
@@ -189,9 +187,9 @@
                          (when (and (:source map-info) (:issuer map-info)) " / ")
                          (:issuer map-info))]
     (when (or single-thumbnail collection-thumbnails)
-      [:div.content {:style {:margin-bottom "2rem"}
-                     :vocab "https://schema.org/"
-                     :typeof "ImageObject"}
+      [:div.content.map-thumbnail-section {:style {:margin-bottom "2rem"}
+                                           :vocab "https://schema.org/"
+                                           :typeof "ImageObject"}
        ;; Display thumbnails - multiple for collections, single otherwise
        (if collection-thumbnails
          ;; Collection: display all thumbnails in a grid
@@ -300,8 +298,7 @@
     (if map-info
       (let [year (:year map-info)
             breadcrumb-ld (generate-breadcrumb-ld map-info language)]
-        [:div.container (merge {:style {:margin-top "6rem" :margin-bottom "3rem"}}
-                               (when is-arabic (rtl-attrs)))
+        [:div.container.map-info-page (when is-arabic (rtl-attrs))
          ;; BreadcrumbList structured data
          [:script {:type "application/ld+json"
                    :dangerouslySetInnerHTML {:__html breadcrumb-ld}}]
@@ -323,11 +320,13 @@
             [action-buttons map-info language]]]
 
           [:hr]
-          [metadata-grid map-info language]
-          [map-thumbnail map-info]
-          [info-section (get-in (text is-arabic) [:sections :description]) (:description map-info) language]
-          [info-section (get-in (text is-arabic) [:sections :notes]) (:notes map-info) language]
-          [info-section (get-in (text is-arabic) [:sections :submitted-by]) (:submitted-by map-info) language]]])
+          ;; On phones the image moves up, straight after the buttons
+          [:div.map-info-body
+           [metadata-grid map-info language]
+           [map-thumbnail map-info]
+           [info-section (get-in (text is-arabic) [:sections :description]) (:description map-info) language]
+           [info-section (get-in (text is-arabic) [:sections :notes]) (:notes map-info) language]
+           [info-section (get-in (text is-arabic) [:sections :submitted-by]) (:submitted-by map-info) language]]]])
 
       [:div.container (cond-> {:style {:margin-top "6rem"}}
                         is-arabic (assoc :lang "ar" :dir "rtl"))
