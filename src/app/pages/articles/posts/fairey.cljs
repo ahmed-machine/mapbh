@@ -1,10 +1,11 @@
 (ns app.pages.articles.posts.fairey
-  (:require [app.pages.articles.util :refer [image]]
+  (:require [app.pages.articles.util :refer [image english-only-notice]]
             [re-frame.core :as rf]))
 
 (defn en []
   [:div.container.about.page
-   {}
+   ;; Also shown on the Arabic site, which has no translation
+   {:lang "en" :dir "ltr"}
    [:h1.title.page-title {} "Fairey Surveys:"]
    [:p.page-subtitle {} "History of modern map-making in Bahrain"]
    [:p
@@ -164,7 +165,12 @@
        [:td "Riffa"]
        [:td "3 (likely published in early 1990s, 92/93)"]]]]]])
 
-(defn ar [] [en])
+(defn ar
+  "No Arabic translation yet: a note in Arabic, then the English article."
+  []
+  [:<>
+   [english-only-notice]
+   [en]])
 
 (defn article
   []

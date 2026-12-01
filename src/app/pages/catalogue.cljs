@@ -1,7 +1,7 @@
 (ns app.pages.catalogue
   (:require [reagent.core :as r]
             [re-frame.core :as rf]
-            [app.data :as data :refer [maps get-map-text catalogue-thumbnail-name]]
+            [app.data :as data :refer [maps get-map-text catalogue-thumbnail-name group-label map-text-lang]]
             [app.catalogue-thumbnails :as catalogue-thumbnails]
             [app.routes :as routes]
             [app.util.url :as url]
@@ -71,8 +71,8 @@
                            "ارشيف  خرائط البحرين الرقمي - mapBH"
                            "mapBH - Digital Map Archive")
                   "description" (if arabic?
-                                  "أرشيف رقمي شامل للخرائط التاريخية للبحرين من القرن العشرين، يوفر أدوات تفاعلية للمقارنة والبحث في التطور العمراني والجغرافي للمملكة"
-                                  "A comprehensive digital archive of historical maps of Bahrain from the 19th century, providing interactive tools for comparing and researching the urban and geographic evolution of Bahrain")
+                                  "أرشيف رقمي شامل للخرائط التاريخية للبحرين من القرن الثاني عشر حتى اليوم، يوفر أدوات تفاعلية للمقارنة والبحث في التطور العمراني والجغرافي للمملكة"
+                                  "A comprehensive digital archive of historical maps of Bahrain from the 12th century to today, providing interactive tools for comparing and researching the urban and geographic evolution of Bahrain")
                   "keywords" (if arabic?
                                ["خرائط البحرين" "خرائط تاريخية" "الخليج العربي" "التراث العمراني" "أرشيف رقمي" "المنامة" "المحرق"]
                                ["Bahrain maps" "historical cartography" "Persian Gulf" "Arabian Gulf" "urban heritage" "digital archive" "Manama" "Muharraq"])
@@ -142,6 +142,8 @@
           notes (get-map-text map-info language :notes)]
       {:map-id map-id
        :title title
+       ;; "en" when an Arabic page shows the English title
+       :title-lang (map-text-lang map-info language :title)
        :description description
        :notes notes
        :year (:year map-info)
@@ -152,6 +154,8 @@
        :group (if (> (count groups) 1)
                (str/join ", " groups)
                (first groups))
+       ;; The groups' names in the page language, for display and search
+       :group-label (str/join ", " (map #(group-label % language) groups))
        :all-groups (vec groups)
        :thumbnail (let [name (catalogue-thumbnail-name map-info)]
                     (when (contains? catalogue-thumbnails/available name)
@@ -191,7 +195,7 @@
   (let [sorted (case sort-key
                  :year (sort-by #(or (:year %) 0) data)
                  :title (sort-by #(str/lower-case (or (:title %) "")) data)
-                 :group (sort-by #(str/lower-case (or (:group %) "")) data)
+                 :group (sort-by #(str/lower-case (or (:group-label %) "")) data)
                  :scale (sort-by #(parse-scale-ratio (:scale %)) data)
                  :source (sort-by #(str/lower-case (or (:source %) "")) data)
                  :issuer (sort-by #(str/lower-case (or (:issuer %) "")) data)
@@ -235,13 +239,14 @@
 
 (defn- group-button
   "A group name that filters the catalogue to that group."
-  [group txt selected-group-filter update-url-fn]
-  [:button.tag.tag-group
-   {:type "button"
-    :aria-label ((get-in txt [:page :show-group]) group)
-    :on-click #(do (reset! selected-group-filter group)
-                   (update-url-fn))}
-   group])
+  [group language txt selected-group-filter update-url-fn]
+  (let [label (group-label group language)]
+    [:button.tag.tag-group
+     {:type "button"
+      :aria-label ((get-in txt [:page :show-group]) label)
+      :on-click #(do (reset! selected-group-filter group)
+                     (update-url-fn))}
+     label]))
 
 (defn catalogue-table
   "Tablets and desktops: the catalogue as a table, sorted by its headers."
@@ -292,16 +297,17 @@
            [:td
             [:div.catalogue-title-cell
              [thumbnail item]
-             [:strong (:title item)]]]
+             [:strong {:lang (:title-lang item) :dir "auto"} (:title item)]]]
            [:td (when (:year item) (:year item))]
            [:td
             [:div.field.is-grouped.is-grouped-multiline
              (for [group (or (:all-groups item) [(:group item)])]
                [:div.control {:key group}
-                [group-button group txt selected-group-filter update-url-fn]])]]
-           [:td (:scale item)]
-           [:td (:source item)]
-           [:td (:issuer item)]]))]]]))
+                [group-button group language txt selected-group-filter update-url-fn]])]]
+           [:td {:dir "ltr"} (:scale item)]
+           ;; Sources and issuers are in English
+           [:td {:lang "en" :dir "auto"} (:source item)]
+           [:td {:lang "en" :dir "auto"} (:issuer item)]]))]]]))
 
 (defn catalogue-list
   "Phones: one two-line row per map (title; year, group and scale). The whole
@@ -316,9 +322,9 @@
        ;; dir "auto": a title shown in English on an Arabic page is cut at its
        ;; end, not its beginning
        [:span.catalogue-row-text
-        [:span.catalogue-row-title {:dir "auto"} (:title item)]
+        [:span.catalogue-row-title {:lang (:title-lang item) :dir "auto"} (:title item)]
         [:span.catalogue-row-meta {:dir "auto"}
-         (str/join " · " (remove str/blank? [(some-> (:year item) str) (:group item) (:scale item)]))]]
+         (str/join " · " (remove str/blank? [(some-> (:year item) str) (:group-label item) (:scale item)]))]]
        ;; Mirrors itself in right-to-left text
        [:span.catalogue-row-chevron {:aria-hidden true} "›"]]])])
 
@@ -333,7 +339,7 @@
                 (let [searchable-text (str/lower-case
                                        (str/join " "
                                                  (filter identity
-                                                         [(:title item) (:group item) (:source item) (:issuer item)
+                                                         [(:title item) (:group item) (:group-label item) (:source item) (:issuer item)
                                                           (:scale item) (:description item) (:notes item) (str (:year item))])))]
                   (every? #(str/includes? searchable-text %) search-words)))
               data))))
@@ -449,11 +455,11 @@
              [:div.control
               [:button.button.is-small.is-brand-light.catalogue-group-filter
                {:type "button"
-                :aria-label ((get-in txt [:page :remove-group]) @selected-group-filter)
+                :aria-label ((get-in txt [:page :remove-group]) (group-label @selected-group-filter language))
                 :on-click #(do
                             (reset! selected-group-filter "")
                             (update-url-fn))}
-               [:span @selected-group-filter]
+               [:span (group-label @selected-group-filter language)]
                [:i.fas.fa-times {:aria-hidden true}]]]])
 
           ;; Sorting is done with the table's column headers
@@ -464,7 +470,7 @@
           (cond
             (empty? sorted-data)
             [:div.catalogue-empty
-             [:p ((get-in txt [:page :no-results]) @search-term @selected-group-filter)]
+             [:p ((get-in txt [:page :no-results]) @search-term (group-label @selected-group-filter language))]
              [:button.button.is-light
               {:type "button"
                :on-click #(do (reset! search-term "")

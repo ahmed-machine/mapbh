@@ -36,6 +36,12 @@
      :decoding "async"}
     overrides)))
 
+(defn english-only-notice
+  "Shown above an article that has no Arabic version, on the Arabic site."
+  []
+  [:div.container.english-only-notice {:lang "ar" :dir "rtl"}
+   [:p "هذه المقالة متوفرة باللغة الإنجليزية فقط."]])
+
 (defn image
   [src alt caption]
   [:figure.image

@@ -49,7 +49,13 @@
  :remember-language
  (fn [language]
    (try (.setItem js/localStorage language-storage-key (name language))
-        (catch js/Error _ nil))))
+        (catch js/Error _ nil))
+   ;; The page's language, for screen readers, search engines and fonts. Text
+   ;; in the other language is marked where it appears.
+   (set! (.-lang js/document.documentElement) (name language))
+   (when-let [skip-link (.querySelector js/document "a.sr-only-focusable")]
+     (set! (.-textContent skip-link)
+           (if (= language :ar) "انتقل إلى المحتوى الرئيسي" "Skip to main content")))))
 
 (defn- scroll-when-reachable!
   "Scroll to y once the page is tall enough to reach it. Pages whose images

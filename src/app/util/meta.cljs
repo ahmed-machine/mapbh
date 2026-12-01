@@ -108,6 +108,23 @@
       (get-in article-meta-configs [route language])
       {}))
 
+(def ^:private summary-length 160)
+
+(defn summarize
+  "A description short enough for search results and link previews: whole
+   sentences up to about 160 characters, or failing that the first words and
+   an ellipsis. Shorter text is returned as it is."
+  [text]
+  (let [text (some-> text str/trim (str/replace #"\s+" " "))]
+    (if (or (str/blank? text) (<= (count text) summary-length))
+      text
+      (let [head (subs text 0 (inc summary-length))
+            sentence-end (apply max (map #(.lastIndexOf head %) [". " "! " "? " "؟ "]))]
+        (if (>= sentence-end 60)
+          (subs text 0 (inc sentence-end))
+          (let [space (.lastIndexOf head " " (- summary-length 2))]
+            (str (subs text 0 (if (pos? space) space (- summary-length 2))) "…")))))))
+
 (defn set-page-meta!
   "Set all meta tags for a page. Takes a config map and merges with defaults.
   Automatically infers current URL and language.
@@ -119,6 +136,7 @@
         ;; Merge config with defaults
         meta-config (merge default-meta config)
         {:keys [title description image image-alt keywords robots]} meta-config
+        description (summarize description)
         title (str title " - mapBH")]
 
     ;; Set document title

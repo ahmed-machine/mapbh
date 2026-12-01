@@ -84,6 +84,43 @@
            (re-find #"/thumbnails/(.+)\.png$")
            second))
 
+(def ^:private group-names-ar
+  "Arabic names for the map groups. The English names stay the identifiers
+   (in links and in the map viewer's layer list)."
+  {"Bahrain" "البحرين"
+   "Fairey Surveys 1:25k (1977-2007)" "فايري سورڤيز 1:25,000 (1977–2007)"
+   "Manama" "المنامة"
+   "Satellite Imagery" "صور الأقمار الصناعية"
+   "Muharraq" "المحرق"
+   "Infrastructure" "البنية التحتية"
+   "Gulf" "الخليج"
+   "Geological Survey (1975-76)" "المسح الجيولوجي (1975–76)"
+   "National Addressing Project (1981)" "مشروع العنونة الوطني (1981)"
+   "Tourist Maps" "خرائط سياحية"
+   "Jufair" "الجفير"
+   "Historical Maps" "خرائط تاريخية"
+   "Other" "أخرى"
+   "Hawar" "جزر حوار"
+   "Marine" "خرائط بحرية"})
+
+(defn group-label
+  "A group's name in the page language."
+  [group language]
+  (if (= language :ar)
+    (get group-names-ar group group)
+    group))
+
+(defn map-text-lang
+  "Language of the text get-map-text returns for a field: \"ar\" when the
+   Arabic text exists, otherwise \"en\" (the English it falls back to).
+   Put it on the element that shows the text, so English on an Arabic page
+   gets its own font and direction."
+  [map-entry language field]
+  (if (and (= language :ar)
+           (not (str/blank? (get-in map-entry [:i18n :ar field]))))
+    "ar"
+    "en"))
+
 (defn get-map-text
   "Get localized text for a map entry. Falls back to English if Arabic not available."
   [map-entry language field]
@@ -131,7 +168,7 @@
     :source-link "/maps/1963.5000.Awali.tif"
     :issuer-link "/maps/1963.5000.Awali.warped.tif"
     :i18n {:en {:title "Awali"
-                :description "Prepared from existing mapping dated 1953. Revised from Air Photography dated 1956 by 42 Survey Engineer Regiment January 1957. Edition 2 revised from by 42 Survey Engineer Regiment and additional street names supplied by 19 Topographic Squadron RE. Edition 2 GSGS 1963. Published by D. Survey, War Office and Air Ministry, 1963."
+                :description "Prepared from existing mapping dated 1953. Revised from Air Photography dated 1956 by 42 Survey Engineer Regiment January 1957. Edition 2 revised by 42 Survey Engineer Regiment and additional street names supplied by 19 Topographic Squadron RE. Edition 2 GSGS 1963. Published by D. Survey, War Office and Air Ministry, 1963."
                 :notes "Well-preserved scan, some drift towards the edges. Incomplete grid data meant transformation is based on estimated coordinates and datums, hand-referenced after. Likely some errors."
                 :labels nil}
            :ar {:title nil
@@ -166,7 +203,7 @@
     :source "Qatar National Library"
     :issuer-link nil
     :i18n {:en {:title "Pearl Banks - 1940"
-                :description "Batliboi Litho Works, Bombay 8’.  Distinctive Features: Pearl banks indicated by Arabic numerals, the names of topographic features including settlements, islands and pearl beds inserted in Arabic. In the lower right-hand corner of the sheet a descriptive note from the author, this starts and ends with prayers. It includes explanation to the surveying methods and reasons for creating the map, as well as the author’s approval and stamp with his name (Shaykh Mani’ ibn al-Shaykh Rashid al-Maktum), the date: 24 Jumada II 1359 AH, and a note ‘all right reserved’. Labels: Stamp in purple ink which states in Arabic that the map is not to be translated to any other language without author’s permission."
+                :description "Printed by Batliboi Litho Works, Bombay. Pearl banks are numbered in Arabic numerals, and the names of settlements, islands, pearl beds and other features are written in Arabic. In the lower right-hand corner is the author's note, which begins and ends with prayers. It explains the surveying methods and the reasons for making the map, and carries the author's approval and stamp with his name (Shaykh Mani' ibn al-Shaykh Rashid al-Maktum), the date 24 Jumada II 1359 AH, and the words \"all rights reserved\". A stamp in purple ink states in Arabic that the map may not be translated into any other language without the author's permission."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -197,8 +234,7 @@
     :source-link "/maps/1595- Deliniantur in hac tabula.png"
     :source "Qatar National Library"
     :i18n {:en {:title "Deliniantur in hac tabula, Orae maritimae Abexiae, freti Mecani, al Maris Rubri, Arabiae, Ormi, Persiae... / Henricus F. ab Langren sculpsit (sketch)"
-                :description "In this table are delineated the coasts of the Abyssinia, the Straits of Mecca, and the Red Sea of ​​Arabia, the coasts of Persia, from Sindam to the Rivers of India, Camba, India and Mala: the Bars, Influxes, Ceylon, Choromandelia, and Orixa, the Rivers of the Ganges, and the Kingdom of Bengal: the positions of the Bays, Influxes, Shoals, Cushions, Fords, and depths, as well as the adjacent seas, with the genuine names of the individual places, as required by the most expert Luftanic ship-Governors: with great study from the best Indian tables, all of which have been revised and improved.
-  Images of the coasts of Abex, the mouth of Mecha, otherwise called the Red Sea, reaching the coasts of Arabia, Ormus, Perfen, to Sinule, mother Rivers Fndus, Cambayen, Judea, end Malabar, the islands of Ceylon, Choromandel, end Orixa, the River Ganges, ends The kingdom of Bengal offered strange opportunities of mountains, islands, cliffs, banks, shallows and depths, with the right names of similar places, alfoo the Zelue offered the most experienced Portuguese villages, all of which were large: flies out the best fe Indianſche Pas ende Life-caerten, ears fine end improved"
+                :description "Chart of the coasts from the Red Sea to Bengal engraved by Henricus F. ab Langren, 1595; this is the sketch (the 1596 entry is the coloured version). Its Latin title translates as: \"In this table are delineated the coasts of Abyssinia, the Straits of Mecca, and the Red Sea of Arabia, the coasts of Persia, from Sindam to the Rivers of India, Camba, India and Mala: the Bars, Influxes, Ceylon, Choromandelia, and Orixa, the Rivers of the Ganges, and the Kingdom of Bengal: the positions of the Bays, Influxes, Shoals, Cushions, Fords, and depths, as well as the adjacent seas, with the genuine names of the individual places, as required by the most expert Lusitanian (Portuguese) ship-governors: with great study from the best Indian tables, all of which have been revised and improved.\""
                 :notes "Gorgeous 16th Century map of the region centered on the Indian Ocean, from Linschoten's Itinerario. Linschoten's work was a significant advance in the mapping of India and the Middle East. As noted by Tibbetts, the surprising fact about the representation of the (Arabian) peninsula is the close resemblance of the outline to that of a modern map when compared with other engraved maps of the time. Linschoten's maps are styled after Portuguese portolan charts of the 16th Century, upon which the map is based. Even in printed form, these maps retain the lush decorative flourishes of their sources. Linschoten acquired most of the information for the map while serving as the secretary to the Portuguese archbishop in Goa, India from 1583 to 1589. Of particular value were the sailing guides he obtained that not only provided the best sailing routes to the East Indies and its lucrative spice trade but also showed the way from port to port once there. Upon his return to the Netherlands, Linschoten published these documents with accompanying maps and his own descriptions of the area in his monumental Itinerario. Few books have had greater influence on historical events. The extensive details of coastal and other navigational points are likely based on portolan charts of the Portuguese, especially those by Bartolomeu Lasso. Linschoten was ‘one of the pathfinders for the first Dutch voyages to the East’ (Schilder, p. 195). He was in the service of the Portuguese as Secretary to the Portuguese Archbishop of Goa in India from 1583 to 1589. Here, he had access to many Portuguese portolans as well as other valuable commercial information, especially as Goa at this time was the commercial and political center for the Portugal Empire in the East. Van Linschoten left Goa for home in January 1589. On the way to Portugal, his ship was pursued by an English fleet and lost its cargo in a storm while anchored off the Azores. After the loss of the cargo, Van Linschoten was persuaded to stay and help recover it; he spent two years on Tercera, working and preparing his notes from Goa. Van Linschoten eventually arrived in Lisbon early in 1592, and then sailed home to The Netherlands. His account of his experiences is one of the most important travel works of the period. (notes from raremaps.com)"
                 :labels nil}
            :ar {:title nil
@@ -213,8 +249,7 @@
     :source-link "/maps/1596- Deliniantur in hac tabula.png"
     :source "Qatar National Library"
     :i18n {:en {:title "Deliniantur in hac tabula, Orae maritimae Abexiae, freti Mecani, al Maris Rubri, Arabiae, Ormi, Persiae... / Henricus F. ab Langren sculpsit (color)"
-                :description "In this table are delineated the coasts of the Abyssinia, the Straits of Mecca, and the Red Sea of ​​Arabia, the coasts of Persia, from Sindam to the Rivers of India, Camba, India and Mala: the Bars, Influxes, Ceylon, Choromandelia, and Orixa, the Rivers of the Ganges, and the Kingdom of Bengal: the positions of the Bays, Influxes, Shoals, Cushions, Fords, and depths, as well as the adjacent seas, with the genuine names of the individual places, as required by the most expert Luftanic ship-Governors: with great study from the best Indian tables, all of which have been revised and improved.
-  Images of the coasts of Abex, the mouth of Mecha, otherwise called the Red Sea, reaching the coasts of Arabia, Ormus, Perfen, to Sinule, mother Rivers Fndus, Cambayen, Judea, end Malabar, the islands of Ceylon, Choromandel, end Orixa, the River Ganges, ends The kingdom of Bengal offered strange opportunities of mountains, islands, cliffs, banks, shallows and depths, with the right names of similar places, alfoo the Zelue offered the most experienced Portuguese villages, all of which were large: flies out the best fe Indianſche Pas ende Life-caerten, ears fine end improved"
+                :description "Chart of the coasts from the Red Sea to Bengal engraved by Henricus F. ab Langren, 1596; this is the coloured version (the 1595 entry is the sketch). Its Latin title translates as: \"In this table are delineated the coasts of Abyssinia, the Straits of Mecca, and the Red Sea of Arabia, the coasts of Persia, from Sindam to the Rivers of India, Camba, India and Mala: the Bars, Influxes, Ceylon, Choromandelia, and Orixa, the Rivers of the Ganges, and the Kingdom of Bengal: the positions of the Bays, Influxes, Shoals, Cushions, Fords, and depths, as well as the adjacent seas, with the genuine names of the individual places, as required by the most expert Lusitanian (Portuguese) ship-governors: with great study from the best Indian tables, all of which have been revised and improved.\""
                 :notes "Gorgeous 16th Century map of the region centered on the Indian Ocean, from Linschoten's Itinerario. Linschoten's work was a significant advance in the mapping of India and the Middle East. As noted by Tibbetts, the surprising fact about the representation of the (Arabian) peninsula is the close resemblance of the outline to that of a modern map when compared with other engraved maps of the time. Linschoten's maps are styled after Portuguese portolan charts of the 16th Century, upon which the map is based. Even in printed form, these maps retain the lush decorative flourishes of their sources. Linschoten acquired most of the information for the map while serving as the secretary to the Portuguese archbishop in Goa, India from 1583 to 1589. Of particular value were the sailing guides he obtained that not only provided the best sailing routes to the East Indies and its lucrative spice trade but also showed the way from port to port once there. Upon his return to the Netherlands, Linschoten published these documents with accompanying maps and his own descriptions of the area in his monumental Itinerario. Few books have had greater influence on historical events. The extensive details of coastal and other navigational points are likely based on portolan charts of the Portuguese, especially those by Bartolomeu Lasso. Linschoten was ‘one of the pathfinders for the first Dutch voyages to the East’ (Schilder, p. 195). He was in the service of the Portuguese as Secretary to the Portuguese Archbishop of Goa in India from 1583 to 1589. Here, he had access to many Portuguese portolans as well as other valuable commercial information, especially as Goa at this time was the commercial and political center for the Portugal Empire in the East. Van Linschoten left Goa for home in January 1589. On the way to Portugal, his ship was pursued by an English fleet and lost its cargo in a storm while anchored off the Azores. After the loss of the cargo, Van Linschoten was persuaded to stay and help recover it; he spent two years on Tercera, working and preparing his notes from Goa. Van Linschoten eventually arrived in Lisbon early in 1592, and then sailed home to The Netherlands. His account of his experiences is one of the most important travel works of the period. (notes from raremaps.com)"
                 :labels nil}
            :ar {:title nil
@@ -229,8 +264,8 @@
     :source-link "/maps/1606-Turcici Imperii Imago.png"
     :source "Bibliothèque nationale de France"
     :i18n {:en {:title "Turcici Imperii Imago"
-                :description "A map of the Ottoman Empire, showing the Arabian Peninsula with an accurate description of the Ottoman Empire in Asia and Africa, and with many details about the Arabian Peninsula and the Persian Gulf region. It was published in Latin in 1606 and drawn by Jodocus Hondius based on the map of the famous Belgian cartographer Gerhard Mercator with some modifications. It is hand-colored, and the title is decorated with a drawing of one of the Ottoman sultans. Relief shown pictorially., Hand colored., The map has a decorative cartouche with the portrait of Ottoman Sultan Mahumet Turcorum Imperat 2., Detail is extracted from the maps of the Mercators."
-                :notes "Fine Map of the Ottoman Empire from the Mercator-Hondius Atlas. Striking example of this map of the Ottoman Empire, showing their territories in the Balkans, Anatolia, the Levant, the Arabian Peninsula, and North Africa. It was published by Henricus Hondius in his Atlas sive Cosmographicae Meditationes de Fabrica Mundi et Fabricati figura, which translates to the “atlas or cosmographical meditations on the fabric of the world and the figure of the fabric.” This was the atlas begun by the famous Gerard Mercator and published by the Hondius firm throughout the seventeenth century. The border of the Ottoman Empire is marked with a dotted line, demarcating one of the largest land empires in history. Cities and towns are labeled and marked with the characteristic small building symbol that was used throughout the atlas. Mountains and dunes are included, especially on the Arabian Peninsula. Notes indicate extra information about the Caspian Sea, Black Sea, and kingdoms that ring the Ottomans. A handsome strapwork cartouche holds the title and scale in the lower left corner. At the top is a portrait of Sultan Mahumet Turcorum Imperat. This refers to Mehmed III, sultan from 1595-1603. Mehmed III is known for the fratricide of his nineteenth brothers, the war with Austria-Hungary, the Jelali Revolts, and the reception of Queen Elizabeth I’s envoy in 1599. This map first appeared in the atlas in 1606, an additional plate added by Jodocus Hondius. It continued to appear there until the French edition of 1639-44.(notes from raremaps.com)"
+                :description "A map of the Ottoman Empire, showing the Arabian Peninsula with an accurate description of the Ottoman Empire in Asia and Africa, and with many details about the Arabian Peninsula and the Persian Gulf region. It was published in Latin in 1606 and drawn by Jodocus Hondius based on the map of the famous Belgian cartographer Gerhard Mercator with some modifications. It is hand-coloured, with relief shown pictorially, and its decorative cartouche carries a portrait of an Ottoman sultan labelled \"Mahumet Turcorum Imperat\". Its detail is taken from the maps of the Mercators."
+                :notes "This map of the Ottoman Empire, from the Mercator-Hondius Atlas, shows its territories in the Balkans, Anatolia, the Levant, the Arabian Peninsula, and North Africa. It was published by Henricus Hondius in his Atlas sive Cosmographicae Meditationes de Fabrica Mundi et Fabricati figura, which translates to the “atlas or cosmographical meditations on the fabric of the world and the figure of the fabric.” This was the atlas begun by the famous Gerard Mercator and published by the Hondius firm throughout the seventeenth century. The border of the Ottoman Empire is marked with a dotted line, demarcating one of the largest land empires in history. Cities and towns are labeled and marked with the characteristic small building symbol that was used throughout the atlas. Mountains and dunes are included, especially on the Arabian Peninsula. Notes indicate extra information about the Caspian Sea, Black Sea, and kingdoms that ring the Ottomans. A strapwork cartouche holds the title and scale in the lower left corner. At the top is a portrait of Sultan Mahumet Turcorum Imperat. This refers to Mehmed III, sultan from 1595-1603. Mehmed III is known for the fratricide of his nineteen brothers, the war with Austria-Hungary, the Jelali Revolts, and the reception of Queen Elizabeth I’s envoy in 1599. This map first appeared in the atlas in 1606, an additional plate added by Jodocus Hondius. It continued to appear there until the French edition of 1639-44. (Notes from raremaps.com.)"
                 :labels nil}
            :ar {:title nil
                 :description nil
@@ -246,8 +281,8 @@
     :source "Bibliothèque nationale de France"
     :i18n {:en {:title "Carte Des Trois Arabies"
                 :description "At top right, the sober monument-style map cartouche covers inland Persia and includes the title, authorship, printing privilege, and the 1654 publication date. The subtitle reads: “tirée en partie de l'Arabe de Nubie, en partie de divers autres Autheurs” (taken in part from the Arab of Nubia, in part from various other authors). The “Arab of Nubia” refers to twelfth-century Moroccan Arab geographer al-Idrissi. Al-Idrissi’s work Kitab nuzhat al-mushtaq fi'khtiraq al-afaq, also known popularly as the Tabula Rogeriana, is an exhaustive description and accompanying map of the world commissioned by King Roger II of Sicily. A Latin translation of Al-Idrisi’s work was published in 1619 as Geographia Nubiensis, from which Sanson derived the information to populate this map. The three Arabias on this map refer to regions named during the Hellenistic period, popularized by Ptolemy: Arabia Petrae (Petree), Arabia Deserta (Desertee), and Arabia Felix (Heureuse). Arabia Petrae (Stony Arabia), Rome’s province, was named for its capital, Petra. Arabia Deserta signifies the desert interior of the peninsula, and Arabia Felix (Fortunate Arabia) was named for its relative greenery and fortunate agricultural climate. The bounds of these three regions often differ between mapmakers and across time, although the names stay consistent.
-  The naming of water bodies on this map evidences contrasting names given by various sources. The Gulf between Persia and Saudi Arabia is called the \"Golfe de Balsera, et Mer Del Cattif, autrefois Golfe de Perse\" (Balsera Gulf and Sea of Cattif formerly known as the Gulf of Persia). Balsera (Basra, Iraq) and Cattif (Qatif, Saudi Arabia) are both longstanding ports on the Persian Gulf. Ptolemy and his contemporaries named this body of water the Persian Gulf, hence the name as used here. Between Africa and the Arabian Peninsula, the sea is labeled “Mer Rouge et Mer de la Mecque, Golfe D’Arabie aux Anciens” (Red Sea and Sea of Mecca, Arabian Gulf to the ancients). The Red Sea was referred to by the Ottomans as the Sea of Mecca, so Sanson likely worked from authors with Turkish sources. Alternate spellings are provided for the Bab-el-Mandeb (lit. “Gate of Tears”), the treacherous narrow strait separating Yemen and the Horn of Africa.
-  Iraq (Yerak) and Bahrain (Bahraim) are separately demarcated areas, and Arabie Heureuse is also labeled as Yemen (Hyaman). Ottoman control of the Holy Land is clearly marked. (Description sourced from raremaps.com, document from  Bibliothèque nationale de France)"
+  The naming of water bodies on this map evidences contrasting names given by various sources. The Gulf between Persia and the Arabian Peninsula is called the \"Golfe de Balsera, et Mer Del Cattif, autrefois Golfe de Perse\" (Balsera Gulf and Sea of Cattif formerly known as the Gulf of Persia). Balsera (Basra, Iraq) and Cattif (Qatif, Saudi Arabia) are both longstanding ports on the Persian Gulf. Ptolemy and his contemporaries named this body of water the Persian Gulf, hence the name as used here. Between Africa and the Arabian Peninsula, the sea is labeled “Mer Rouge et Mer de la Mecque, Golfe D’Arabie aux Anciens” (Red Sea and Sea of Mecca, Arabian Gulf to the ancients). The Red Sea was referred to by the Ottomans as the Sea of Mecca, so Sanson likely worked from authors with Turkish sources. Alternate spellings are provided for the Bab-el-Mandeb (lit. “Gate of Tears”), the treacherous narrow strait separating Yemen and the Horn of Africa.
+  Iraq (Yerak) and Bahrain (Bahraim) are separately demarcated areas, and Arabie Heureuse is also labeled as Yemen (Hyaman). Ottoman control of the Holy Land is clearly marked. (Description sourced from raremaps.com, document from Bibliothèque nationale de France)"
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -269,7 +304,7 @@
     :link-1-label "Description of Awal (regular text)"
     :link-2-label "Description of Awal (1250-1325 manuscript)"
     :link-3-label "1951 Arabic recompilation of al-Idrisi's world map"
-    :i18n {:en {:title "Tabula Rogerina, or The Excursion of the One Who Yearns to Penetrate the Horizons"
+    :i18n {:en {:title "Tabula Rogeriana, or The Excursion of the One Who Yearns to Penetrate the Horizons"
                 :description "Bahrain is depicted as ‘Awal island’ (3rd latitude, 6th section). Bahrain, as a historic region, is also mentioned extensively. Al-Idrisi names famous springs such as Adhari, Abu Zaidan, and Muwailgha. He casts doubt on local claims that Adhari is connected to the sea and goes into extensive detail on pearl diving and its trade. In some reproductions of this map, Awal isn’t labelled on the map likely due to deterioration of the base copies, but earlier manuscripts had Awal clearly labelled on it. A 14-page pdf with the original description of Awal by al-Idrissi and a manuscript from 1250-1325 with the original map section + description (pdf) are uploaded on the site. A 1951 re-translation to Arabic by Baghdad’s Survey Publishers is available."
                 :notes "Al-Idrisi was commissioned by King Roger II of Sicily for this work. He was influenced by Ptolemy’s (2nd c.) 'Geography', which had been translated into Arabic by al-Khawarizmi (9th c.) and al-Battani (10th c.). Al-Idrisi worked for 15 years, with other geographers and scholars of the court, to complete his famous disc map on a six-foot silver disc with accompanying text + additional maps for the book. Al-Idrisi and his court compared data, interviewed and documented consistent reports from travelers, and eliminated conflicting information. The result was a compendium of the socioeconomic, physical, cultural, and political conditions of the time, with 70 maps of population centers (7 latitudinal sections, 10 subdivisions each). Notably, Mecca and the Arabian peninsula are centered and depicted at the top of this map.
 There are many derivative versions of this map; Europeans first republished it in 1592 in Roma in the Medici press. In 1600, it was translated to Italian, and Latin in 1619 in Paris under the title 'Geographia Nubiensis'. Al-Idrissi came to be known as l’Arabe de Nubie. This was the most accurate map of the world at the time of the invention of the printing press. The most common version found online is a 1928 composite rectangular map, with the labels romanised, made by a German historian named Konrad Miller."
@@ -293,7 +328,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :link-1 "/documents/NAP - Madinat Isa Manual.pdf"
     :link-1-label "Madinat Isa Manual"
     :i18n {:en {:title "Madinat Isa"
-                :description "Part of National Addressing Project conducted in 1981. Scanned copy of accompanying manual provided"
+                :description "Madinat Isa sheet of the 1981 National Addressing Project, at 1:25,000, issued by the Ministry of Information. The project's manual for this sheet is linked below."
                 :notes "Handreferenced. None of the NAP maps include any coordinates or projection information."
                 :labels nil}
            :ar {:title nil
@@ -328,7 +363,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :source-link "/maps/1926-Manama.tif"
     :issuer-link "/maps/1926-Manama_modified.tif"
     :i18n {:en {:title "Manamah City - April 1926"
-                :description "The Sea Road at the northern end of Manama (now Government Avenue) was built in two stages - the first was from the Customs Pier westwards, and after that had been completed in 1924/5, the other section from the Customs Pier eastwards to the British Political Agency was built. The sea can be seen between the western portion of the Sea Road and the city of Manama - this illustrates very clearly how this road was built: it was originally built with the sea on both sides, with landowners being obliged to fill in the area between the new road and the old shore. The Old Bahrain Government Office and the Old Customs Office (to the south of the Customs Pier) are on the site of today's Bab-al-Bahrain. The Mesopotamia Persia Corporation property (later Gray Mackenzie, later BMMI) is the site of today's Yateem Centre. The Bahrain Office to the west of the Political Agency was known during Charles Belgrave's day as the Adviserate and after his retirement as the Secretariat; it has since been demolished and the site is occupied by a school. The Wireless Station to the south- east of this map is the wireless station mentioned on the Admiralty charts from 1916 onwards. The European Cemetery to the west of the Wireless Station is the Old Christian Cemetery, now in Zubara Road; the square shape shows that it was the original grant of land from the Ruler before its subsequent enlargement in the 1930s; strangely, the Jewish Cemetery next door is not shown on this map, although it is drawn on the April 1926 map - the land for this cemetery was bought by the Jewish community in 1909. The Municipality Garden in the centre of Manama was started by the Municipality in 1924 and at one stage housed a zoo; it was later built on, today's Zahra School occupying most of the site. The buildings at the extreme south-west of the map, the 'Bahrein Fort' and 'Sheik Hamad's Palace', were described in Lorimer's Gazetteer as follows: There are but few really good buildings [in Manama]. The best are... Manamah fort, the Shaikh's summer residence, a large construction in good repair with several bastions, standing in the open plain behind the town between it and the date gardens; a neat and well built mansion belonging to his son Shaikh Hamad, partly upper-storeyed, which is situated near the fort but somwewhat further inland. This Shaikh Hamad's Palace is not to be confused with the Manama Palace completed in 1927 as his official residence in Manama (later known as the Old Palace, and now as Shaikh Hamad's palace). This building was his private residence, and was situated opposite the present Salmaniya Hospital; the site is now occupied by a block of flats."
+                :description "Map of Manama dated April 1926, at 1:2,400: the first survey of Manama. The copy shown here, from the archives of the Land Registration Department at the Ministry of Justice, Bahrain, is the only one known to have survived."
                 :notes "The map of Manama dated April 1926 is the first ever survey of Manama; the copy reproduced is from the archives of the Land Registration Department at the Ministry of Justice, Bahrain, and is the only copy that is known to have survived. The historic nature of this copy of the April 1926 map has been enhanced or reduced, depending on one's viewpoint, by the fact that it was used as a working copy - thus, roads and buildings which were constructed after 1926 are shown in pencil on the original map. To the south of Manama the future Belgrave Road (renamed Shaikh Isa Road in the 1960s), Daly Road (renamed Zubara Road in the 1960s), the Hadaya School Manama and the cinema can be seen as additions to the 1926 map; whilst at the northern end of Manama can be seen the future Prior Road (renamed Khalifa Road in the 1960s).  The 1933 Manama map is a copy of the original untouched 1926 map without these additions."
                 :labels nil}
            :ar {:title nil
@@ -348,7 +383,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :source-link "/maps/1933-Manama.tif"
     :issuer-link "/maps/1933-Manama_modified.tif"
     :i18n {:en {:title "Manamah City - April 1933"
-                :description "The Sea Road at the northern end of Manama (now Government Avenue) was built in two stages - the first was from the Customs Pier westwards, and after that had been completed in 1924/5, the other section from the Customs Pier eastwards to the British Political Agency was built. The sea can be seen between the western portion of the Sea Road and the city of Manama - this illustrates very clearly how this road was built: it was originally built with the sea on both sides, with landowners being obliged to fill in the area between the new road and the old shore. The Old Bahrain Government Office and the Old Customs Office (to the south of the Customs Pier) are on the site of today's Bab-al-Bahrain. The Mesopotamia Persia Corporation property (later Gray Mackenzie, later BMMI) is the site of today's Yateem Centre. The Bahrain Office to the west of the Political Agency was known during Charles Belgrave's day as the Adviserate and after his retirement as the Secretariat; it has since been demolished and the site is occupied by a school. The Wireless Station to the south- east of this map is the wireless station mentioned on the Admiralty charts from 1916 onwards. The European Cemetery to the west of the Wireless Station is the Old Christian Cemetery, now in Zubara Road; the square shape shows that it was the original grant of land from the Ruler before its subsequent enlargement in the 1930s; strangely, the Jewish Cemetery next door is not shown on this map, although it is drawn on the April 1926 map - the land for this cemetery was bought by the Jewish community in 1909. The Municipality Garden in the centre of Manama was started by the Municipality in 1924 and at one stage housed a zoo; it was later built on, today's Zahra School occupying most of the site. The buildings at the extreme south-west of the map, the 'Bahrein Fort' and 'Sheik Hamad's Palace', were described in Lorimer's Gazetteer as follows: There are but few really good buildings [in Manama]. The best are... Manamah fort, the Shaikh's summer residence, a large construction in good repair with several bastions, standing in the open plain behind the town between it and the date gardens; a neat and well built mansion belonging to his son Shaikh Hamad, partly upper-storeyed, which is situated near the fort but somwewhat further inland. This Shaikh Hamad's Palace is not to be confused with the Manama Palace completed in 1927 as his official residence in Manama (later known as the Old Palace, and now as Shaikh Hamad's palace). This building was his private residence, and was situated opposite the present Salmaniya Hospital; the site is now occupied by a block of flats."
+                :description "The Sea Road at the northern end of Manama (now Government Avenue) was built in two stages - the first was from the Customs Pier westwards, and after that had been completed in 1924/5, the other section from the Customs Pier eastwards to the British Political Agency was built. The sea can be seen between the western portion of the Sea Road and the city of Manama - this illustrates very clearly how this road was built: it was originally built with the sea on both sides, with landowners being obliged to fill in the area between the new road and the old shore. The Old Bahrain Government Office and the Old Customs Office (to the south of the Customs Pier) are on the site of today's Bab-al-Bahrain. The Mesopotamia Persia Corporation property (later Gray Mackenzie, later BMMI) is the site of today's Yateem Centre. The Bahrain Office to the west of the Political Agency was known during Charles Belgrave's day as the Adviserate and after his retirement as the Secretariat; it has since been demolished and the site is occupied by a school. The Wireless Station to the south- east of this map is the wireless station mentioned on the Admiralty charts from 1916 onwards. The European Cemetery to the west of the Wireless Station is the Old Christian Cemetery, now in Zubara Road; the square shape shows that it was the original grant of land from the Ruler before its subsequent enlargement in the 1930s; strangely, the Jewish Cemetery next door is not shown on this map, although it is drawn on the April 1926 map - the land for this cemetery was bought by the Jewish community in 1909. The Municipality Garden in the centre of Manama was started by the Municipality in 1924 and at one stage housed a zoo; it was later built on, today's Zahra School occupying most of the site. The buildings at the extreme south-west of the map, the 'Bahrein Fort' and 'Sheik Hamad's Palace', were described in Lorimer's Gazetteer as follows: There are but few really good buildings [in Manama]. The best are... Manamah fort, the Shaikh's summer residence, a large construction in good repair with several bastions, standing in the open plain behind the town between it and the date gardens; a neat and well built mansion belonging to his son Shaikh Hamad, partly upper-storeyed, which is situated near the fort but somewhat further inland. This Shaikh Hamad's Palace is not to be confused with the Manama Palace completed in 1927 as his official residence in Manama (later known as the Old Palace, and now as Shaikh Hamad's palace). This building was his private residence, and was situated opposite the present Salmaniya Hospital; the site is now occupied by a block of flats."
                 :notes "The map of Manama and its port dated January 1933 was part of the Arabia Intelligence Report of that year and was a companion map to the 1933 map of Bahrain. However, although it has been given the date of January 1933, it is in reality the original untouched map of Manama in 1926."
                 :labels nil}
            :ar {:title nil
@@ -369,7 +404,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :source-link "/maps/1957.5000.Manama.tif"
     :issuer-link "/maps/1957.5000.Manama.warped.tif"
     :i18n {:en {:title "Manama"
-                :description "Prepared from existing mapping dated 1953. Revised from Air Photography dated 1956 by 42 Survey Engineer Regiment January 1957. Series GSGS 4880 Edition 1 GSGS 1957. Published by D. Survey, War Office and Air Ministry, 1957."
+                :description "Manama sheet. Prepared from existing mapping dated 1953. Revised from Air Photography dated 1956 by 42 Survey Engineer Regiment January 1957. Series GSGS 4880 Edition 1 GSGS 1957. Published by D. Survey, War Office and Air Ministry, 1957."
                 :notes "Well-preserved scan, some drift towards the edges. Incomplete grid data meant transformation is based on estimated coordinates and datums, hand-referenced after. Likely some errors."
                 :labels nil}
            :ar {:title nil
@@ -410,8 +445,8 @@ There are many derivative versions of this map; Europeans first republished it i
     :issuer "Historic Maps of Bahrain 1817 - 1970 - Jarman"
     :source-link "/maps/1969-Manama.zip"
     :issuer-link "/maps/1969-Manama-stitched.zip"
-    :i18n {:en {:title "AL MANAMAH & AL JUFAYR - 1969"
-                :description "Mosaic prepared by SPC RE in 1969 from air photography dated October 1968 and trig control. Names taken from K962 sheet Manama dated 1963. Names and cultural details raised from various sources 1969. This plan supersedes series K962 edit on 3.GSGS sheet Manama."
+    :i18n {:en {:title "Al Manamah & Al Jufayr - 1969"
+                :description "Mosaic prepared by SPC RE in 1969 from air photography dated October 1968 and trig control. Names taken from K962 sheet Manama dated 1963. Names and cultural details raised from various sources 1969. This plan supersedes series K962 edition 3, GSGS sheet Manama."
                 :notes "Excellent condition 5-part map series. Required color corrections, some warping, stitching, and coordinates were offset from real location. "
                 :labels nil
                 :submitted-by "Ali Karimi"}
@@ -439,7 +474,7 @@ There are many derivative versions of this map; Europeans first republished it i
                 :labels nil}
            :ar {:title "المنامة و المحرق ١٩٧٧"
                 :description "يوجد الوصف باللغة الروسية في الركن الأيمن السفلي من الخريطة.  تم إنتاج هذه الخريطة بين عامي   ١٩٧٧ و ١٩٨٠ في مصنع في سفيردلوفسك (إيكاترينبرج اليوم). تم اكتشاف هذه الخرائط في متاجر سيكوند هاند في الفترة ما بعد انهيار الاتحاد السوفيتي وتم جمعها عشوائياً. هناك العديد من المميزات في هذه الخرائط الغير موجودة في خرائط معاصرة لها. حينما تعمد رسامو الخرائط من حلف ناتو إخفاء مناطق حساسة مثل المطارات والموانئ من خرائطهم، السوفيتين لم يخفوها. لإنتاج هذه التفاصيل، اضطروا السوفيتيين للاعتماد على  مخابرات وجواسيس في الارض و الجو للحصول على ادق التفاصيل."
-                :notes "صعب المنال. EPSG:28409 ‏(Pulkovo 1942 / Gauss-Kruger zone 9). شكر خاص لـ Tristan Bobin على مساهماته في تصحيح هذه الخريطة."
+                :notes "صعب المنال. EPSG:28409 (Pulkovo 1942 / Gauss-Kruger zone 9). شكر خاص لـ Tristan Bobin على مساهماته في تصحيح هذه الخريطة."
                 :labels nil}}
     :opts (merge base-opts {:minNativeZoom 12
                             :maxNativeZoom 18
@@ -451,11 +486,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :url (form-tile-url "1977-Manama.1")
     :scale "1:25,000"
     :source "Fairey Surveys Ltd"
-    :issuer "Unknown"
+    :issuer nil
     :source-link "/maps/1977.Manama.1.original.tif"
     :issuer-link "/maps/1977-Manama.1.tif"
     :i18n {:en {:title "Manama - State of Bahrain - 1977 (Edition 1)"
-                :description "This map has been compiled and drawn from photography taken during Jan/Feb 1977 by Fairey Surveys LTD., Reform Road, Maidenhead, Berkshire, England. for The State of Bahrain."
+                :description "Manama sheet, Edition 1 (1977), of the 1:25,000 State of Bahrain series. This map has been compiled and drawn from photography taken during Jan/Feb 1977 by Fairey Surveys LTD., Reform Road, Maidenhead, Berkshire, England. for The State of Bahrain."
                 :notes "This is a 7 sheet series produced for the State of Bahrain. One of 7 series, including series in the 1:100,000, 1:50,000, 1:10,000, 1:2,000, and 1:1,000. Direct translation from UTM Zone 39 to Web Mercator with some raster massaging and stitching."
                 :labels nil}
            :ar {:title nil
@@ -478,7 +513,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :link-1 "/documents/NAP-Manama-Manual.pdf"
     :link-1-label "Manama Manual"
     :i18n {:en {:title "Manama"
-                :description "Part of National Addressing Project conducted in 1981. Scanned copy of accompanying manual provided"
+                :description "Manama sheet of the 1981 National Addressing Project, at 1:25,000, issued by the Ministry of Information. The project's manual for this sheet is linked below."
                 :notes "Handreferenced. None of the NAP maps include any coordinates or projection information."
                 :labels nil}
            :ar {:title nil
@@ -558,12 +593,12 @@ There are many derivative versions of this map; Europeans first republished it i
     :year 1931
     :url (form-tile-url "1931-Muharraq")
     :scale "1:2,400"
-    :source "Unknown"
+    :source nil
     :issuer "Historic Maps of Bahrain 1817 - 1970 - Jarman"
     :source-link "/maps/1931-Muharraq.jpg"
     :issuer-link "/maps/1931-Muharraq.tif"
-    :i18n {:en {:title "MOHARRAK TOWN - March 1931"
-                :description nil
+    :i18n {:en {:title "Moharrak Town - March 1931"
+                :description "Town plan of Muharraq dated March 1931, at 1:2,400, reproduced in Jarman's Historic Maps of Bahrain 1817–1970."
                 :notes "Accurate in Old Muharraq. Drifts in the southern part of the map near Bu Maher."
                 :labels nil
                 :submitted-by "Ali Karimi"}
@@ -585,8 +620,8 @@ There are many derivative versions of this map; Europeans first republished it i
     :issuer "Qatar Digital Library"
     :source-link "https://www.qdl.qa/en/archive/81055/vdc_100025608108.0x000080"
     :issuer-link "/maps/1937-Muharraq.tif"
-    :i18n {:en {:title "MUHARRAQ ISLAND - Jan 1937"
-                :description "The map shows Muhurraq Island, and the causeway linking Muharraq to Manama. Also shown are principal roads, tracks, buildings (including the Political Agency in Manana), islands, and the location of several underwater freshwater springs. A rectangle on Muharraq Island indicates the area specified for the landing ground."
+    :i18n {:en {:title "Muharraq Island - Jan 1937"
+                :description "The map shows Muharraq Island, and the causeway linking Muharraq to Manama. Also shown are principal roads, tracks, buildings (including the Political Agency in Manama), islands, and the location of several underwater freshwater springs. A rectangle on Muharraq Island indicates the area specified for the landing ground."
                 :notes "Well-preserved and decently accurate."
                 :labels nil}
            :ar {:title "جزيرة المحرق - ١٩٣٧"
@@ -609,7 +644,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :source-link "/maps/1957.5000.Muharraq2.tif"
     :issuer-link "/maps/1957.5000.Manama.warped.tif"
     :i18n {:en {:title "Muharraq"
-                :description "Prepared from existing mapping dated 1953. Revised from Air Photography dated 1956 by 42 Survey Engineer Regiment January 1957. Series GSGS 4880 Edition 1 GSGS 1957. Published by D. Survey, War Office and Air Ministry, 1957."
+                :description "Muharraq sheet. Prepared from existing mapping dated 1953. Revised from Air Photography dated 1956 by 42 Survey Engineer Regiment January 1957. Series GSGS 4880 Edition 1 GSGS 1957. Published by D. Survey, War Office and Air Ministry, 1957."
                 :notes "Well-preserved scan, some drift towards the edges. Incomplete grid data meant transformation is based on estimated coordinates and datums, hand-referenced after. Likely some errors."
                 :labels nil}
            :ar {:title nil
@@ -630,7 +665,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :source-link "/maps/1981.NAP.Muharraq.zip"
     :issuer-link "/maps/1981.NAP.Muharraq.tif"
     :i18n {:en {:title "Muharraq"
-                :description "Part of National Addressing Project conducted in 1981."
+                :description "Muharraq sheet of the 1981 National Addressing Project, at 1:25,000, issued by the Ministry of Information."
                 :notes "Handreferenced. None of the NAP maps include any coordinates or projection information."
                 :labels nil}
            :ar {:title nil
@@ -653,7 +688,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :source-link "/maps/1817-A Plan of the Islands of Bahrain and Arad.tif"
     :issuer-link nil
     :i18n {:en {:title "A Plan of the Islands of Bahrain and Arad"
-                :description "The original of this map can be found in the archives of the Hydrographic Office in Taunton, UK, (reference: Original Documents w 66/1). It is mentioned in the first chapter of the unpublished account of the Survey of the Persian Gulf, written by G.B. Brucks in 1835.This is the earliest surviving British survey of Bahrain and its waters. The strange shape of the island is because the Mercury only surveyed the waters to the north east of Bahrain and did not sail round the island. The different anchorages of the Mercury are marked 'A' on the map; the fort marked 'D' is Abu Mahir fort, then an island but now an integral part of Muharraq Island and the headquarters of the coastguards. Manama and the Qala'at al-Bahrain (the 'Portuguese Fort') are named for the first time on a map; but, historically, the most important feature of this map is that it is the first time the name of Muharraq (here spelt as Maharag) is used on any English document as the name of the main city on Arad island. Muharraq was founded only seven years previously, in 1810."
+                :description "The original of this map can be found in the archives of the Hydrographic Office in Taunton, UK, (reference: Original Documents w 66/1). It is mentioned in the first chapter of the unpublished account of the Survey of the Persian Gulf, written by G.B. Brucks in 1835. This is the earliest surviving British survey of Bahrain and its waters. The strange shape of the island is because the Mercury only surveyed the waters to the north east of Bahrain and did not sail round the island. The different anchorages of the Mercury are marked 'A' on the map; the fort marked 'D' is Abu Mahir fort, then an island but now an integral part of Muharraq Island and the headquarters of the coastguards. Manama and the Qala'at al-Bahrain (the 'Portuguese Fort') are named for the first time on a map; but, historically, the most important feature of this map is that it is the first time the name of Muharraq (here spelt as Maharag) is used on any English document as the name of the main city on Arad island. Muharraq was founded only seven years previously, in 1810."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -672,7 +707,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :source-link "/maps/1817-A Sketch of the Islands of Bahrain and Arad, with a plan of the anchorage, December 1817.tif"
     :issuer-link nil
     :i18n {:en {:title "A Sketch of the Islands of Bahrain and Arad, with a plan of the anchorage, December 1817"
-                :description "December 1817. The original of this map can be found in the archives of the Hydrographic Office in Taunton, UK, (reference: Original Documents w 66/2). Historically, this sketch is important as it shows the earliest-known views (from the sea) of Manama, Moharraq, Qala'at al-Bahrain (the Portuguese Fort), and Abu Mahir Fort."
+                :description "December 1817. The original of this map can be found in the archives of the Hydrographic Office in Taunton, UK, (reference: Original Documents w 66/2). Historically, this sketch is important as it shows the earliest-known views (from the sea) of Manama, Muharraq, Qala'at al-Bahrain (the Portuguese Fort), and Abu Mahir Fort."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -691,7 +726,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :source-link "/maps/1820 - Chart of the Gulf of Persia.tif"
     :issuer-link nil
     :i18n {:en {:title "Chart of the Gulf of Persia"
-                :description "The original of this map can be found in the archives of the Hydrographic Office in Taunton, UK, (reference: a 11). After the initial surveys of Bahrain in 1817, the next survey was in March 1818 of the north-western anchorage of Bahrain by Captain Eatwell of the East India Company cruiser Benares. The manuscript original of this chart can be found in the archives of the Hydrographic Office in Taunton, UK (reference: Original Documents w 63). The chart by Eatwell was published for the first time as an inset to the 1820 map by Hurd, which incorporated the additions to knowledge of the Gulf gained in the previous eleven years. The shape of Bahrain Island is still strange to modern eyes as ships had not yet circumnavigated the island. The modern shape of Bahrain Island had to wait for the map produced as a result of the survey by Brucks in 1825 [map 4]. By chance, Bracks was a 2nd Lieutenant on the Benares when this chart was made, according to the first chapter of the unpublished account of the Survey of the Persian Gulf, written by Brucks in 1835. The Hawar Islands are not yet part of this map or indeed of any map. This is the first map in English to show Zubara [spelt 'Zebarra' here], the ancestral home of the al-Khalifa ruling family of Bahrain."
+                :description "The original of this map can be found in the archives of the Hydrographic Office in Taunton, UK, (reference: a 11). After the initial surveys of Bahrain in 1817, the next survey was in March 1818 of the north-western anchorage of Bahrain by Captain Eatwell of the East India Company cruiser Benares. The manuscript original of this chart can be found in the archives of the Hydrographic Office in Taunton, UK (reference: Original Documents w 63). The chart by Eatwell was published for the first time as an inset to the 1820 map by Hurd, which incorporated the additions to knowledge of the Gulf gained in the previous eleven years. The shape of Bahrain Island is still strange to modern eyes as ships had not yet circumnavigated the island. The modern shape of Bahrain Island had to wait for the map produced as a result of the survey by Brucks in 1825. By chance, Brucks was a 2nd Lieutenant on the Benares when this chart was made, according to the first chapter of the unpublished account of the Survey of the Persian Gulf, written by Brucks in 1835. The Hawar Islands are not yet part of this map or indeed of any map. This is the first map in English to show Zubara [spelt 'Zebarra' here], the ancestral home of the al-Khalifa ruling family of Bahrain."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -749,7 +784,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :link-2-label "Abhilekh Patal (digitization project of the NAI)"
     :source-link "/maps/1875-Bahrain.png"
     :i18n {:en {:title "Rough Sketch Survey of Bahreyn Islands"
-                :description "Govt of India, 1875 May, Nos. 298-302. Memo by Col. Ross regarding Bahrein, and sketch map of Bahrein Islands by Mr. Agar Thomson. In the accompanying memo (see Memo above), Agar notes the physical dimensions of the islands, etymology of the names, and history and succession of rulers. It then goes into a breakdown of the contemporary demographic and political composition of Bahrain. It includes a partial family tree of the current ruling family and the breakdown of various tribes and their sect of Islam, residence, and estimated population."
+                :description "Govt of India, 1875 May, Nos. 298-302. Memo by Col. Ross regarding Bahrein, and sketch map of Bahrein Islands by Mr. Agar Thomson. In the accompanying memo, Agar notes the physical dimensions of the islands, etymology of the names, and history and succession of rulers. It then goes into a breakdown of the contemporary demographic and political composition of Bahrain. It includes a partial family tree of the current ruling family and the breakdown of various tribes and their sect of Islam, residence, and estimated population."
                 :notes "The quality of the scan provided was low. It was split into 5 overlapping segments with heavy discoloration. It was also heavily obscured by a watermark. In photoshop, the map was merged together from the segments. Color correction was applied and the watermark was painted in."
                 :submitted-by "Husain Rajab"}
            :ar {:title "رسم تخطيطي أولي لجزر البحرين"
@@ -771,7 +806,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :link-2 "https://www.alwasatnews.com/m1904/index.htm"
     :link-2-label "AlWasat article on 1904 map"
     :i18n {:en {:title "1904-5 - Bahrain"
-                :description "The map was created for Lorimer's 5000-page encyclopaedia for the colonial British government, titled 'Gazetteer of the Persian Gulf, Oman, and Central Arabia,' and published in 1908. The survey was conducted in the winter season of 1904-1905 under Surveyor Sher Jang. Every place listed in this map has a detailed description in the Gazetteer (linked). Due its accuracy and scale, it's said official government departments continued to reference this map for over 50 years."
+                :description "The map was created for Lorimer's 5000-page encyclopaedia for the colonial British government, titled 'Gazetteer of the Persian Gulf, Oman, and Central Arabia,' and published in 1908. The survey was conducted in the winter season of 1904-1905 under Surveyor Sher Jang. Every place listed in this map has a detailed description in the Gazetteer (linked). Due to its accuracy and scale, it's said official government departments continued to reference this map for over 50 years."
                 :notes "Original scan was deformed without a clear projection. Rectified using two passes: 1) warped deformities 'straight' using coordinate grid as GCPs with an Indian Survey projection.  2) Created an extensive list of historic springs, forts, and geographic features and hand matched them against the 1956, 1977, and 1969 maps as reference."
                 :labels nil}
            :ar {:title nil
@@ -937,8 +972,8 @@ There are many derivative versions of this map; Europeans first republished it i
     :issuer "Qatar Digital Library"
     :source-link "/maps/1937-Bahrain.jpg"
     :issuer-link "/maps/1937-Bahrain.tif"
-    :i18n {:en {:title "BAHRAIN ISLAND - 1937"
-                :description "Plan of Bahrain. The plan indicates hydrology, settlements and  as well as providing some indication of relief. Included is a table of reference of symbols used. Prepared by naval staff in the Admiralty's Naval Intelligence Division."
+    :i18n {:en {:title "Bahrain Island - 1937"
+                :description "Plan of Bahrain. The plan indicates hydrology and settlements, as well as providing some indication of relief. Included is a table of reference of symbols used. Prepared by naval staff in the Admiralty's Naval Intelligence Division."
                 :notes "Original scan of document was distorted and outlines begin to diverge greatly further and further south.  This is one of my favorite maps because it shows the borders of shallow waters around Bahrain. Those borders now correspond almost exactly to the borders of reclaimed land around the island. It costs less to reclaim shallow water. "
                 :labels nil}
            :ar {:title "جزيرة البحرين - ١٩٣٧ "
@@ -958,7 +993,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :issuer "University of Texas Library"
     :source-link "/maps/1943-Bahrain.jpg"
     :issuer-link "/maps/1943-Bahrain.tif"
-    :i18n {:en {:title "BAHRAIN ISLAND - 1943"
+    :i18n {:en {:title "Bahrain Island - 1943"
                 :description "Series GSGS 4035 Edition 2. Shows physical features, residential places, cultivated land, selected buildings, marsh land, and major roads.\n Relief shown by landform drawings, contours, and spot heights. Compiled from Air photographs in A.H.Q. Drawing Office, Hinaidi, 1937. Drawn and Heliographed by O.S. 1939."
                 :notes "Well-preserved, undistorted scan. Map has relatively few inaccuracies."
                 :labels nil}
@@ -980,7 +1015,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :issuer "D. Survey War Office and Air Ministry, 1956"
     :source-link "/maps/1956-Bahrain.jpg"
     :issuer-link "/maps/1956-Bahrain.tif"
-    :i18n {:en {:title "BAHRAIN ISLAND - 1956"
+    :i18n {:en {:title "Bahrain Island - 1956"
                 :description "Series GSGS 4035 Edition 4. Compiled, drawn, reproduced by Huntings Aerosurveys Ltd., from Air Photographs dated 1952, 1953. Reproduced and Printed by 42 Survey Engineer Regiment May 1956. Published by D. Survey War Office and Air Ministry, 1956."
                 :notes "Well-preserved, undistorted scan. There are some inaccuracies particularly with tiny islands, but relatively precise."
                 :labels nil
@@ -1035,11 +1070,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :year 1968
     :url (form-tile-url "1968-Bahrain")
     :scale "1:63,360"
-    :source "Fairey Surveys"
+    :source "Fairey Surveys Ltd"
     :issuer "PUBLIC WORKS DEPT., BAHRAIN GOVERNMENT."
     :source-link "/maps/1968.63360.Bahrain.tif"
     :issuer-link "/maps/1968.63360.Bahrain.warped2.tiff"
-    :i18n {:en {:title "BAHRAIN ISLANDS - 1968"
+    :i18n {:en {:title "Bahrain Islands - 1968"
                 :description "Compiled, drawn, reproduced from Air Photographs dated 1952-1953. Revised by 42 Survey Engineer Regiment from Air Photography dated 1962. Revised and Printed by FAIREY SURVEYS LTD., Reform Road, Maidenhead, Berkshire, England, 1968. Published by PUBLIC WORKS DEPT., BAHRAIN GOVERNMENT."
                 :notes "Well-preserved."
                 :labels nil}
@@ -1057,11 +1092,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :url (form-tile-url "1973-Bahrain")
     :scale "1:50,000"
     :source "Ministry of Defence, United Kingdom, 1973"
-    :issuer "Unknown"
+    :issuer nil
     :source-link "/maps/1973-Bahrain.zip"
     :issuer-link "/maps/1973-Bahrain.tif"
     :i18n {:en {:title "Bahrain - 1973"
-                :description "Compiled and drawn by 42 Survey Engineer Regiment in 1971-2 from air photography dated 1969 and other sources. Control supplied by MCE RE and No 1 A(S)LS RE. Field check 1971 and revision in 1973 from air photography dated 1970. Names rendered in accordance with BGN/PCGN system of transliteration from Arabic. Projection: Traverse Mercator, Spheroid: Clarke 1880, Horizontal Datum: Nahrwan, Vertical Datum: MSL. Series K7610, Edition 1-GSGS. "
+                :description "Compiled and drawn by 42 Survey Engineer Regiment in 1971-2 from air photography dated 1969 and other sources. Control supplied by MCE RE and No 1 A(S)LS RE. Field check 1971 and revision in 1973 from air photography dated 1970. Names rendered in accordance with BGN/PCGN system of transliteration from Arabic. Projection: Transverse Mercator, Spheroid: Clarke 1880, Horizontal Datum: Nahrwan, Vertical Datum: MSL. Series K7610, Edition 1-GSGS. "
                 :notes "High resolution, with slight alignment issues. Projection is based off the Clarke 1880 Spheroid with a Datum in Nahrwan. Required post-processing/alignment work after translation and warping. Provided parameters appear to be off."
                 :labels nil}
            :ar {:title "البحرين - ١٩٧٣"
@@ -1078,11 +1113,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :url (form-tile-url "1977-Bahrain")
     :scale "1:25,000"
     :source "Fairey Surveys Ltd"
-    :issuer "Unknown"
+    :issuer nil
     :source-link "/maps/1977-Bahrain.zip"
     :issuer-link "/maps/1977-Bahrain-v2.tif"
     :i18n {:en {:title "State of Bahrain - 1977"
-                :description "This map has been compiled and drawn from photography taken during Jan/Feb 1977 by Fairey Surveys LTD., Reform Road, Maidenhead, Berkshire, England. for The State of Bahrain."
+                :description "The 1:25,000 State of Bahrain series, Edition 1 (1977). This map has been compiled and drawn from photography taken during Jan/Feb 1977 by Fairey Surveys LTD., Reform Road, Maidenhead, Berkshire, England. for The State of Bahrain."
                 :notes "This is a 7-sheet series produced for the State of Bahrain. One of 7 series, including series in the 1:100,000, 1:50,000, 1:10,000, 1:2,000, and 1:1,000. Direct translation from UTM Zone 39 to Web Mercator with some raster massaging and stitching."
                 :labels nil}
            :ar {:title "البحرين - ١٩٧٧"
@@ -1099,7 +1134,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :url (form-tile-url "1977-Bahrain.50k")
     :scale "1:50,000"
     :source "Fairey Surveys Ltd"
-    :issuer "Unknown"
+    :issuer nil
     :source-link "/maps/1977.50k.zip"
     :issuer-link "/maps/1977-Bahrain-50k.compressed.tif"
     :i18n {:en {:title "State of Bahrain - 1977"
@@ -1119,7 +1154,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :year 1985
     :url (form-tile-url "1985-Bahrain.10k")
     :scale "1:10,000"
-    :source "Fairey Surveys Ltd."
+    :source "Fairey Surveys Ltd"
     :issuer "Ministry of Information, Bahrain"
     :source-link "/maps/1985-Bahrain.10k.zip"
     :issuer-link "/maps/1985-Bahrain(10k).tif"
@@ -1187,7 +1222,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :source-link "/maps/1997-Bahrain.zip"
     :issuer-link "/maps/1997-Bahrain(50k).tif"
     :i18n {:en {:title "State of Bahrain - 1997"
-                :description "Produced in 1977 under the direction of the  Military Survey Directorate, Ministry of Defence, United Kingdom. Revised in 1985, 1989, and 1998 by Survey Directorate, Ministry of Housing, State of Bahrain, from air photography and field surveys. Revised in 1996 by the Survey Directorate of the Ministry of Housing, Municipalities and Environment, State of Bahrain from air photography and field surveys. Edition 5."
+                :description "Produced in 1977 under the direction of the Military Survey Directorate, Ministry of Defence, United Kingdom. Revised in 1985, 1989, and 1998 by Survey Directorate, Ministry of Housing, State of Bahrain, from air photography and field surveys. Revised in 1996 by the Survey Directorate of the Ministry of Housing, Municipalities and Environment, State of Bahrain from air photography and field surveys. Edition 5."
                 :notes "This is a 3-sheet series produced for the State of Bahrain. One of several series, including the 1:25,000 and 1:10,000 series. Direct translation from UTM Zone 39 to Web Mercator with some raster massaging and stitching."
                 :labels nil}
            :ar {:title nil
@@ -1231,8 +1266,8 @@ There are many derivative versions of this map; Europeans first republished it i
                 :notes "No scale or boundaries provided, hand matched."
                 :labels nil
                 :submitted-by "Maitham Almubarak"}
-           :ar {:title "رؤية البحرين ‫-‬ ٢٠٣٠"
-                :description "ﺧﺎرﻃﺔ اﻟﻤﺨﻄﻂ اﻟﮭﯿﻜﻠﻲ اﻻﺳﺘﺮاﺗﯿﺠﻲ ﻟﻤﻤﻠﻜﺔ اﻟﺒﺤﺮﯾﻦـ لاستخدام الأراضي ٢٠٣٠، النسخة الثانية. الخطة الوطنية توضح استخدامات الأراضي بالتفصيل. البيانات والمعلومات ذات انتجت بـ GIS في GDUP. تاريخ الإصدار: ١١/١/٢٠١٦"
+           :ar {:title "رؤية البحرين - ٢٠٣٠"
+                :description "خارطة المخطط الهيكلي الاستراتيجي لمملكة البحرين – لاستخدام الأراضي ٢٠٣٠، النسخة الثانية. الخطة الوطنية توضح استخدامات الأراضي بالتفصيل. البيانات والمعلومات ذات انتجت بـ GIS في GDUP. تاريخ الإصدار: ١١/١/٢٠١٦"
                 :notes "تم التنسيق باليد لعدم وجود البيانات الجيوغرافية"
                 :labels nil}}
     :opts (merge base-opts {:minNativeZoom 10
@@ -1246,11 +1281,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :url (form-tile-url "1977-Budaiya.1")
     :scale "1:25,000"
     :source "Fairey Surveys Ltd"
-    :issuer "Unknown"
+    :issuer nil
     :source-link "/maps/1977.Budaiya.1.original.tif"
     :issuer-link "/maps/1977-Budaiya.1.tif"
     :i18n {:en {:title "Budaiya - State of Bahrain - 1977 (Edition 1)"
-                :description "This map has been compiled and drawn from photography taken during Jan/Feb 1977 by Fairey Surveys LTD., Reform Road, Maidenhead, Berkshire, England. for The State of Bahrain."
+                :description "Budaiya sheet, Edition 1 (1977), of the 1:25,000 State of Bahrain series. This map has been compiled and drawn from photography taken during Jan/Feb 1977 by Fairey Surveys LTD., Reform Road, Maidenhead, Berkshire, England. for The State of Bahrain."
                 :notes "This is a 7 sheet series produced for the State of Bahrain. One of 7 series, including series in the 1:100,000, 1:50,000, 1:10,000, 1:2,000, and 1:1,000. Direct translation from UTM Zone 39 to Web Mercator with some raster massaging and stitching."
                 :labels nil}
            :ar {:title nil
@@ -1271,7 +1306,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :source-link "/maps/1987.Budaiya.2.original.tif"
     :issuer-link "/maps/1987-Budaiya.2.tif"
     :i18n {:en {:title "Budaiya - State of Bahrain - 1987 (Edition 2)"
-                :description "This map has been compiled and drawn from photography taken during Jan/Feb 1977 by Fairey Surveys LTD. Additional information compiled by the Survey Directorate, Ministry of Housing, State of Bahrain from Air Photography taken in Jan. 1983 by B.K.S. Surveys LTD. And field surveys Revisions 1986"
+                :description "Budaiya sheet, Edition 2 (1987), of the 1:25,000 State of Bahrain series. This map has been compiled and drawn from photography taken during Jan/Feb 1977 by Fairey Surveys LTD. Additional information compiled by the Survey Directorate, Ministry of Housing, State of Bahrain from Air Photography taken in Jan. 1983 by B.K.S. Surveys LTD. And field surveys Revisions 1986"
                 :notes "This is a 7 sheet series produced for the State of Bahrain. One of 7 series, including series in the 1:100,000, 1:50,000, 1:10,000, 1:2,000, and 1:1,000. Direct translation from UTM Zone 39 to Web Mercator with some raster massaging and stitching."
                 :labels nil}
            :ar {:title nil
@@ -1288,7 +1323,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :url (form-tile-url "1990-Budaiya.3")
     :scale "1:25,000"
     :source "Fairey Surveys Ltd"
-    :issuer "Unknown"
+    :issuer nil
     :source-link "/maps/1990.Budaiya.3.original.tif"
     :issuer-link "/maps/1990-Budaiya.3.tif"
     :i18n {:en {:title "Budaiya - State of Bahrain - 1990 (Edition 3)"
@@ -1351,11 +1386,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :url (form-tile-url "1977-Riffa.1")
     :scale "1:25,000"
     :source "Fairey Surveys Ltd"
-    :issuer "Unknown"
+    :issuer nil
     :source-link "/maps/1977.Riffa.1.original.tif"
     :issuer-link "/maps/1977-Riffa.1.tif"
     :i18n {:en {:title "Riffa - State of Bahrain - 1977 (Edition 1)"
-                :description "This map has been compiled and drawn from photography taken during Jan/Feb 1977 by Fairey Surveys LTD., Reform Road, Maidenhead, Berkshire, England. for The State of Bahrain."
+                :description "Riffa sheet, Edition 1 (1977), of the 1:25,000 State of Bahrain series. This map has been compiled and drawn from photography taken during Jan/Feb 1977 by Fairey Surveys LTD., Reform Road, Maidenhead, Berkshire, England. for The State of Bahrain."
                 :notes "This is a 7 sheet series produced for the State of Bahrain. One of 7 series, including series in the 1:100,000, 1:50,000, 1:10,000, 1:2,000, and 1:1,000. Direct translation from UTM Zone 39 to Web Mercator with some raster massaging and stitching."
                 :labels nil}
            :ar {:title nil
@@ -1376,7 +1411,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :source-link "/maps/1987.Riffa.2.original.tif"
     :issuer-link "/maps/1987-Riffa.2.tif"
     :i18n {:en {:title "Riffa - State of Bahrain - 1987 (Edition 2)"
-                :description "This map has been compiled and drawn from photography taken during Jan/Feb 1977 by Fairey Surveys LTD. Additional information compiled by the Survey Directorate, Ministry of Housing, State of Bahrain from Air Photography taken in Jan. 1983 by B.K.S. Surveys LTD. And field surveys Revisions 1986"
+                :description "Riffa sheet, Edition 2 (1987), of the 1:25,000 State of Bahrain series. This map has been compiled and drawn from photography taken during Jan/Feb 1977 by Fairey Surveys LTD. Additional information compiled by the Survey Directorate, Ministry of Housing, State of Bahrain from Air Photography taken in Jan. 1983 by B.K.S. Surveys LTD. And field surveys Revisions 1986"
                 :notes "This is a 7 sheet series produced for the State of Bahrain. One of 7 series, including series in the 1:100,000, 1:50,000, 1:10,000, 1:2,000, and 1:1,000. Direct translation from UTM Zone 39 to Web Mercator with some raster massaging and stitching."
                 :labels nil}
            :ar {:title nil
@@ -1435,11 +1470,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :url (form-tile-url "1977-Zallaq.1")
     :scale "1:25,000"
     :source "Fairey Surveys Ltd"
-    :issuer "Unknown"
+    :issuer nil
     :source-link "/maps/1977.Zallaq.1.original.tif"
     :issuer-link "/maps/1977-Zallaq.1.tif"
     :i18n {:en {:title "Zallaq - State of Bahrain - 1977 (Edition 1)"
-                :description "This map has been compiled and drawn from photography taken during Jan/Feb 1977 by Fairey Surveys LTD., Reform Road, Maidenhead, Berkshire, England. for The State of Bahrain."
+                :description "Zallaq sheet, Edition 1 (1977), of the 1:25,000 State of Bahrain series. This map has been compiled and drawn from photography taken during Jan/Feb 1977 by Fairey Surveys LTD., Reform Road, Maidenhead, Berkshire, England. for The State of Bahrain."
                 :notes "This is a 7 sheet series produced for the State of Bahrain. One of 7 series, including series in the 1:100,000, 1:50,000, 1:10,000, 1:2,000, and 1:1,000. Direct translation from UTM Zone 39 to Web Mercator with some raster massaging and stitching."
                 :labels nil}
            :ar {:title nil
@@ -1460,7 +1495,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :source-link "/maps/1995.Zallaq.3.original.tif"
     :issuer-link "/maps/1995-Zallaq.3.tif"
     :i18n {:en {:title "Zallaq - State of Bahrain - 1995 (Edition 3)"
-                :description "This map has been compiled and drawn from photography taken during Jan/Feb 1977 by Fairey Surveys LTD. Additional information compiled by the Survey Directorate, Ministry of Housing, State of Bahrain from Air Photography taken in Jan. 1983 by B.K.S. Surveys LTD. And field surveys Revisions 1986"
+                :description "Zallaq sheet, Edition 3 (1995), of the 1:25,000 State of Bahrain series, published by the Survey Directorate, Ministry of Housing, State of Bahrain. The series was first compiled from air photography taken in January and February 1977 by Fairey Surveys Ltd."
                 :notes "This is a 7 sheet series produced for the State of Bahrain. One of 7 series, including series in the 1:100,000, 1:50,000, 1:10,000, 1:2,000, and 1:1,000. Direct translation from UTM Zone 39 to Web Mercator with some raster massaging and stitching."
                 :labels nil}
            :ar {:title nil
@@ -1498,11 +1533,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :url (form-tile-url "1977-Mamtala.1")
     :scale "1:25,000"
     :source "Fairey Surveys Ltd"
-    :issuer "Unknown"
+    :issuer nil
     :source-link "/maps/1977.Mamtala.1.original.tif"
     :issuer-link "/maps/1977-Mamtala.1.tif"
     :i18n {:en {:title "Mamtala - State of Bahrain - 1977 (Edition 1)"
-                :description "This map has been compiled and drawn from photography taken during Jan/Feb 1977 by Fairey Surveys LTD., Reform Road, Maidenhead, Berkshire, England. for The State of Bahrain."
+                :description "Mamtala sheet, Edition 1 (1977), of the 1:25,000 State of Bahrain series. This map has been compiled and drawn from photography taken during Jan/Feb 1977 by Fairey Surveys LTD., Reform Road, Maidenhead, Berkshire, England. for The State of Bahrain."
                 :notes "This is a 7 sheet series produced for the State of Bahrain. One of 7 series, including series in the 1:100,000, 1:50,000, 1:10,000, 1:2,000, and 1:1,000. Direct translation from UTM Zone 39 to Web Mercator with some raster massaging and stitching."
                 :labels nil}
            :ar {:title nil
@@ -1519,7 +1554,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :url (form-tile-url "1990-Mamtala.2")
     :scale "1:25,000"
     :source "Fairey Surveys Ltd"
-    :issuer "Unknown"
+    :issuer nil
     :source-link "/maps/1990.Mamtala.2.original.tif"
     :issuer-link "/maps/1990-Mamtala.2.tif"
     :i18n {:en {:title "Mamtala - State of Bahrain - 1990 (Edition 2)"
@@ -1540,7 +1575,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :url (form-tile-url "1998-Mamtala.3")
     :scale "1:25,000"
     :source "Fairey Surveys Ltd"
-    :issuer "Unknown"
+    :issuer nil
     :source-link "/maps/1998.Mamtala.3.original.tif"
     :issuer-link "/maps/1998-Mamtala.3.tif"
     :i18n {:en {:title "Mamtala - State of Bahrain - 1998 (Edition 3)"
@@ -1561,11 +1596,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :url (form-tile-url "1977-Rumaytha.1")
     :scale "1:25,000"
     :source "Fairey Surveys Ltd"
-    :issuer "Unknown"
+    :issuer nil
     :source-link "/maps/1977.Rumaytha.1.original.tif"
     :issuer-link "/maps/1977-Rumaytha.1.tif"
     :i18n {:en {:title "Rumaytha - State of Bahrain - 1977 (Edition 1)"
-                :description "This map has been compiled and drawn from photography taken during Jan/Feb 1977 by Fairey Surveys LTD., Reform Road, Maidenhead, Berkshire, England. for The State of Bahrain."
+                :description "Rumaytha sheet, Edition 1 (1977), of the 1:25,000 State of Bahrain series. This map has been compiled and drawn from photography taken during Jan/Feb 1977 by Fairey Surveys LTD., Reform Road, Maidenhead, Berkshire, England. for The State of Bahrain."
                 :notes "This is a 7 sheet series produced for the State of Bahrain. One of 7 series, including series in the 1:100,000, 1:50,000, 1:10,000, 1:2,000, and 1:1,000. Direct translation from UTM Zone 39 to Web Mercator with some raster massaging and stitching."
                 :labels nil}
            :ar {:title nil
@@ -1582,7 +1617,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :url (form-tile-url "1991-Rumaytha.2")
     :scale "1:25,000"
     :source "Fairey Surveys Ltd"
-    :issuer "Unknown"
+    :issuer nil
     :source-link "/maps/1991.Rumaytha.2.original.tif"
     :issuer-link "/maps/1991-Rumaytha.2.tif"
     :i18n {:en {:title "Rumaytha - State of Bahrain - 1990 (Edition 2)"
@@ -1603,7 +1638,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :url (form-tile-url "2000-Rumaytha.3")
     :scale "1:25,000"
     :source "Fairey Surveys Ltd"
-    :issuer "Unknown"
+    :issuer nil
     :source-link "/maps/2000.Rumaytha.3.original.tif"
     :issuer-link "/maps/2000-Rumaytha.3.tif"
     :i18n {:en {:title "Rumaytha - State of Bahrain - 1998 (Edition 3)"
@@ -1624,11 +1659,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :url (form-tile-url "1977-Ras Al Barr.1")
     :scale "1:25,000"
     :source "Fairey Surveys Ltd"
-    :issuer "Unknown"
+    :issuer nil
     :source-link "/maps/1977.Ras Al Barr.1.original.tif"
     :issuer-link "/maps/1977-Ras Al Barr.1.tif"
     :i18n {:en {:title "Ras Al Barr - State of Bahrain - 1977 (Edition 1)"
-                :description "This map has been compiled and drawn from photography taken during Jan/Feb 1977 by Fairey Surveys LTD., Reform Road, Maidenhead, Berkshire, England. for The State of Bahrain."
+                :description "Ras Al Barr sheet, Edition 1 (1977), of the 1:25,000 State of Bahrain series. This map has been compiled and drawn from photography taken during Jan/Feb 1977 by Fairey Surveys LTD., Reform Road, Maidenhead, Berkshire, England. for The State of Bahrain."
                 :notes "This is a 7 sheet series produced for the State of Bahrain. One of 7 series, including series in the 1:100,000, 1:50,000, 1:10,000, 1:2,000, and 1:1,000. Direct translation from UTM Zone 39 to Web Mercator with some raster massaging and stitching."
                 :labels nil}
            :ar {:title nil
@@ -1645,7 +1680,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :url (form-tile-url "2000-Ras Al Barr.2")
     :scale "1:25,000"
     :source "Fairey Surveys Ltd"
-    :issuer "Unknown"
+    :issuer nil
     :source-link "/maps/2000.Ras Al Barr.2.original.tif"
     :issuer-link "/maps/2000-Ras Al Barr.2.tif"
     :i18n {:en {:title "Ras Al Barr - State of Bahrain - 2000 (Edition 2)"
@@ -1666,7 +1701,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :url (form-tile-url "1993-Hawar.1")
     :scale "1:25,000"
     :source "Fairey Surveys Ltd"
-    :issuer "Unknown"
+    :issuer nil
     :source-link "/maps/1993.Hawar.1.zip"
     :issuer-link "/maps/1993-Hawar.1.tif"
     :i18n {:en {:title "Hawar - State of Bahrain - 1993 (Edition 1)"
@@ -1791,11 +1826,11 @@ There are many derivative versions of this map; Europeans first republished it i
    {:groups #{"Satellite Imagery" "Bahrain"}
     :year 2014
     :url (form-tile-url "20141112")
-    :scale "1:9000"
+    :scale "1:9,000"
     :source "ESRI World Imagery"
     :issuer "ArcGIS/Maxar"
     :i18n {:en {:title "Bahrain Satellite Imagery - November 12, 2014"
-                :description "High-resolution satellite imagery of Bahrain captured on June 11, 2014, showing detailed urban and coastal features."
+                :description "High-resolution satellite imagery of Bahrain captured on November 12, 2014, showing detailed urban and coastal features."
                 :notes "Orthorectified and color-balanced. Imagery at lower zoom levels may be from an earlier date."
                 :labels nil}
            :ar {:title "صور الأقمار الصناعية للبحرين - ١٢ نوفمبر 2014"
@@ -1810,7 +1845,7 @@ There are many derivative versions of this map; Europeans first republished it i
    {:groups #{"Satellite Imagery" "Bahrain"}
     :year 2020
     :url (form-tile-url "20201216" ".jpg")
-    :scale "1:4500"
+    :scale "1:4,500"
     :source "ESRI World Imagery"
     :issuer "ArcGIS/Maxar"
     :i18n {:en {:title "Bahrain Satellite Imagery - December 16, 2020"
@@ -1832,7 +1867,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :year 1903
     :source-link "/maps/1903-Plans in the Persian Gulf.tif"
     :i18n {:en {:title "Plans in the Persian Gulf - Bahrein Harbour - 1903"
-                :description "Plans showing various harbours in the Persian Gulf including Bahrein Harbour."
+                :description "Plans of harbours in the Persian Gulf, 1903, including Bahrein Harbour. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -1846,7 +1881,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :year 1905
     :source-link "/maps/1905-Khor Kaliya.tif"
     :i18n {:en {:title "Khor Kaliya - 1905"
-                :description "Historical map of Khor Kaliya area."
+                :description "Map of Khor Kaliya, the Jufair area, 1905. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -1860,7 +1895,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :year 1916
     :source-link "/maps/1916-Plans in the Persian Gulf.tif"
     :i18n {:en {:title "Plans in the Persian Gulf - Multiple Harbours - 1916"
-                :description "Plans showing Bahrein Harbour, Magam, Lingeh, and Dibai in the Persian Gulf."
+                :description "Plans of harbours in the Persian Gulf, 1916: Bahrein Harbour, Magam, Lingeh and Dibai. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -1875,7 +1910,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :scale "1:63,360"
     :source-link "/maps/1934-Bahrain Facility Map.jpg"
     :i18n {:en {:title "Bahrain Facility Map - 1934"
-                :description "Facility map of Bahrain Island showing infrastructure and major facilities."
+                :description "Facility map of Bahrain, 1934, at 1:63,360. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -1889,7 +1924,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :year 1936
     :source-link "/maps/1936-Plans North East Coast.tif"
     :i18n {:en {:title "Plans on the North East coast of Bahrain Island - 1936"
-                :description "Detailed plans of the north east coastal areas of Bahrain Island."
+                :description "Plans of the north-east coast of Bahrain Island, 1936. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -1903,7 +1938,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :year 1937
     :source-link "/maps/1937-Naval Base Khor Kaliya.tif"
     :i18n {:en {:title "Naval Base at Khor Kaliya [Jufair] - 1937"
-                :description "Map of the naval base at Khor Kaliya (Jufair area)."
+                :description "Plan of the naval base at Khor Kaliya, Jufair, 1937. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -1917,7 +1952,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :year 1938
     :source-link "/maps/1938-9-Manama Town.tif"
     :i18n {:en {:title "Manama Town - 1357 (1938-9)"
-                :description "Map of Manama town dated 1357 in the Islamic calendar (1938-9 CE)."
+                :description "Map of Manama town dated 1357 AH (1938–39). Scan only; not shown on the interactive map."
                 :notes "Historical Hijri date shown on map."
                 :labels nil}
            :ar {:title nil
@@ -1931,7 +1966,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :year 1938
     :source-link "/maps/1938-9-Hawar Islands.tif"
     :i18n {:en {:title "Hawar Islands - 1938-9"
-                :description "Map of the Hawar Islands."
+                :description "Map of the Hawar Islands, 1938–39. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -1945,7 +1980,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :year 1939
     :source-link "/maps/1939-Bahrein Island.tif"
     :i18n {:en {:title "Bahrein Island - 1939"
-                :description "Map of Bahrain Island from 1939."
+                :description "Map of Bahrain Island (\"Bahrein Island\"), 1939. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -1959,7 +1994,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :year 1939
     :source-link "/maps/1939-40-Hawar Islands.tif"
     :i18n {:en {:title "Hawar Islands - 1939-40"
-                :description "Map of the Hawar Islands from 1939-1940."
+                :description "Map of the Hawar Islands, 1939–40. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -1973,7 +2008,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :year 1942
     :source-link "/maps/1942-Bahrein Island.tif"
     :i18n {:en {:title "Bahrein Island - 1942"
-                :description "Map of Bahrain Island from 1942."
+                :description "Map of Bahrain Island (\"Bahrein Island\"), 1942. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2006,7 +2041,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :issuer-link "/maps/1951-Manama/"
     :collection-thumbnails ["1951.2400.Manama.1-1" "1951.2400.Manama.1-2" "1951.2400.Manama.1-3" "1951.2400.Manama.1-4" "1951.2400.Manama.1-5" "1951.2400.Manama.1-7" "1951.2400.Manama.1-8" "1951.2400.Manama.1-9"]
     :i18n {:en {:title "Manama - 1951 (9 maps)"
-                :description "Multi-sheet map collection showing detailed coverage of Manama in 1951."
+                :description "Town plan sheets of Manama, 1951, at 1:2,400. Scan only; not shown on the interactive map."
                 :notes "Collection of 9 map sheets providing comprehensive coverage."
                 :labels nil}
            :ar {:title nil
@@ -2021,7 +2056,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :scale "1:5,000"
     :source-link "/maps/1951-Aerial Manama.jpg"
     :i18n {:en {:title "Aerial View - Manama - 1951"
-                :description "Aerial photography-based map of Manama from 1951."
+                :description "Aerial view of Manama, 1951, at 1:5,000. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2036,7 +2071,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :scale "1:63,360"
     :source-link "/maps/1952-Bahrain.tif"
     :i18n {:en {:title "Bahrain - 1952"
-                :description "Complete map of Bahrain Island from 1952."
+                :description "Map of Bahrain, 1952, at 1:63,360. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2050,7 +2085,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :year 1953
     :source-link "/maps/1953-Welcome to Bahrain.jpg"
     :i18n {:en {:title "Welcome to Bahrain - Manama - 1953"
-                :description "Tourist/visitor map of Manama and Bahrain from 1953."
+                :description "\"Welcome to Bahrain\" visitors' map of Manama, 1953. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2064,7 +2099,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :year 1956
     :source-link "/maps/1956-Bahrain March.jpg"
     :i18n {:en {:title "Bahrain Island - March 1956"
-                :description "Map of Bahrain Island from March 1956."
+                :description "Map of Bahrain Island dated March 1956. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2079,7 +2114,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :scale "1:97,500"
     :source-link "/maps/1960-Bahrain.tif"
     :i18n {:en {:title "Bahrain - 1960"
-                :description "Map of Bahrain from 1960, front side."
+                :description "Map of Bahrain, 1960, at 1:97,500; the front of the sheet. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2094,7 +2129,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :scale "1:5,000"
     :source-link "/maps/1961-Manama.pdf"
     :i18n {:en {:title "Manama - 1961"
-                :description "Detailed map of Manama from 1961."
+                :description "Map of Manama, 1961, at 1:5,000. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2109,7 +2144,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :scale "1:63,360"
     :source-link "/maps/1962.63360.Bahrain.tif"
     :i18n {:en {:title "Bahrain Island - 1962"
-                :description "Map of Bahrain Island from 1962, sheet 5-1."
+                :description "Map of Bahrain Island, 1962, at 1:63,360; sheet 5-1. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2124,7 +2159,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :scale "1:5,000"
     :source-link "/maps/1963-Manama.jpg"
     :i18n {:en {:title "Manama - 1963"
-                :description "Detailed map of Manama from 1963."
+                :description "Map of Manama, 1963, at 1:5,000. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2140,7 +2175,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :issuer-link "/maps/1965-Welcome to Bahrain/"
     :collection-thumbnails ["Welcome to Bahrain Facsimile maps (1)" "Welcome to Bahrain Facsimile maps (2)" "Welcome to Bahrain Facsimile maps (3)"]
     :i18n {:en {:title "Welcome to Bahrain - 1965 (4 maps)"
-                :description "Collection of tourist/visitor maps of Bahrain from 1965."
+                :description "\"Welcome to Bahrain\" visitors' maps, 1965. Scan only; not shown on the interactive map."
                 :notes "Multi-file collection with 4 maps."
                 :labels nil}
            :ar {:title nil
@@ -2157,7 +2192,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :issuer-link "/maps/1967-Jufair/"
     :collection-thumbnails ["Bahrain Town Plans - [Manama] Jufair East, 1967" "Bahrain Town Plans - [Manama] Jufair West, 1967"]
     :i18n {:en {:title "Jufair Town Plans - 1967 (2 sheets)"
-                :description "Detailed town plans of Jufair area in Manama."
+                :description "Town plans of Jufair, 1967, at 1:5,000, in two sheets (east and west). Scan only; not shown on the interactive map."
                 :notes "2-sheet collection: East and West."
                 :labels nil}
            :ar {:title nil
@@ -2173,7 +2208,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :issuer-link "/maps/1967-Muharraq Island/"
     :collection-thumbnails ["Bahrain Town Plans - Muharraq Island 1, 1967" "Bahrain Town Plans - Muharraq Island 2, 1967" "Bahrain Town Plans - Muharraq Island 3, 1967" "Bahrain Town Plans - Muharraq Island 4, 1967"]
     :i18n {:en {:title "Muharraq Island Town Plans - 1967 (4 sheets)"
-                :description "Comprehensive 4-sheet detailed town plans of Muharraq Island."
+                :description "Town plans of Muharraq Island, 1967, in four sheets. Scan only; not shown on the interactive map."
                 :notes "4-sheet detailed coverage of Muharraq Island."
                 :labels nil}
            :ar {:title nil
@@ -2187,7 +2222,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :year 1967
     :source-link "/maps/1967-Manama Traffic.tif"
     :i18n {:en {:title "Manama Traffic - 1967"
-                :description "Traffic and transportation map of Manama."
+                :description "Traffic map of Manama, 1967. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2202,7 +2237,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :scale "1:63,360"
     :source-link "/maps/1969-Bahrain Arabic.png"
     :i18n {:en {:title "Bahrain Island (in Arabic) - 1969"
-                :description "Map of Bahrain Island with Arabic labeling."
+                :description "Arabic-language map of Bahrain Island, 1969, at 1:63,360. Scan only; not shown on the interactive map."
                 :notes "Arabic language version."
                 :labels nil}
            :ar {:title "جزيرة البحرين - ١٩٦٩"
@@ -2218,8 +2253,8 @@ There are many derivative versions of this map; Europeans first republished it i
     :issuer-link "/maps/1970-Al-Manamah Al-Jufayr/"
     :collection-thumbnails ["Bahrain Town Plans - Al-Manamah and Al-Jufayr 1, 1969" "Bahrain Town Plans - Al-Manamah and Al-Jufayr 2, 1970" "Bahrain Town Plans - Al-Manamah and Al-Jufayr 3, 1970" "Bahrain Town Plans - Al-Manamah and Al-Jufayr 4, 1970" "Bahrain Town Plans - Al-Manamah and Al-Jufayr 5, 1970"]
     :i18n {:en {:title "Al-Manamah and Al-Jufayr Town Plans - 1970 (5 sheets)"
-                :description "Comprehensive 5-sheet town plans covering Manama and Jufayr areas."
-                :notes "5-sheet comprehensive coverage of Manama and Jufayr."
+                :description "Town plans of Manama and Jufair, 1970, in five sheets. Scan only; not shown on the interactive map."
+                :notes "5-sheet coverage of Manama and Jufair."
                 :labels nil}
            :ar {:title nil
                 :description nil
@@ -2234,7 +2269,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :issuer-link "/maps/1970-Jazirat al-Muharraq/"
     :collection-thumbnails ["Bahrain Town Plans - Jazirat al-Muharraq 1, 1970" "Bahrain Town Plans - Jazirat al-Muharraq 2, 1970" "Bahrain Town Plans - Jazirat al-Muharraq 3, 1970" "Bahrain Town Plans - Jazirat al-Muharraq 4, 1970"]
     :i18n {:en {:title "Jazirat al-Muharraq Town Plans - 1970 (4 sheets)"
-                :description "Complete 4-sheet town plans of Muharraq Island."
+                :description "Town plans of Muharraq Island (Jazirat al-Muharraq), 1970, in four sheets. Scan only; not shown on the interactive map."
                 :notes "4-sheet complete Muharraq Island coverage."
                 :labels nil}
            :ar {:title nil
@@ -2250,7 +2285,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :issuer-link "/maps/1975-National Housing Policy/"
     :collection-thumbnails ["1975.Combined Constraints & Housing Development" "1975.Existing & Proposed Land Use" "1975.Historical & Recreational Resources" "1975.Natural Phenomena Constraints" "1975.Road Network & Services Infrastructure"]
     :i18n {:en {:title "National Housing Policy Maps - 1975 (5 maps)"
-                :description "Collection of thematic maps related to national housing policy planning."
+                :description "Five thematic maps from the 1975 National Housing Policy. Scan only; not shown on the interactive map."
                 :notes "Multi-sheet collection with 5 thematic maps."
                 :labels nil}
            :ar {:title nil
@@ -2265,7 +2300,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :scale "1:50,000"
     :source-link "/maps/1976-Northern Bahrain.jpg"
     :i18n {:en {:title "Northern Bahrain - 1976"
-                :description "Map of the northern region of Bahrain."
+                :description "Map of northern Bahrain, 1976, at 1:50,000. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2296,7 +2331,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :scale "1:50,000"
     :source-link "/maps/1979-Bahrain Power.tif"
     :i18n {:en {:title "Bahrain Power Infrastructure - 1979"
-                :description "Map showing power infrastructure and electrical distribution in Bahrain."
+                :description "Map of Bahrain's power infrastructure, 1979, at 1:50,000. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2311,7 +2346,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :scale "1:10,000"
     :source-link "/maps/1980-Manama.png"
     :i18n {:en {:title "Manama - 1980"
-                :description "Detailed map of Manama at 1:10,000 scale."
+                :description "Map of Manama, 1980, at 1:10,000. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2326,7 +2361,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :scale "1:100,000"
     :source-link "/maps/1980-Bahrain.tif"
     :i18n {:en {:title "Bahrain - 1980"
-                :description "Map of Bahrain at 1:100,000 scale."
+                :description "Map of Bahrain, 1980, at 1:100,000. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2343,7 +2378,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :collection-thumbnails ["Jidhafs" "Madinat Isa" "Manama North" "Manama South" "Muharraq North" "Muharraq South" "Sitra"]
     :i18n {:en {:title "National Addressing Project Maps - 1981 (7 maps)"
                 :description "Collection of maps from the National Addressing Project showing detailed addressing and infrastructure."
-                :notes "Multi-sheet collection with 8 maps."
+                :notes "Multi-sheet collection with 7 maps."
                 :labels nil}
            :ar {:title nil
                 :description nil
@@ -2357,7 +2392,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :scale "1:100,000"
     :source-link "/maps/1987-Bahrain.tif"
     :i18n {:en {:title "Bahrain - 1987"
-                :description "Map of Bahrain at 1:100,000 scale."
+                :description "Map of Bahrain, 1987, at 1:100,000. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2371,7 +2406,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :year 1995
     :source-link "/maps/Bahrain Landmarks.tif"
     :i18n {:en {:title "Bahrain Landmarks - 1995"
-                :description "Tourist map highlighting major landmarks and points of interest in Bahrain."
+                :description "Visitors' map of Bahrain's landmarks, 1995. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2386,7 +2421,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :scale "1:143,000"
     :source-link "/maps/1997-Bahrain NRSC.tif"
     :i18n {:en {:title "Bahrain NRSC - 1997"
-                :description "Map produced by NRSC (National Remote Sensing Centre)."
+                :description "Map of Bahrain credited to NRSC, 1997, at 1:143,000. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2401,7 +2436,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :scale "1:100,000"
     :source-link "/maps/1998-Bahrain.tif"
     :i18n {:en {:title "Bahrain - 1998"
-                :description "Map of Bahrain at 1:100,000 scale."
+                :description "Map of Bahrain, 1998, at 1:100,000. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2416,7 +2451,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :scale "1:350,000"
     :source-link "/maps/2003-Pearl Banks and Shoal.tif"
     :i18n {:en {:title "Pearl Banks and Shoal - 2003"
-                :description "Map showing pearl banks and shoals around Bahrain."
+                :description "Chart of the pearl banks and shoals around Bahrain, 2003, at 1:350,000. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2431,7 +2466,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :scale "1:100,000"
     :source-link "/maps/2007-Bahrain-100k.tif"
     :i18n {:en {:title "Bahrain - 2007"
-                :description "Map of Bahrain at 1:100,000 scale."
+                :description "Map of Bahrain, 2007, at 1:100,000. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2446,7 +2481,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :scale "1:200,000"
     :source-link "/maps/2007-Bahrain-200k.tif"
     :i18n {:en {:title "Bahrain - 2007"
-                :description "Map of Bahrain at 1:200,000 scale."
+                :description "Map of Bahrain, 2007, at 1:200,000. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2460,7 +2495,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :year 2010
     :source-link "/maps/2010-Andrew Duggan.pdf"
     :i18n {:en {:title "Andrew Duggan Collection - 2010"
-                :description "Map collection from Andrew Duggan."
+                :description "Map collection from Andrew Duggan, 2010. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title nil
@@ -2474,7 +2509,7 @@ There are many derivative versions of this map; Europeans first republished it i
     :year 2011
     :source-link "/maps/2011-Bab AlBahrain.tif"
     :i18n {:en {:title "Bab AlBahrain - 2011"
-                :description "Map centered on the Bab AlBahrain area of Manama."
+                :description "Map of the Bab AlBahrain area of Manama, 2011. Scan only; not shown on the interactive map."
                 :notes nil
                 :labels nil}
            :ar {:title "باب البحرين - ٢٠١١"

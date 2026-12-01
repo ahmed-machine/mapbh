@@ -7,13 +7,13 @@
    [:p "All contributions are welcome! The code and dataset are "
     [:a {:href "https://github.com/ahmed-machine/mapbh"} "open-sourced and freely available."] " The current needs revolve around adding as many interesting maps as possible. This involves:"]
    [:ul
-    [:li "• Acquistion/digitization of historic maps."]
+    [:li "• Acquisition/digitization of historic maps."]
     [:li "• Translating old map projections to Web Mercator."]
     [:li "• Creating compelling social media content."]
     [:li "• Manipulating/correcting images and scans."]
     [:li "• Arabic translation of map metadata.\n"]]
    [:p "If this interests you or you have any other suggestions or maps to share, reach out to us by " [:a {:href "mailto:mapbh.org@gmail.com"} "email"] ". All experience levels are welcome whether you're an expert or a novice. You will be empowered to make changes and/or supported. General reminder when making requests that this project is done entirely in my free time and funded with my own money, both of which exist in limited supply. Please excuse any slowness to respond."]
-   [:p "In the information age, we're subjected to an increasing barrage of data that tells fewer stories every day. It's my wish for this one-man project to grow into a team that tells those stories of Bahrain's oft-forgotten history currently tucked away in dusty library shelves and dog-earred journals."]
+   [:p "In the information age, we're subjected to an increasing barrage of data that tells fewer stories every day. It's my wish for this one-man project to grow into a team that tells those stories of Bahrain's oft-forgotten history currently tucked away in dusty library shelves and dog-eared journals."]
    [:p "Special thanks to Abrar Hasan and Mohamed Toorani for their help in sourcing and cataloging these maps, Majd Al-Shihabi, Maryam Zainal, Ali Karimi, Ahmad Zakaria and Ali Al-Jamri for sharing valuable insights and translations, and many others that put up with me talking about maps and street intersections way too much."]])
 
 

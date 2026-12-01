@@ -1,6 +1,6 @@
 (ns app.pages.articles.posts.processing-pipeline
   (:require [re-frame.core :as rf]
-            [app.pages.articles.util :refer [img-attrs]]
+            [app.pages.articles.util :refer [img-attrs english-only-notice]]
             [app.util.core :refer [thumbnail-attrs]]))
 
 (defn- map-image
@@ -12,7 +12,8 @@
 
 (defn en []
   [:div.container.about.page
-   {}
+   ;; Also shown on the Arabic site, which has no translation
+   {:lang "en" :dir "ltr"}
    [:h1.title.page-title {} "how to georeference a historical map"]
    [:div.content
     [:p
@@ -375,7 +376,12 @@
      [:li [:strong "XMax: "] "482677.953"]
      [:li [:strong "YMax: "] "2911494.158"]]]])
 
-(defn ar [] [en])
+(defn ar
+  "No Arabic translation yet: a note in Arabic, then the English article."
+  []
+  [:<>
+   [english-only-notice]
+   [en]])
 
 (defn article
   []

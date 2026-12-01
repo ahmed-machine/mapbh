@@ -1,6 +1,6 @@
 (ns app.pages.map-info
   (:require [re-frame.core :as rf]
-            [app.data :refer [get-thumbnail-path get-collection-thumbnail-paths maps get-map-text get-cdn-url]]
+            [app.data :refer [get-thumbnail-path get-collection-thumbnail-paths maps get-map-text get-cdn-url group-label map-text-lang]]
             [app.routes :as routes]
             [app.model :as model]
             [app.util.core :refer [rtl-attrs icon-margin thumbnail-attrs]]
@@ -19,7 +19,7 @@
                 :submitted-by "مساهمة"}
      :buttons {:view-map "عرض الخريطة"
                :download-source "الملف الأصلي"
-               :download-issuer "تحميل المصدر"
+               :download-issuer "الملف المعاير جغرافياً"
                :additional-link "رابط إضافي"
                :additional-link-2 "رابط إضافي ثاني"
                :additional-link-3 "رابط إضافي ثالث"}
@@ -86,17 +86,23 @@
                 :notes notes
                 :labels labels
                 :submitted-by submitted-by
+                ;; "en" where an Arabic page shows the English text
+                :title-lang (map-text-lang map-info language :title)
+                :description-lang (map-text-lang map-info language :description)
+                :notes-lang (map-text-lang map-info language :notes)
+                :submitted-by-lang (map-text-lang map-info language :submitted-by)
                 :group (first groups)  ; Primary group for backward compatibility
                 :all-groups (vec groups)})))))
 
 (defn info-section
-  "Render an information section if content exists"
-  [title content _]
+  "Render an information section if content exists. `lang` is the language of
+   the content, which can be English on an Arabic page."
+  [title content lang]
   (when (and content (not (str/blank? content)))
     [:div.content
      [:h2.title.is-5.map-info-section-title title]
      [:div.box
-      [:p content]]]))
+      [:p {:lang lang :dir (if (= lang "ar") "rtl" "ltr")} content]]]))
 
 (defn metadata-grid
   "Render metadata in a clean grid layout"
@@ -117,7 +123,8 @@
           [:div.field
            [:label.label.is-small (:label item)]
            [:div.control
-            [:p.has-text-weight-medium (:value item)]]]])])))
+            ;; Scale, source and issuer are recorded in English
+            [:p.has-text-weight-medium {:lang "en" :dir "auto"} (:value item)]]]])])))
 
 (defn action-buttons
   "Render action buttons for viewing map and downloading files"
@@ -254,7 +261,7 @@
       ;; Back to the catalogue as the visitor left it (search, filter, sort)
       [:li [:a {:href (routes/resume-url-for :catalogue)}
             (get-in (text is-arabic) [:navigation :catalogue])]]
-      [:li.is-active [:a {:aria-current "page"} (:title map-info)]]]]))
+      [:li.is-active [:a {:aria-current "page" :lang (:title-lang map-info) :dir "auto"} (:title map-info)]]]]))
 
 (defn map-info
   "Info page for one map. Reads its arguments on every render: the same
@@ -296,10 +303,10 @@
          [breadcrumb-nav map-info language]
          [:div.content
           [:div
-           [:h1.title.page-title.is-start (:title map-info)]
+           [:h1.title.page-title.is-start {:lang (:title-lang map-info) :dir "auto"} (:title map-info)]
            [:div.map-info-tags
             (for [group (:all-groups map-info)]
-              ^{:key group} [:span.tag.is-medium.tag-group group])
+              ^{:key group} [:span.tag.is-medium.tag-group (group-label group language)])
             (when year [:span.tag.is-medium.tag-year year])]
            [:div.content.map-info-actions
             [action-buttons map-info language]]]
@@ -309,9 +316,9 @@
           [:div.map-info-body
            [metadata-grid map-info language]
            [map-thumbnail map-info]
-           [info-section (get-in (text is-arabic) [:sections :description]) (:description map-info) language]
-           [info-section (get-in (text is-arabic) [:sections :notes]) (:notes map-info) language]
-           [info-section (get-in (text is-arabic) [:sections :submitted-by]) (:submitted-by map-info) language]]]])
+           [info-section (get-in (text is-arabic) [:sections :description]) (:description map-info) (:description-lang map-info)]
+           [info-section (get-in (text is-arabic) [:sections :notes]) (:notes map-info) (:notes-lang map-info)]
+           [info-section (get-in (text is-arabic) [:sections :submitted-by]) (:submitted-by map-info) (:submitted-by-lang map-info)]]]])
 
       [:div.container.page (when is-arabic (rtl-attrs))
        [:div.content.has-text-centered

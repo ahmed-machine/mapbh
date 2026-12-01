@@ -2,7 +2,7 @@
   (:require [re-frame.core :as rf]
             [reagent.core :as reagent]
             [app.model :as model]
-            [app.data :refer [base-satellite default-map-state maps get-map-text get-grouped-maps get-viewable-maps get-cdn-url layer-opts]]
+            [app.data :refer [base-satellite default-map-state maps get-map-text get-grouped-maps get-viewable-maps get-cdn-url layer-opts map-text-lang]]
             [app.routes :as routes]
             [app.util.url :as url]
             [clojure.string :as str]))
@@ -97,6 +97,7 @@
                    :close "Close"
                    :original "(original)"
                    :georectified "(georectified)"
+                   :pinned "(Pinned)"
                    :close-layers "Close the map list"
                    :transparency "Transparency"
                    :download "Download this view as an image"
@@ -119,9 +120,9 @@
                    :description  "تفاصيل"
                    :details "تفاصيل: "
                    :close "إغلاق"
-                   ;; Still English: translated with the other interface strings
-                   :original "(original)"
-                   :georectified "(georectified)"
+                   :original "(الأصلي)"
+                   :georectified "(المعاير جغرافياً)"
+                   :pinned "(مثبّتة)"
                    :close-layers "إغلاق قائمة الخرائط"
                    :transparency "الشفافية"
                    :download "تنزيل هذا العرض كصورة"
@@ -141,7 +142,11 @@
              {:title (get-map-text map-info lang :title)
               :description (get-map-text map-info lang :description)
               :notes (get-map-text map-info lang :notes)
-              :submitted-by (get-map-text map-info lang :submitted-by)}))))
+              :submitted-by (get-map-text map-info lang :submitted-by)
+              ;; "en" where an Arabic page shows the English text
+              :title-lang (map-text-lang map-info lang :title)
+              :description-lang (map-text-lang map-info lang :description)
+              :notes-lang (map-text-lang map-info lang :notes)}))))
 
 (defn modal-description-content
   "The selected map's details. Rows with nothing to show are left out."
@@ -151,17 +156,18 @@
         txt (:description (text details details arabic?))
         buttons (get-in (text nil nil arabic?) [:buttons])
         present? (fn [v] (and (some? v) (not (str/blank? (str v)))))
+        in-lang (fn [lang] {:lang lang :dir (if (= lang "ar") "rtl" "ltr")})
         extra-link (fn [href label]
                      [:a {:href (get-cdn-url href) :target "_blank" :rel "noopener"}
                       [:div.panel-block.modal-link-block
                        [:span.icon.home [:i.fas.fa-external-link-alt]]
                        label]])]
     [:div.modal-inner-content {:lang (if arabic? "ar" "en") :dir (if arabic? "rtl" "ltr")}
-     [:h2#map-dialog-title.map-dialog-title (:title txt)]
+     [:h2#map-dialog-title.map-dialog-title (in-lang (:title-lang details)) (:title txt)]
      (when (present? (:scale txt))
        [:div.panel-block [:strong (:scale-header txt)] ": " (:scale txt)])
      (when (present? (:description txt))
-       [:p.panel-block.description-text
+       [:p.panel-block.description-text (in-lang (:description-lang details))
         (:description txt)])
      (when selected-map-id
        [:a {:href (routes/map-info-url (first (:selected @state*)) selected-map-id)}
@@ -176,7 +182,7 @@
        (extra-link (:link-3 details) (or (:link-3-label details) (:additional-link-3 txt))))
      (when (present? (:notes txt))
        [:p.panel-block.description-text
-        [:strong (:notes-header txt)] ": " (:notes txt)])
+        [:strong (:notes-header txt)] ": " [:span (in-lang (:notes-lang details)) (:notes txt)]])
      (when (or (present? (:source txt)) (:source-link details))
        (let [row [:<> [:strong (:source-header txt)] ": " (:source txt)
                   (when (:source-link details)
@@ -240,7 +246,8 @@
 
 (defn map-container
   []
-  [:div#mapid])
+  ;; The map's own text (map names, attribution) is English
+  [:div#mapid {:lang "en"}])
 
 (defn get-layer
   [state*]
@@ -530,7 +537,9 @@
         base-layers (if-let [pinned (get-pinned-layer state* overlay-layers)]
                       (let [[group map-id] (:selected @state*)
                             layer-key (str group " - " map-id)
-                            pinned-name (str "📌 " layer-key " (Pinned)")]
+                            pinned-name (str "📌 " layer-key " "
+                                             (get-in (text nil nil (= :ar @(rf/subscribe [::model/language])))
+                                                     [:buttons :pinned]))]
                         (assoc standard-base-layers pinned-name pinned))
                       standard-base-layers)
         map (-> js/L (.map "mapid" (clj->js {:maxBounds pannable-bounds
@@ -770,7 +779,8 @@
 (defn modal-button
   "A chip naming the map on screen; it opens the map's details."
   [state* arabic?]
-  (let [title (:title (selected-details state* arabic?))
+  (let [details (selected-details state* arabic?)
+        title (:title details)
         buttons (get-in (text nil nil arabic?) [:buttons])]
     [:<>
      [:button.button.is-light.modal-button
@@ -780,7 +790,9 @@
        :on-click #(swap! state* assoc :show-description? true)}
       [:i.fas.fa-info-circle.description-icon {:aria-hidden true}]
       [:span.is-sr-only (:details buttons)]
-      [:span.modal-button-title (or title (:description buttons))]]
+      [:span.modal-button-title {:lang (if title (:title-lang details) (if arabic? "ar" "en"))
+                                 :dir "auto"}
+       (or title (:description buttons))]]
      (when (:show-description? @state*)
        [description-dialog state* arabic?])]))
 
@@ -891,7 +903,8 @@
         (let [arabic? (= :ar @language*)
               ;; Re-render on every navigation so component-did-update can compare URLs
               _ @nav-id*]
-          [:div#map-history.map-history-container
+          ;; Left to right in both languages, so the controls keep their places
+          [:div#map-history.map-history-container {:dir "ltr"}
            [map-container]
            (when (:load-failed? @state*)
              [:div.notification.is-light.map-load-failed (when arabic? {:lang "ar" :dir "rtl"})

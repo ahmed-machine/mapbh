@@ -80,7 +80,7 @@ function showInstallButton() {
     installButton = document.createElement('button');
     installButton.type = 'button';
     installButton.className = 'install-button';
-    installButton.textContent = '📱 Install mapBH';
+    installButton.textContent = document.documentElement.lang === 'ar' ? '📱 ثبّت mapBH' : '📱 Install mapBH';
 
     installButton.addEventListener('click', function() {
       if (deferredPrompt) {

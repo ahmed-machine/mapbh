@@ -1,5 +1,5 @@
 (ns app.pages.articles.posts.open-data
-  (:require [app.pages.articles.util :refer [image img-attrs]]
+  (:require [app.pages.articles.util :refer [image img-attrs english-only-notice]]
             [re-frame.core :as rf]))
 
 (defn linked-image
@@ -10,7 +10,8 @@
 
 (defn en []
   [:div.container.about.page
-   {}
+   ;; Also shown on the Arabic site, which has no translation
+   {:lang "en" :dir "ltr"}
    [:h1.title.page-title {} "mapping bahrain: the politics of open data"]
    [:div.content
     [:p.has-text-centered [:em "decommodification is the point"]]
@@ -207,7 +208,7 @@
      [:div.column
       [linked-image "/img/posts/open-data/soviet-map-manama.png" "Soviet military map of Manama" "Soviet military map of Manama and Muharraq, 1977" "https://mapbh.org/en/map-info?group=Manama&map-id=1977%20-%20USSR%20-%20Manama%2FMuharraq"]]
      [:div.column
-      [linked-image "/img/posts/open-data/satellite-bahrain-bw.png" "KH-9 Hexagon satellite image of Bahrain" "US reconaissance KH-9 Hexagon satellite imagery, May 23, 1982" "https://mapbh.org/en/map-info?group=Bahrain&map-id=1982%20-%20Bahrain%20-%20May"]]]
+      [linked-image "/img/posts/open-data/satellite-bahrain-bw.png" "KH-9 Hexagon satellite image of Bahrain" "US reconnaissance KH-9 Hexagon satellite imagery, May 23, 1982" "https://mapbh.org/en/map-info?group=Bahrain&map-id=1982%20-%20Bahrain%20-%20May"]]]
 
     [:p
      {}
@@ -221,9 +222,9 @@
      [:a {:href "mailto:mapbh.org@gmail.com"} "get in touch"]
      "."]
 
-    [:p "Another weakness has been in the biased uptake of this project, and failures in promoting it. While the project was successful at weaving together a community drawing from a broad range of niche interests, from conservation to architecture to historians to students, it hasn't been able to penetrate beyond a self-selecting group of professionals and enthusiasts. There's certainly a ceiling for interest in a mapping project of a small place like Bahrain, but more can be done to improve the user interface to accomodate a broader demographic and in initiatives to make stories, the information contained in these maps, useful to a broader audience. There are many details unexplored in each map that could use a discerning experts' eye to bring an old story to life."]
+    [:p "Another weakness has been in the biased uptake of this project, and failures in promoting it. While the project was successful at weaving together a community drawing from a broad range of niche interests, from conservation to architecture to historians to students, it hasn't been able to penetrate beyond a self-selecting group of professionals and enthusiasts. There's certainly a ceiling for interest in a mapping project of a small place like Bahrain, but more can be done to improve the user interface to accommodate a broader demographic and in initiatives to make stories, the information contained in these maps, useful to a broader audience. There are many details unexplored in each map that could use a discerning experts' eye to bring an old story to life."]
 
-    [:p "Not unlike other projects in Bahrain, this project faced strong pressures against it from the outset. Building free software to give away is rarely rational in our economic system and this type of project isn't incentivised in our current structures. Some history isn't convenient to some narratives. Free software flies in the face of commerical interests. Free access empowers people without means otherwise to compete more fairly. A status quo can only exist if there are vested interests supporting it. For a new status quo to be established, a shared investment must be made in upholding it. This project was kept alive over the past five years by hundreds of users who regularly and freely contribute material, expertise, feedback, research, and social media content. For this to remain the case, a continued investment of love and labour is needed for the next five years."]
+    [:p "Not unlike other projects in Bahrain, this project faced strong pressures against it from the outset. Building free software to give away is rarely rational in our economic system and this type of project isn't incentivised in our current structures. Some history isn't convenient to some narratives. Free software flies in the face of commercial interests. Free access empowers people without means otherwise to compete more fairly. A status quo can only exist if there are vested interests supporting it. For a new status quo to be established, a shared investment must be made in upholding it. This project was kept alive over the past five years by hundreds of users who regularly and freely contribute material, expertise, feedback, research, and social media content. For this to remain the case, a continued investment of love and labour is needed for the next five years."]
 
     [:p
      {}
@@ -255,7 +256,12 @@
       [:a {:href "https://people.mapbh.org"} "people\u2019s mapBH"]
       " where anyone can submit place definitions or share their personal stories. Feel free to add missing features and landmarks. Using these maps, many people have been able to locate various historical references and depict their family stories and they deserve a place to live beyond my DMs."]]]])
 
-(defn ar [] [en])
+(defn ar
+  "No Arabic translation yet: a note in Arabic, then the English article."
+  []
+  [:<>
+   [english-only-notice]
+   [en]])
 
 (defn article
   []
