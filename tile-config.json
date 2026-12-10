@@ -81,6 +81,14 @@
     "1965-DS1022-1024DA": {"mbtiles": "public/maps/1965-DS1022-1024DA.mbtiles"},
     "1982-D3C1217": {"mbtiles": "public/maps/1982-D3C1217.mbtiles"},
     "1976-KH9-DZB1212": {"mbtiles": "public/maps/1976-KH9-DZB1212.mbtiles"},
-    "1968-DS1104-1057DA": {"mbtiles": "public/maps/1968-DS1104-1057DA.mbtiles"}
+    "1968-DS1104-1057DA": {"mbtiles": "public/maps/1968-DS1104-1057DA.mbtiles"},
+    "1965-DS1022-1024D": {"mbtiles": "public/maps/1965-DS1022-1024D.mbtiles"},
+    "1968-DS1104-1057D": {"mbtiles": "public/maps/1968-DS1104-1057D.mbtiles"},
+    "1969-DS1052-1073D": {"mbtiles": "public/maps/1969-DS1052-1073D.mbtiles"},
+    "1977-D3C1213-200346": {"mbtiles": "public/maps/1977-D3C1213-200346.mbtiles"},
+    "1978-D3C1214-200421": {"mbtiles": "public/maps/1978-D3C1214-200421.mbtiles"},
+    "1981-D3C1216-401438": {"mbtiles": "public/maps/1981-D3C1216-401438.mbtiles"},
+    "1982-D3C1217-100109": {"mbtiles": "public/maps/1982-D3C1217-100109.mbtiles"},
+    "1984-D3C1219-200801": {"mbtiles": "public/maps/1984-D3C1219-200801.mbtiles"}
   }
 }
