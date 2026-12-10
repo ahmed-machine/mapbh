@@ -70,6 +70,7 @@
     "1969-DS1052-1073D"
     "1969-Manama"
     "1973-Bahrain"
+    "1973-DZB1206-500083"
     "1975.50k.Agriculture Capability-source-scan"
     "1975.50k.Soils-source-scan"
     "1975.Combined Constraints & Housing Development"
