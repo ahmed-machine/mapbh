@@ -2530,11 +2530,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :link-1-label "USGS Declass-1 Collection"
     :i18n {:en {:title "CORONA KH-4A Satellite Mosaic - July 21, 1965"
                 :description "Declassified CORONA KH-4A reconnaissance photographs of Bahrain from Mission DS1022-1024D, taken on July 21, 1965: five frames from the forward camera (F002, F003, F005) and the aft camera (A007, A008), each orthorectified with a camera model and elevation data, aligned to reference imagery and joined into one mosaic. One pixel is about 1.4 m on the ground. Part of the CORONA program, declassified by Executive Order in 1995. Original film scanned by USGS EROS."
-                :notes "Mosaic of five frames. WGS84 Web Mercator. Seams and brightness steps between frames stay visible in places, most where frames A008 and F003 meet. Positions were checked against the 1967 and 2014 layers on this site: development checks, not an independent accuracy survey."
+                :notes "Mosaic of five frames. WGS84 Web Mercator. Seams and brightness steps between frames stay visible in places, most where frames A008 and F002 meet. Positions were checked against the 1967 and 2014 layers on this site: development checks, not an independent accuracy survey."
                 :labels nil}
            :ar {:title "صورة مركبة من صور القمر الصناعي كورونا KH-4A - ٢١ يوليو ١٩٦٥"
                 :description "صور استطلاعية مرفوعة السرية للبحرين من القمر الصناعي كورونا KH-4A، المهمة DS1022-1024D، التُقطت في ٢١ يوليو ١٩٦٥: خمسة إطارات من الكاميرا الأمامية (F002 وF003 وF005) والكاميرا الخلفية (A007 وA008)، صُحّح كل منها هندسياً بنموذج للكاميرا وبيانات الارتفاع وطوبق مع صور مرجعية، ثم دُمجت في صورة مركبة واحدة. يقابل البكسل الواحد نحو ١٫٤ متر على الأرض. جزء من برنامج كورونا، رُفعت عنها السرية بأمر تنفيذي عام ١٩٩٥. مسح الأفلام الأصلية مركز USGS EROS."
-                :notes "صورة مركبة من خمسة إطارات وفق نظام WGS84 Web Mercator. تبقى الحدود بين الإطارات وفروق السطوع ظاهرة في بعض المواضع، وأوضحها حيث يلتقي الإطاران A008 وF003. فُحصت المواقع بمقارنتها بطبقتي ١٩٦٧ و٢٠١٤ في هذا الموقع، وهي فحوص أثناء التطوير وليست تقييماً مستقلاً للدقة."
+                :notes "صورة مركبة من خمسة إطارات وفق نظام WGS84 Web Mercator. تبقى الحدود بين الإطارات وفروق السطوع ظاهرة في بعض المواضع، وأوضحها حيث يلتقي الإطاران A008 وF002. فُحصت المواقع بمقارنتها بطبقتي ١٩٦٧ و٢٠١٤ في هذا الموقع، وهي فحوص أثناء التطوير وليست تقييماً مستقلاً للدقة."
                 :labels nil}}
     :opts (merge base-opts {:minNativeZoom 10
                             :maxNativeZoom 17
@@ -2616,6 +2616,29 @@ There are many derivative versions of this map; Europeans first republished it i
                 :labels nil}}
     :opts (merge base-opts {:minNativeZoom 10
                             :maxNativeZoom 17
+                            :opacity 0.7})}
+
+   "1973 - Bahrain - August - Mapping Camera"
+   {:groups #{"Declassified Satellites"}
+    :year 1973
+    :url (form-tile-url "1973-DZB1206-500083")
+    :source "USGS Declassified Satellite Imagery (Declass-2)"
+    :issuer "USGS EarthExplorer"
+    :source-link "/maps/1973-DZB1206-500083.tif"
+    :link-1 "https://earthexplorer.usgs.gov"
+    :link-1-label "USGS EarthExplorer"
+    :link-2 "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-2"
+    :link-2-label "USGS Declass-2 Collection"
+    :i18n {:en {:title "KH-9 Hexagon Mapping Camera Satellite Imagery (Orthorectified) - August 4, 1973"
+                :description "Declassified KH-9 Hexagon mapping-camera photograph of Bahrain from Mission 1206, frame DZB1206-500083L008001, taken on August 4, 1973. The grid of reference crosses printed on the film (the reseau) was used to undo the film's distortion, and the frame was orthorectified with a camera model and elevation data. One pixel is about 2.8 m on the ground; the camera resolved about 6-9 m (20-30 ft). Declassified in 2002 as part of the Declass-2 collection. Original film scanned by USGS EROS."
+                :notes "Single frame. WGS84 Web Mercator. Covers the whole main island; Hawar and the sea east of about 50.7-50.8 E are outside it. Made with research tools rather than the full processing pipeline. The land film is nearly saturated, so land looks grainy at full resolution. Land tone was matched to the 1977 mosaic; the sea keeps the film's own tone. Positions were checked against the 1967 layer on this site (about 4 m median, 11 m for nine points in ten) and against Landsat: development checks, not an independent accuracy survey. Near the west and east edges of the island it differs from the 1977 mosaic by 9-12 m east-west, and no control measures which is right there."
+                :labels nil}
+           :ar {:title "صورة من القمر الصناعي KH-9 هيكساغون، كاميرا المسح (مصححة هندسياً) - ٤ أغسطس ١٩٧٣"
+                :description "صورة مرفوعة السرية للبحرين من كاميرا المسح في القمر الصناعي KH-9 هيكساغون، المهمة 1206، الإطار DZB1206-500083L008001، التُقطت في ٤ أغسطس ١٩٧٣. استُخدمت شبكة العلامات المطبوعة على الفيلم لتصحيح تشوه الفيلم، ثم صُحّح الإطار هندسياً بنموذج للكاميرا وبيانات الارتفاع. يقابل البكسل الواحد نحو ٢٫٨ متر على الأرض، وكانت دقة الكاميرا نحو ٦-٩ أمتار (٢٠-٣٠ قدماً). رُفعت عنها السرية عام ٢٠٠٢ ضمن مجموعة Declass-2. مسح الفيلم الأصلي مركز USGS EROS."
+                :notes "إطار واحد وفق نظام WGS84 Web Mercator. يغطي الجزيرة الرئيسية كلها، وتقع حوار والبحر شرق خط الطول ٥٠٫٧-٥٠٫٨ تقريباً خارجه. أُعدّ بأدوات بحثية لا بمسار المعالجة الكامل. فيلم اليابسة شبه مشبع، فتبدو اليابسة محببة عند الدقة الكاملة. طوبقت درجات اليابسة مع صورة ١٩٧٧ المركبة، ويحتفظ البحر بدرجات الفيلم الأصلية. فُحصت المواقع بمقارنتها بطبقة ١٩٦٧ في هذا الموقع (نحو ٤ أمتار في الوسيط، و١١ متراً لتسع نقاط من كل عشر) وبصور لاندسات، وهي فحوص أثناء التطوير وليست تقييماً مستقلاً للدقة. قرب الحافتين الغربية والشرقية للجزيرة يختلف عن صورة ١٩٧٧ المركبة بنحو ٩-١٢ متراً شرقاً وغرباً، ولا يوجد مرجع يحدد أيهما الأصح هناك."
+                :labels nil}}
+    :opts (merge base-opts {:minNativeZoom 10
+                            :maxNativeZoom 16
                             :opacity 0.7})}
 
    "1976 - Bahrain - August"
@@ -2925,6 +2948,7 @@ There are many derivative versions of this map; Europeans first republished it i
    "1969-DS1052-1073D"           [[26.0895 50.3592] [26.3637 50.7198]]
    "1969-Manama"                 [[26.1915 50.5297] [26.2406 50.6201]]
    "1973-Bahrain"                [[25.7672 50.3826] [26.3033 50.6843]]
+   "1973-DZB1206-500083"         [[25.5499 50.2499] [26.3501 50.8501]]
    "1975-Agriculture-Capability" [[25.7506 50.3602] [26.3548 50.7086]]
    "1975-Soils"                  [[25.7509 50.3609] [26.3548 50.7074]]
    "1976-Bahrain-Geology"        [[25.7479 50.3584] [26.3536 50.7066]]
