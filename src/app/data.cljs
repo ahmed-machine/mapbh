@@ -2743,6 +2743,29 @@ There are many derivative versions of this map; Europeans first republished it i
                 :notes "إطار واحد. لم تتم المعايرة الجغرافية بعد."
                 :labels nil}}}
 
+   "1980 - Bahrain - October - Orthorectified"
+   {:groups #{"Declassified Satellites"}
+    :year 1980
+    :url (form-tile-url "1980-D3C1216-300950")
+    :source "USGS Declassified Satellite Imagery (Declass-3)"
+    :issuer "USGS EarthExplorer"
+    :source-link "/maps/1980-D3C1216-300950.tif"
+    :link-1 "https://earthexplorer.usgs.gov/scene/metadata/full/5e83d0b04233cf56/D3C1216-300950A033/"
+    :link-1-label "USGS EarthExplorer - Entity D3C1216-300950A033"
+    :link-2 "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-3"
+    :link-2-label "USGS Declass-3 Collection"
+    :i18n {:en {:title "KH-9 Hexagon Satellite Imagery (Orthorectified) - October 16, 1980"
+                :description "Declassified KH-9 Hexagon reconnaissance photograph of eastern Bahrain from Mission 1216-3, aft camera frame A033 (D3C1216-300950A033), taken on October 16, 1980, orthorectified with a camera model and elevation data and aligned to reference imagery. One pixel is about 0.7 m on the ground. Part of the Declass-3 collection. Original film scanned by USGS EROS."
+                :notes "Single frame. WGS84 Web Mercator. Covers the east of Bahrain between about 26.02 and 26.27 N, from about 50.57 E to 50.68 E: Muharraq, most of Manama, Sitra and the east coast; the west and south of the island are outside it. The open sea east of 50.68 E was cut off, and the sea and reef flats near the east coast may be out of place by up to about 100 m. Film faults are in the original: thin bright lines cross the sea and some land, and the film is fogged under the north edge. Aligned to the 1977 mosaic on this site, so it agrees with 1977 by construction. Positions were checked against the 1967 and 2014 layers on this site: development checks, not an independent accuracy survey."
+                :labels nil}
+           :ar {:title "صور القمر الصناعي KH-9 هيكساغون (مصححة هندسياً) - ١٦ أكتوبر ١٩٨٠"
+                :description "صورة استطلاعية مرفوعة السرية لشرق البحرين من القمر الصناعي KH-9 هيكساغون، المهمة 1216-3، الإطار A033 من الكاميرا الخلفية (D3C1216-300950A033)، التُقطت في ١٦ أكتوبر ١٩٨٠، وصُحّحت هندسياً بنموذج للكاميرا وبيانات الارتفاع وطوبقت مع صور مرجعية. يقابل البكسل الواحد نحو ٠٫٧ متر على الأرض. جزء من مجموعة Declass-3. مسح الفيلم الأصلي مركز USGS EROS."
+                :notes "إطار واحد وفق نظام WGS84 Web Mercator. يغطي شرق البحرين بين خطي العرض ٢٦٫٠٢ و٢٦٫٢٧ شمالاً تقريباً، من خط الطول ٥٠٫٥٧ إلى ٥٠٫٦٨ شرقاً: المحرق ومعظم المنامة وسترة والساحل الشرقي، ويقع غرب الجزيرة وجنوبها خارجه. حُذف البحر المفتوح شرق خط الطول ٥٠٫٦٨، وقد تنزاح مواقع البحر والفشوت قرب الساحل الشرقي حتى نحو ١٠٠ متر. عيوب الفيلم موجودة في الأصل: تعبر خطوط رفيعة فاتحة البحر وبعض اليابسة، والفيلم مضبَّب تحت الحافة الشمالية. طوبقت مع صورة ١٩٧٧ المركبة في هذا الموقع، فتوافقها مع ١٩٧٧ متوقع. فُحصت المواقع بمقارنتها بطبقتي ١٩٦٧ و٢٠١٤ في هذا الموقع، وهي فحوص أثناء التطوير وليست تقييماً مستقلاً للدقة."
+                :labels nil}}
+    :opts (merge base-opts {:minNativeZoom 10
+                            :maxNativeZoom 18
+                            :opacity 0.7})}
+
    "1981 - Bahrain - March - A"
    {:groups #{"Declassified Satellites"}
     :viewable false
@@ -2920,6 +2943,7 @@ There are many derivative versions of this map; Europeans first republished it i
    "1977-USSR-Bahrain"           [[26.1896 50.5503] [26.2935 50.6615]]
    "1977-Zallaq.1"               [[26.0196 50.3592] [26.1557 50.5200]]
    "1978-D3C1214-200421"         [[26.0740 50.3394] [26.2912 50.7199]]
+   "1980-D3C1216-300950"         [[25.9841 50.5492] [26.2819 50.6801]]
    "1981-D3C1216-401438"         [[26.0278 50.1935] [26.4023 50.9502]]
    "1981-NAP-MadinatIsa"         [[26.1478 50.5272] [26.1894 50.5801]]
    "1981-NAP-Manama"             [[26.1766 50.5569] [26.2488 50.6164]]

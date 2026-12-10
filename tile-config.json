@@ -89,6 +89,7 @@
     "1978-D3C1214-200421": {"mbtiles": "public/maps/1978-D3C1214-200421.mbtiles"},
     "1981-D3C1216-401438": {"mbtiles": "public/maps/1981-D3C1216-401438.mbtiles"},
     "1982-D3C1217-100109": {"mbtiles": "public/maps/1982-D3C1217-100109.mbtiles"},
-    "1984-D3C1219-200801": {"mbtiles": "public/maps/1984-D3C1219-200801.mbtiles"}
+    "1984-D3C1219-200801": {"mbtiles": "public/maps/1984-D3C1219-200801.mbtiles"},
+    "1980-D3C1216-300950": {"mbtiles": "public/maps/1980-D3C1216-300950.mbtiles"}
   }
 }
