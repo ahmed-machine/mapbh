@@ -75,6 +75,7 @@
     "1975.50k.Agriculture Capability-source-scan"
     "1975.50k.Soils-source-scan"
     "1975.Combined Constraints & Housing Development"
+    "1976-DZB1212-500236"
     "1976-KH9-DZB1212.warped"
     "1976-Northern Bahrain"
     "1976.50k.Bahrain Geology-source-scan"

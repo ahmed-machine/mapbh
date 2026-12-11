@@ -92,6 +92,7 @@
     "1982-D3C1217-100109": {"mbtiles": "public/maps/1982-D3C1217-100109.mbtiles"},
     "1984-D3C1219-200801": {"mbtiles": "public/maps/1984-D3C1219-200801.mbtiles"},
     "1980-D3C1216-300950": {"mbtiles": "public/maps/1980-D3C1216-300950.mbtiles"},
-    "1973-DZB1206-500083": {"mbtiles": "public/maps/1973-DZB1206-500083.mbtiles"}
+    "1973-DZB1206-500083": {"mbtiles": "public/maps/1973-DZB1206-500083.mbtiles"},
+    "1976-DZB1212-500236": {"mbtiles": "public/maps/1976-DZB1212-500236.mbtiles"}
   }
 }
