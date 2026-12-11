@@ -2641,19 +2641,21 @@ There are many derivative versions of this map; Europeans first republished it i
    "1976 - Bahrain - August"
    {:groups #{"Declassified Satellites"}
     :year 1976
-    :url (form-tile-url "1976-KH9-DZB1212")
+    :url (form-tile-url "1976-DZB1212-500236")
     :source "USGS Declassified Satellite Imagery (Declass-2)"
     :issuer "USGS EarthExplorer"
-    :source-link "/maps/1976-KH9-DZB1212.warped.tif"
+    :source-link "/maps/1976-DZB1212-500236.tif"
     :link-1 "https://earthexplorer.usgs.gov"
     :link-1-label "USGS EarthExplorer"
-    :i18n {:en {:title "KH-9 Mapping Camera Satellite Imagery - August 26, 1976"
-                :description "Declassified reconnaissance satellite photograph of Bahrain from KH-9 mapping camera, entity DZB1212-500236L002001. The KH-9 (Hexagon) mapping program was operational from 1973-1980 and produced 9x18 inch imagery at 20-30 feet resolution. Declassified in 2002 as part of the Declass-2 collection."
-                :notes "Single frame. Georeferenced to WGS84 Web Mercator."
+    :link-2 "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-2"
+    :link-2-label "USGS Declass-2 Collection"
+    :i18n {:en {:title "KH-9 Hexagon Mapping Camera Satellite Imagery (Orthorectified) - August 26, 1976"
+                :description "Declassified KH-9 Hexagon mapping-camera photograph of Bahrain from Mission 1212, frame DZB1212-500236L002001, taken on August 26, 1976. The grid of reference crosses printed on the film (the reseau) was used to undo the film's distortion, and the frame was orthorectified with a camera model and elevation data. One pixel is about 2.8 m on the ground; the camera resolved about 6-9 m (20-30 ft). Declassified in 2002 as part of the Declass-2 collection. Original film scanned by USGS EROS."
+                :notes "Single frame. WGS84 Web Mercator. Covers the whole archipelago, including the Hawar islands. Made with research tools rather than the full processing pipeline. Thin bright scratch lines from the film run north to south, clearest over the sea. Land tone was matched to the 1977 mosaic. Positions were checked against an earlier 1967 layer of this site and against Landsat (about 4 m median, 13-18 m for nine points in ten): development checks, not an independent accuracy survey. Near the west and east edges of the island it differs from the 1977 mosaic by 6-16 m, and no control measures which is right there. Replaces an earlier georeference of the same frame."
                 :labels nil}
-           :ar {:title "صور القمر الصناعي KH-9 للمسح - ٢٦ أغسطس ١٩٧٦"
-                :description "صورة استطلاعية مرفوعة السرية من قمر KH-9 الصناعي (هيكساغون) للمسح فوق البحرين، الملف DZB1212-500236L002001. كان برنامج مسح KH-9 يعمل من ١٩٧٣ إلى ١٩٨٠ وأنتج صوراً بمقاس ٩×١٨ بوصة بدقة ٢٠-٣٠ قدماً. رُفعت عنها السرية عام ٢٠٠٢ كجزء من مجموعة Declass-2."
-                :notes "إطار واحد. تمت المعايرة الجغرافية وفق نظام WGS84 Web Mercator."
+           :ar {:title "صورة من القمر الصناعي KH-9 هيكساغون، كاميرا المسح (مصححة هندسياً) - ٢٦ أغسطس ١٩٧٦"
+                :description "صورة مرفوعة السرية للبحرين من كاميرا المسح في القمر الصناعي KH-9 هيكساغون، المهمة 1212، الإطار DZB1212-500236L002001، التُقطت في ٢٦ أغسطس ١٩٧٦. استُخدمت شبكة العلامات المطبوعة على الفيلم لتصحيح تشوه الفيلم، ثم صُحّح الإطار هندسياً بنموذج للكاميرا وبيانات الارتفاع. يقابل البكسل الواحد نحو ٢٫٨ متر على الأرض، وكانت دقة الكاميرا نحو ٦-٩ أمتار (٢٠-٣٠ قدماً). رُفعت عنها السرية عام ٢٠٠٢ ضمن مجموعة Declass-2. مسح الفيلم الأصلي مركز USGS EROS."
+                :notes "إطار واحد وفق نظام WGS84 Web Mercator. يغطي الأرخبيل كله بما فيه جزر حوار. أُعدّ بأدوات بحثية لا بمسار المعالجة الكامل. تمتد خطوط خدش رفيعة فاتحة من الفيلم من الشمال إلى الجنوب، وأوضحها فوق البحر. طوبقت درجات اليابسة مع صورة ١٩٧٧ المركبة. فُحصت المواقع بمقارنتها بطبقة ١٩٦٧ سابقة في هذا الموقع وبصور لاندسات (نحو ٤ أمتار في الوسيط، و١٣-١٨ متراً لتسع نقاط من كل عشر)، وهي فحوص أثناء التطوير وليست تقييماً مستقلاً للدقة. قرب الحافتين الغربية والشرقية للجزيرة يختلف عن صورة ١٩٧٧ المركبة بنحو ٦-١٦ متراً، ولا يوجد مرجع يحدد أيهما الأصح هناك. تحل محل إسقاط جغرافي سابق للإطار نفسه."
                 :labels nil}}
     :opts (merge base-opts {:minNativeZoom 10
                             :maxNativeZoom 16
@@ -2953,6 +2955,7 @@ There are many derivative versions of this map; Europeans first republished it i
    "1976-Bahrain-Geomorphology"  [[25.7505 50.3589] [26.3521 50.7044]]
    "1976-Drainage"               [[25.7508 50.3568] [26.3536 50.7040]]
    "1976-KH9-DZB1212"            [[25.7152 50.2859] [26.5552 50.8549]]
+   "1976-DZB1212-500236"         [[25.4500 50.2000] [26.5600 50.9500]]
    "1977-Bahrain"                [[25.7493 50.3585] [26.2916 50.6806]]
    "1977-Bahrain.50k"            [[25.5341 50.3673] [26.3009 50.8329]]
    "1977-Budaiya.1"              [[26.1550 50.3585] [26.2912 50.5194]]
