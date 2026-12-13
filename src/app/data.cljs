@@ -1062,6 +1062,32 @@ There are many derivative versions of this map; Europeans first republished it i
                             :maxNativeZoom 18
                             :opacity 0.7})}
 
+   "1967 - Bahrain (H016)"
+   {:groups #{"Declassified Satellites"}
+    :year 1967
+    :url (form-tile-url "1967-Bahrain")
+    :scale "1:2,400"
+    :source "USGS Declassified Satellite Imagery (Declass-2)"
+    :issuer "USGS EarthExplorer"
+    :source-link "/maps/1967-Bahrain.zip"
+    :issuer-link "/maps/1967-Bahrain.warped.tif"
+    :link-1 "https://earthexplorer.usgs.gov/scene/metadata/full/5e839ff7d71d4811/DZB00403600089H016001/"
+    :link-1-label "USGS EarthExplorer Metadata"
+    :link-2 "https://en.wikipedia.org/wiki/KH-7_Gambit"
+    :link-2-label "KH-7 Gambit (Wikipedia)"
+    :submitted-by "Qasim"
+    :i18n {:en {:title "KH-7 Gambit Satellite Imagery, Frame H016 (Manual Georeference) - February 8, 1967"
+                :description "Declassified reconnaissance satellite photograph of northern Bahrain from KH-7 Gambit-1, entity DZB00403600089H016001. Captured at roughly 1:2,400 scale with 2-4 feet resolution. This black/white image covers from Um Nasan to Muharraq and south to Awali. The KH-7 surveillance system was a high-resolution imaging system operational from July 1963 to June 1967. Declassified in 2002 as part of the Declass-2 collection."
+                :notes "An earlier manual georeference of frame H016, kept beside the orthorectified 1967 mosaic because it shows finer detail at high zoom. Its positions are less consistent than the mosaic's, and it covers the north of the island only."
+                :labels nil}
+           :ar {:title "صور القمر الصناعي KH-7 غامبيت، الإطار H016 (إسقاط جغرافي يدوي) - ٨ فبراير ١٩٦٧"
+                :description "صورة استطلاعية مرفوعة السرية لشمال البحرين من القمر الصناعي KH-7 غامبيت-1، الملف DZB00403600089H016001. التُقطت بمقياس تقريبي ١:٢٬٤٠٠ بدقة ٢-٤ أقدام. تغطي هذه الصورة بالأبيض والأسود من أم النعسان إلى المحرق وجنوباً إلى عوالي. رُفعت عنها السرية عام ٢٠٠٢ كجزء من مجموعة Declass-2."
+                :notes "إسقاط جغرافي يدوي سابق للإطار H016، أُبقي إلى جانب الصورة المركبة المصححة هندسياً لعام ١٩٦٧ لأنه يُظهر تفاصيل أدق عند التكبير العالي. مواقعه أقل اتساقاً من مواقع الصورة المركبة، ويغطي شمال الجزيرة فقط."
+                :labels nil}}
+    :opts (merge base-opts {:minNativeZoom 12
+                            :maxNativeZoom 18
+                            :opacity 0.7})}
+
    "1968 - Bahrain"
    {:groups #{"Bahrain"}
     :year 1968
