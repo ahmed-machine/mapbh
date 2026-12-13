@@ -1861,7 +1861,7 @@ There are many derivative versions of this map; Europeans first republished it i
                 :notes "صور مصححة هندسياً ومتوازنة الألوان بدقة أقل من متر. قد تكون الصور عند مستويات التكبير المنخفضة من تاريخ أقدم."
                 :labels nil}}
     :opts (merge base-opts {:minNativeZoom 12
-                            :maxNativeZoom 16
+                            :maxNativeZoom 17
                             :opacity 1.0})}
 
    "2020 - Satellite Imagery"
