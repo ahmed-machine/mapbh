@@ -386,6 +386,12 @@ body.map-page {
         line-height: 1.3;
     }
 
+    /* The rule above outranks the plugin's, which hides the maps of a
+       collapsed section */
+    #map-history .leaflet-control-layers-group.collapsed label:not(.leaflet-control-layers-group-label) {
+        display: none;
+    }
+
     #map-history .leaflet-control-layers-expanded .leaflet-control-layers-group label:not(.leaflet-control-layers-group-label) {
         text-indent: 0;
         padding-inline-start: 1rem;

@@ -309,7 +309,10 @@
                :on-change (fn [e]
                             (let [new-transparency (/ (.. e -target -value) 100)]
                               (update-transparency layer (.. e -target -value))
-                              (swap! state* assoc :transparency new-transparency)
+                              ;; Kept apart from :transparency, which split view sets to 1
+                              (swap! state* assoc
+                                     :transparency new-transparency
+                                     :user-transparency new-transparency)
                               ;; Update URL when transparency changes
                               (schedule-url-update! state*)))
                :step 1 :min 0 :max 100 :default-value (* transparency 100) :type "range"}])))
@@ -365,6 +368,11 @@
                                 layer-obj (get (js->clj layer) "layer")]
                             (when (and (not= lname "Terrain") (not= lname "Satellite"))
                               (swap! state* assoc :selected [gname lname])
+                              ;; Each map has its own opacity; once the user has set
+                              ;; one on the slider, the next map keeps it
+                              (when (= (:mode @state*) transparency-mode)
+                                (when-let [t (:user-transparency @state*)]
+                                  (.setOpacity layer-obj t)))
                               ;; Auto-center map based on TileJSON if should-auto-center flag is set
                               (when (:should-auto-center @state*)
                                 (auto-center-map-from-tilejson state* map lname)
@@ -760,7 +768,8 @@
                         (do
                           ;; Clean up side-by-side control when switching to transparency mode
                           (remove-sbs-control! state*)
-                          (swap! state* assoc :mode transparency-mode :transparency 0.65)
+                          (swap! state* assoc :mode transparency-mode
+                                 :transparency (or (:user-transparency @state*) 0.65))
                           (init-map state*)))
                       ;; Update URL after mode change
                       (schedule-url-update! state*))))]
