@@ -1050,11 +1050,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :link-1-label "USGS EarthExplorer Metadata"
     :link-2 "https://en.wikipedia.org/wiki/KH-7_Gambit"
     :link-2-label "KH-7 Gambit (Wikipedia)"
-    :i18n {:en {:title "KH-7 Gambit Satellite Imagery (Orthorectified) - February 8, 1967"
+    :i18n {:en {:title "February 8, 1967 - KH-7 Gambit Satellite Imagery (Orthorectified)"
                 :description "Declassified KH-7 Gambit-1 reconnaissance photographs of northern and central Bahrain from Mission 4036, frames DZB00403600089H015001 and DZB00403600089H016001, taken on February 8, 1967, orthorectified with a camera model and elevation data, aligned to reference imagery and joined into one mosaic. One pixel is about 0.7 m on the ground. The KH-7 surveillance system was a high-resolution imaging system operational from July 1963 to June 1967. Declassified in 2002 as part of the Declass-2 collection. Original film scanned by USGS EROS."
                 :notes "Mosaic of two frames. WGS84 Web Mercator. Covers the north and centre of the main island and Muharraq, south to about 26.04 N. Where the two frames meet they agree to about 2 m in the centre of the island, but some fields near the northwest coast differ by 50-70 m and the reef flats north of the island by about 90 m; no control measures which frame is right there. Some 2 km squares have no data where the processing could not confirm the alignment, and the film edges and the labels printed on the film were cut off. The blank white patch below the south end is film, not ground. Positions were checked against the 1968 Fairey survey maps (about 7 m median, 9 m for nine points in ten): development checks, not an independent accuracy survey. Replaces an earlier georeference of frame H016 by Qasim."
                 :labels nil}
-           :ar {:title "صور القمر الصناعي KH-7 غامبيت (مصححة هندسياً) - ٨ فبراير ١٩٦٧"
+           :ar {:title "٨ فبراير ١٩٦٧ - صور القمر الصناعي KH-7 غامبيت (مصححة هندسياً)"
                 :description "صورتان استطلاعيتان مرفوعتا السرية لشمال البحرين ووسطها من القمر الصناعي KH-7 غامبيت-1، المهمة 4036، الإطاران DZB00403600089H015001 وDZB00403600089H016001، التُقطتا في ٨ فبراير ١٩٦٧، وصُحّحتا هندسياً بنموذج للكاميرا وبيانات الارتفاع وطوبقتا مع صور مرجعية ثم جُمعتا في صورة مركبة واحدة. يقابل البكسل الواحد نحو ٠٫٧ متر على الأرض. كان نظام KH-7 للمراقبة نظام تصوير عالي الدقة عمل من يوليو ١٩٦٣ إلى يونيو ١٩٦٧. رُفعت عنهما السرية عام ٢٠٠٢ ضمن مجموعة Declass-2. مسح الفيلم الأصلي مركز USGS EROS."
                 :notes "صورة مركبة من إطارين وفق نظام WGS84 Web Mercator. تغطي شمال الجزيرة الرئيسية ووسطها والمحرق، وجنوباً حتى خط العرض ٢٦٫٠٤ شمالاً تقريباً. حيث يلتقي الإطاران يتطابقان بنحو مترين في وسط الجزيرة، لكن بعض الحقول قرب الساحل الشمالي الغربي تختلف بين ٥٠ و٧٠ متراً، والشعاب شمال الجزيرة بنحو ٩٠ متراً، ولا يوجد مرجع يحدد أي الإطارين الأصح هناك. لا توجد بيانات في بعض المربعات التي يبلغ عرضها كيلومترين حيث تعذّر تأكيد المطابقة، وقُصّت حواف الفيلم والكتابات المطبوعة عليه. البقعة البيضاء الخالية أسفل الطرف الجنوبي من الفيلم وليست من الأرض. فُحصت المواقع بمقارنتها بخرائط مسح فيري لعام ١٩٦٨ (نحو ٧ أمتار في الوسيط، و٩ أمتار لتسع نقاط من كل عشر)، وهي فحوص أثناء التطوير وليست تقييماً مستقلاً للدقة. تحل محل إسقاط جغرافي سابق للإطار H016 أعدّه قاسم."
                 :labels nil}}
@@ -1076,11 +1076,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :link-2 "https://en.wikipedia.org/wiki/KH-7_Gambit"
     :link-2-label "KH-7 Gambit (Wikipedia)"
     :submitted-by "Qasim"
-    :i18n {:en {:title "KH-7 Gambit Satellite Imagery, Frame H016 (Manual Georeference) - February 8, 1967"
+    :i18n {:en {:title "February 8, 1967 - KH-7 Gambit Satellite Imagery, Frame H016 (Manual Georeference)"
                 :description "Declassified reconnaissance satellite photograph of northern Bahrain from KH-7 Gambit-1, entity DZB00403600089H016001. Captured at roughly 1:2,400 scale with 2-4 feet resolution. This black/white image covers from Um Nasan to Muharraq and south to Awali. The KH-7 surveillance system was a high-resolution imaging system operational from July 1963 to June 1967. Declassified in 2002 as part of the Declass-2 collection."
                 :notes "An earlier manual georeference of frame H016, kept beside the orthorectified 1967 mosaic because it shows finer detail at high zoom. Its positions are less consistent than the mosaic's, and it covers the north of the island only."
                 :labels nil}
-           :ar {:title "صور القمر الصناعي KH-7 غامبيت، الإطار H016 (إسقاط جغرافي يدوي) - ٨ فبراير ١٩٦٧"
+           :ar {:title "٨ فبراير ١٩٦٧ - صور القمر الصناعي KH-7 غامبيت، الإطار H016 (إسقاط جغرافي يدوي)"
                 :description "صورة استطلاعية مرفوعة السرية لشمال البحرين من القمر الصناعي KH-7 غامبيت-1، الملف DZB00403600089H016001. التُقطت بمقياس تقريبي ١:٢٬٤٠٠ بدقة ٢-٤ أقدام. تغطي هذه الصورة بالأبيض والأسود من أم النعسان إلى المحرق وجنوباً إلى عوالي. رُفعت عنها السرية عام ٢٠٠٢ كجزء من مجموعة Declass-2."
                 :notes "إسقاط جغرافي يدوي سابق للإطار H016، أُبقي إلى جانب الصورة المركبة المصححة هندسياً لعام ١٩٦٧ لأنه يُظهر تفاصيل أدق عند التكبير العالي. مواقعه أقل اتساقاً من مواقع الصورة المركبة، ويغطي شمال الجزيرة فقط."
                 :labels nil}}
@@ -2551,11 +2551,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :source-link "/maps/1965-DS1022-1024D.tif"
     :link-1 "https://doi.org/10.5066/F78P5XZM"
     :link-1-label "USGS Declass-1 Collection"
-    :i18n {:en {:title "CORONA KH-4A Satellite Mosaic - July 21, 1965"
+    :i18n {:en {:title "July 21, 1965 - CORONA KH-4A Satellite Mosaic"
                 :description "Declassified CORONA KH-4A reconnaissance photographs of Bahrain from Mission DS1022-1024D, taken on July 21, 1965: five frames from the forward camera (F002, F003, F005) and the aft camera (A007, A008), each orthorectified with a camera model and elevation data, aligned to reference imagery and joined into one mosaic. One pixel is about 1.4 m on the ground. Part of the CORONA program, declassified by Executive Order in 1995. Original film scanned by USGS EROS."
                 :notes "Mosaic of five frames. WGS84 Web Mercator. Seams and brightness steps between frames stay visible in places, most where frames A008 and F002 meet. Positions were checked against an earlier 1967 layer and the 2014 layer on this site: development checks, not an independent accuracy survey."
                 :labels nil}
-           :ar {:title "صورة مركبة من صور القمر الصناعي كورونا KH-4A - ٢١ يوليو ١٩٦٥"
+           :ar {:title "٢١ يوليو ١٩٦٥ - صورة مركبة من صور القمر الصناعي كورونا KH-4A"
                 :description "صور استطلاعية مرفوعة السرية للبحرين من القمر الصناعي كورونا KH-4A، المهمة DS1022-1024D، التُقطت في ٢١ يوليو ١٩٦٥: خمسة إطارات من الكاميرا الأمامية (F002 وF003 وF005) والكاميرا الخلفية (A007 وA008)، صُحّح كل منها هندسياً بنموذج للكاميرا وبيانات الارتفاع وطوبق مع صور مرجعية، ثم دُمجت في صورة مركبة واحدة. يقابل البكسل الواحد نحو ١٫٤ متر على الأرض. جزء من برنامج كورونا، رُفعت عنها السرية بأمر تنفيذي عام ١٩٩٥. مسح الأفلام الأصلية مركز USGS EROS."
                 :notes "صورة مركبة من خمسة إطارات وفق نظام WGS84 Web Mercator. تبقى الحدود بين الإطارات وفروق السطوع ظاهرة في بعض المواضع، وأوضحها حيث يلتقي الإطاران A008 وF002. فُحصت المواقع بمقارنتها بطبقة ١٩٦٧ سابقة وطبقة ٢٠١٤ في هذا الموقع، وهي فحوص أثناء التطوير وليست تقييماً مستقلاً للدقة."
                 :labels nil}}
@@ -2572,11 +2572,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :source-link "/maps/1968-DS1104-1057D.tif"
     :link-1 "https://doi.org/10.5066/F78P5XZM"
     :link-1-label "USGS Declass-1 Collection"
-    :i18n {:en {:title "CORONA KH-4B Satellite Mosaic - August 11, 1968"
+    :i18n {:en {:title "August 11, 1968 - CORONA KH-4B Satellite Mosaic"
                 :description "Declassified CORONA KH-4B reconnaissance photographs of Bahrain from Mission DS1104-1057D, taken on August 11, 1968: eight frames from the forward camera (F016 to F021) and the aft camera (A023, A026), each orthorectified with a camera model and elevation data, aligned to reference imagery and joined into one mosaic. One pixel is about 1.4 m on the ground. Part of the CORONA program, declassified by Executive Order in 1995. Original film scanned by USGS EROS."
                 :notes "Mosaic of eight frames. WGS84 Web Mercator. Seams between frames stay visible in places, and frames F020 and A026 disagree by about 33 m on land near 25.89 N. Some sea areas have no data, and off Askar the water shows black where the film is saturated. Positions were checked against an earlier 1967 layer and the 2014 layer on this site: development checks, not an independent accuracy survey."
                 :labels nil}
-           :ar {:title "صورة مركبة من صور القمر الصناعي كورونا KH-4B - ١١ أغسطس ١٩٦٨"
+           :ar {:title "١١ أغسطس ١٩٦٨ - صورة مركبة من صور القمر الصناعي كورونا KH-4B"
                 :description "صور استطلاعية مرفوعة السرية للبحرين من القمر الصناعي كورونا KH-4B، المهمة DS1104-1057D، التُقطت في ١١ أغسطس ١٩٦٨: ثمانية إطارات من الكاميرا الأمامية (F016 إلى F021) والكاميرا الخلفية (A023 وA026)، صُحّح كل منها هندسياً بنموذج للكاميرا وبيانات الارتفاع وطوبق مع صور مرجعية، ثم دُمجت في صورة مركبة واحدة. يقابل البكسل الواحد نحو ١٫٤ متر على الأرض. جزء من برنامج كورونا، رُفعت عنها السرية بأمر تنفيذي عام ١٩٩٥. مسح الأفلام الأصلية مركز USGS EROS."
                 :notes "صورة مركبة من ثمانية إطارات وفق نظام WGS84 Web Mercator. تبقى الحدود بين الإطارات ظاهرة في بعض المواضع، ويختلف الإطاران F020 وA026 بنحو ٣٣ متراً على اليابسة قرب خط العرض ٢٥٫٨٩ شمالاً. لا توجد بيانات في بعض مناطق البحر، ويظهر الماء أسود قبالة عسكر حيث الفيلم مشبع. فُحصت المواقع بمقارنتها بطبقة ١٩٦٧ سابقة وطبقة ٢٠١٤ في هذا الموقع، وهي فحوص أثناء التطوير وليست تقييماً مستقلاً للدقة."
                 :labels nil}}
@@ -2593,11 +2593,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :source-link "/maps/1968-08-11_LANYARD_DS1104-1057DF016-DF019.tif"
     :link-1 "https://doi.org/10.5066/F78P5XZM"
     :link-1-label "USGS Declass-1 Collection"
-    :i18n {:en {:title "CORONA/LANYARD Satellite Imagery (Fore Camera) - August 11, 1968"
+    :i18n {:en {:title "August 11, 1968 - CORONA/LANYARD Satellite Imagery (Fore Camera)"
                 :description "Declassified reconnaissance satellite photograph of Bahrain from Mission DS1104-1057, forward-looking camera (DF), frames 016-019 stitched. Stereo pair with the aft camera (DA) exposure from the same mission. Part of the CORONA/LANYARD program, declassified by Executive Order in 1995. Original film scanned by USGS EROS."
                 :notes "Stitched from four consecutive frames. Not yet georeferenced."
                 :labels nil}
-           :ar {:title "صور الأقمار الصناعية كورونا/لانيارد (الكاميرا الأمامية) - ١١ أغسطس ١٩٦٨"
+           :ar {:title "١١ أغسطس ١٩٦٨ - صور الأقمار الصناعية كورونا/لانيارد (الكاميرا الأمامية)"
                 :description "صورة استطلاعية مرفوعة السرية من قمر صناعي فوق البحرين، المهمة DS1104-1057، الكاميرا الأمامية (DF)، الإطارات 016-019 مدمجة. زوج مجسم مع تصوير الكاميرا الخلفية (DA) من نفس المهمة. جزء من برنامج كورونا/لانيارد، رُفعت عنها السرية بأمر تنفيذي عام ١٩٩٥."
                 :notes "مدمجة من أربعة إطارات متتالية. لم تتم المعايرة الجغرافية بعد."
                 :labels nil}}}
@@ -2611,11 +2611,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :source-link "/maps/1969-09-27_LANYARD_DS1052-1073DA157.tif"
     :link-1 "https://doi.org/10.5066/F78P5XZM"
     :link-1-label "USGS Declass-1 Collection"
-    :i18n {:en {:title "CORONA/LANYARD Satellite Imagery - September 27, 1969"
+    :i18n {:en {:title "September 27, 1969 - CORONA/LANYARD Satellite Imagery"
                 :description "Declassified reconnaissance satellite photograph of Bahrain from Mission DS1052-1073, aft-looking camera (DA), frame 157. Part of the CORONA/LANYARD program, declassified by Executive Order in 1995. Original film scanned by USGS EROS."
                 :notes "Single frame. Not yet georeferenced."
                 :labels nil}
-           :ar {:title "صور الأقمار الصناعية كورونا/لانيارد - ٢٧ سبتمبر ١٩٦٩"
+           :ar {:title "٢٧ سبتمبر ١٩٦٩ - صور الأقمار الصناعية كورونا/لانيارد"
                 :description "صورة استطلاعية مرفوعة السرية من قمر صناعي فوق البحرين، المهمة DS1052-1073، الكاميرا الخلفية (DA)، الإطار 157. جزء من برنامج كورونا/لانيارد، رُفعت عنها السرية بأمر تنفيذي عام ١٩٩٥."
                 :notes "إطار واحد. لم تتم المعايرة الجغرافية بعد."
                 :labels nil}}}
@@ -2629,11 +2629,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :source-link "/maps/1969-DS1052-1073D.tif"
     :link-1 "https://doi.org/10.5066/F78P5XZM"
     :link-1-label "USGS Declass-1 Collection"
-    :i18n {:en {:title "CORONA KH-4A Satellite Mosaic - September 27, 1969"
+    :i18n {:en {:title "September 27, 1969 - CORONA KH-4A Satellite Mosaic"
                 :description "Declassified CORONA KH-4A reconnaissance photographs of Bahrain from Mission DS1052-1073D, taken on September 27, 1969: two frames, A157 from the aft camera and F158 from the forward camera, each orthorectified with a camera model and elevation data, aligned to reference imagery and joined into one mosaic. One pixel is about 1.4 m on the ground. Part of the CORONA program, declassified by Executive Order in 1995. Original film scanned by USGS EROS."
                 :notes "Mosaic of two frames. WGS84 Web Mercator. A strip through Manama between the two frames has no data (about 19 km² of land, including Bab Al Bahrain and Qal'at al-Bahrain). Positions were checked against an earlier 1967 layer and the 2014 layer on this site: development checks, not an independent accuracy survey."
                 :labels nil}
-           :ar {:title "صورة مركبة من صور القمر الصناعي كورونا KH-4A - ٢٧ سبتمبر ١٩٦٩"
+           :ar {:title "٢٧ سبتمبر ١٩٦٩ - صورة مركبة من صور القمر الصناعي كورونا KH-4A"
                 :description "صور استطلاعية مرفوعة السرية للبحرين من القمر الصناعي كورونا KH-4A، المهمة DS1052-1073D، التُقطت في ٢٧ سبتمبر ١٩٦٩: إطاران، A157 من الكاميرا الخلفية وF158 من الكاميرا الأمامية، صُحّح كل منهما هندسياً بنموذج للكاميرا وبيانات الارتفاع وطوبق مع صور مرجعية، ثم دُمجا في صورة مركبة واحدة. يقابل البكسل الواحد نحو ١٫٤ متر على الأرض. جزء من برنامج كورونا، رُفعت عنها السرية بأمر تنفيذي عام ١٩٩٥. مسح الأفلام الأصلية مركز USGS EROS."
                 :notes "صورة مركبة من إطارين وفق نظام WGS84 Web Mercator. لا توجد بيانات في شريط يمر بالمنامة بين الإطارين (نحو ١٩ كيلومتراً مربعاً من اليابسة، منها باب البحرين وقلعة البحرين). فُحصت المواقع بمقارنتها بطبقة ١٩٦٧ سابقة وطبقة ٢٠١٤ في هذا الموقع، وهي فحوص أثناء التطوير وليست تقييماً مستقلاً للدقة."
                 :labels nil}}
@@ -2652,11 +2652,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :link-1-label "USGS EarthExplorer"
     :link-2 "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-2"
     :link-2-label "USGS Declass-2 Collection"
-    :i18n {:en {:title "KH-9 Hexagon Mapping Camera Satellite Imagery (Orthorectified) - August 4, 1973"
+    :i18n {:en {:title "August 4, 1973 - KH-9 Hexagon Mapping Camera Satellite Imagery (Orthorectified)"
                 :description "Declassified KH-9 Hexagon mapping-camera photograph of Bahrain from Mission 1206, frame DZB1206-500083L008001, taken on August 4, 1973. The grid of reference crosses printed on the film (the reseau) was used to undo the film's distortion, and the frame was orthorectified with a camera model and elevation data. One pixel is about 2.8 m on the ground; the camera resolved about 6-9 m (20-30 ft). Declassified in 2002 as part of the Declass-2 collection. Original film scanned by USGS EROS."
                 :notes "Single frame. WGS84 Web Mercator. Covers the whole main island; Hawar and the sea east of about 50.7-50.8 E are outside it. Made with research tools rather than the full processing pipeline. The land film is nearly saturated, so land looks grainy at full resolution. Land tone was matched to the 1977 mosaic; the sea keeps the film's own tone. Positions were checked against an earlier 1967 layer on this site (about 4 m median, 11 m for nine points in ten) and against Landsat: development checks, not an independent accuracy survey. Near the west and east edges of the island it differs from the 1977 mosaic by 9-12 m east-west, and no control measures which is right there."
                 :labels nil}
-           :ar {:title "صورة من القمر الصناعي KH-9 هيكساغون، كاميرا المسح (مصححة هندسياً) - ٤ أغسطس ١٩٧٣"
+           :ar {:title "٤ أغسطس ١٩٧٣ - صورة من القمر الصناعي KH-9 هيكساغون، كاميرا المسح (مصححة هندسياً)"
                 :description "صورة مرفوعة السرية للبحرين من كاميرا المسح في القمر الصناعي KH-9 هيكساغون، المهمة 1206، الإطار DZB1206-500083L008001، التُقطت في ٤ أغسطس ١٩٧٣. استُخدمت شبكة العلامات المطبوعة على الفيلم لتصحيح تشوه الفيلم، ثم صُحّح الإطار هندسياً بنموذج للكاميرا وبيانات الارتفاع. يقابل البكسل الواحد نحو ٢٫٨ متر على الأرض، وكانت دقة الكاميرا نحو ٦-٩ أمتار (٢٠-٣٠ قدماً). رُفعت عنها السرية عام ٢٠٠٢ ضمن مجموعة Declass-2. مسح الفيلم الأصلي مركز USGS EROS."
                 :notes "إطار واحد وفق نظام WGS84 Web Mercator. يغطي الجزيرة الرئيسية كلها، وتقع حوار والبحر شرق خط الطول ٥٠٫٧-٥٠٫٨ تقريباً خارجه. أُعدّ بأدوات بحثية لا بمسار المعالجة الكامل. فيلم اليابسة شبه مشبع، فتبدو اليابسة محببة عند الدقة الكاملة. طوبقت درجات اليابسة مع صورة ١٩٧٧ المركبة، ويحتفظ البحر بدرجات الفيلم الأصلية. فُحصت المواقع بمقارنتها بطبقة ١٩٦٧ سابقة في هذا الموقع (نحو ٤ أمتار في الوسيط، و١١ متراً لتسع نقاط من كل عشر) وبصور لاندسات، وهي فحوص أثناء التطوير وليست تقييماً مستقلاً للدقة. قرب الحافتين الغربية والشرقية للجزيرة يختلف عن صورة ١٩٧٧ المركبة بنحو ٩-١٢ متراً شرقاً وغرباً، ولا يوجد مرجع يحدد أيهما الأصح هناك."
                 :labels nil}}
@@ -2675,11 +2675,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :link-1-label "USGS EarthExplorer"
     :link-2 "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-2"
     :link-2-label "USGS Declass-2 Collection"
-    :i18n {:en {:title "KH-9 Hexagon Mapping Camera Satellite Imagery (Orthorectified) - August 26, 1976"
+    :i18n {:en {:title "August 26, 1976 - KH-9 Hexagon Mapping Camera Satellite Imagery (Orthorectified)"
                 :description "Declassified KH-9 Hexagon mapping-camera photograph of Bahrain from Mission 1212, frame DZB1212-500236L002001, taken on August 26, 1976. The grid of reference crosses printed on the film (the reseau) was used to undo the film's distortion, and the frame was orthorectified with a camera model and elevation data. One pixel is about 2.8 m on the ground; the camera resolved about 6-9 m (20-30 ft). Declassified in 2002 as part of the Declass-2 collection. Original film scanned by USGS EROS."
                 :notes "Single frame. WGS84 Web Mercator. Covers the whole archipelago, including the Hawar islands. Made with research tools rather than the full processing pipeline. Thin bright scratch lines from the film run north to south, clearest over the sea. Land tone was matched to the 1977 mosaic. Positions were checked against an earlier 1967 layer of this site and against Landsat (about 4 m median, 13-18 m for nine points in ten): development checks, not an independent accuracy survey. Near the west and east edges of the island it differs from the 1977 mosaic by 6-16 m, and no control measures which is right there. Replaces an earlier georeference of the same frame."
                 :labels nil}
-           :ar {:title "صورة من القمر الصناعي KH-9 هيكساغون، كاميرا المسح (مصححة هندسياً) - ٢٦ أغسطس ١٩٧٦"
+           :ar {:title "٢٦ أغسطس ١٩٧٦ - صورة من القمر الصناعي KH-9 هيكساغون، كاميرا المسح (مصححة هندسياً)"
                 :description "صورة مرفوعة السرية للبحرين من كاميرا المسح في القمر الصناعي KH-9 هيكساغون، المهمة 1212، الإطار DZB1212-500236L002001، التُقطت في ٢٦ أغسطس ١٩٧٦. استُخدمت شبكة العلامات المطبوعة على الفيلم لتصحيح تشوه الفيلم، ثم صُحّح الإطار هندسياً بنموذج للكاميرا وبيانات الارتفاع. يقابل البكسل الواحد نحو ٢٫٨ متر على الأرض، وكانت دقة الكاميرا نحو ٦-٩ أمتار (٢٠-٣٠ قدماً). رُفعت عنها السرية عام ٢٠٠٢ ضمن مجموعة Declass-2. مسح الفيلم الأصلي مركز USGS EROS."
                 :notes "إطار واحد وفق نظام WGS84 Web Mercator. يغطي الأرخبيل كله بما فيه جزر حوار. أُعدّ بأدوات بحثية لا بمسار المعالجة الكامل. تمتد خطوط خدش رفيعة فاتحة من الفيلم من الشمال إلى الجنوب، وأوضحها فوق البحر. طوبقت درجات اليابسة مع صورة ١٩٧٧ المركبة. فُحصت المواقع بمقارنتها بطبقة ١٩٦٧ سابقة في هذا الموقع وبصور لاندسات (نحو ٤ أمتار في الوسيط، و١٣-١٨ متراً لتسع نقاط من كل عشر)، وهي فحوص أثناء التطوير وليست تقييماً مستقلاً للدقة. قرب الحافتين الغربية والشرقية للجزيرة يختلف عن صورة ١٩٧٧ المركبة بنحو ٦-١٦ متراً، ولا يوجد مرجع يحدد أيهما الأصح هناك. تحل محل إسقاط جغرافي سابق للإطار نفسه."
                 :labels nil}}
@@ -2698,11 +2698,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :link-1-label "USGS EarthExplorer - Entity D3C1213-200346A003"
     :link-2 "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-3"
     :link-2-label "USGS Declass-3 Collection"
-    :i18n {:en {:title "KH-9 Hexagon Satellite Imagery (Aft Camera) - August 27, 1977"
+    :i18n {:en {:title "August 27, 1977 - KH-9 Hexagon Satellite Imagery (Aft Camera)"
                 :description "Declassified KH-9 Hexagon reconnaissance satellite photograph of Bahrain from Mission 1213-2, aft-looking camera (A), frame 003. Entity D3C1213-200346A003. Part of the Declass-3 collection, with 2-4 feet ground resolution. Black and white image covering Bahrain."
                 :notes "Single frame. Not yet georeferenced."
                 :labels nil}
-           :ar {:title "صور القمر الصناعي KH-9 هيكساغون (الكاميرا الخلفية) - ٢٧ أغسطس ١٩٧٧"
+           :ar {:title "٢٧ أغسطس ١٩٧٧ - صور القمر الصناعي KH-9 هيكساغون (الكاميرا الخلفية)"
                 :description "صورة استطلاعية من القمر الصناعي KH-9 هيكساغون مرفوعة السرية من البحرين، المهمة 1213-2، الكاميرا الخلفية (A)، الإطار 003. الملف D3C1213-200346A003. جزء من مجموعة Declass-3، بدقة ٢-٤ أقدام. صورة بالأبيض والأسود تغطي البحرين."
                 :notes "إطار واحد. لم تتم المعايرة الجغرافية بعد."
                 :labels nil}}}
@@ -2716,11 +2716,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :source-link "/maps/1977-D3C1213-200346.tif"
     :link-1 "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-3"
     :link-1-label "USGS Declass-3 Collection"
-    :i18n {:en {:title "KH-9 Hexagon Satellite Mosaic - August 27, 1977"
+    :i18n {:en {:title "August 27, 1977 - KH-9 Hexagon Satellite Mosaic"
                 :description "Declassified KH-9 Hexagon reconnaissance photographs of Bahrain and the Hawar islands from Mission 1213-2 (D3C1213-200346), taken on August 27, 1977: nine panoramic-camera frames from the forward (F002 to F006) and aft (A003 to A006) cameras, each orthorectified with a camera model and elevation data, aligned to reference imagery and joined into one mosaic. One pixel is about 0.7 m on the ground. Part of the Declass-3 collection. Original film scanned by USGS EROS."
                 :notes "Mosaic of nine frames. WGS84 Web Mercator. A thin dark line from frame A006's film edge runs along its boundary with the Hawar frame (F006), and features can be offset by a few metres where they cross that boundary. Positions were checked against the 1977 and 1985 Fairey maps on this site and, on Hawar, against Landsat imagery: development checks, not an independent accuracy survey."
                 :labels nil}
-           :ar {:title "صورة مركبة من صور القمر الصناعي KH-9 هيكساغون - ٢٧ أغسطس ١٩٧٧"
+           :ar {:title "٢٧ أغسطس ١٩٧٧ - صورة مركبة من صور القمر الصناعي KH-9 هيكساغون"
                 :description "صور استطلاعية مرفوعة السرية للبحرين وجزر حوار من القمر الصناعي KH-9 هيكساغون، المهمة 1213-2 (D3C1213-200346)، التُقطت في ٢٧ أغسطس ١٩٧٧: تسعة إطارات من الكاميرا البانورامية الأمامية (F002 إلى F006) والخلفية (A003 إلى A006)، صُحّح كل منها هندسياً بنموذج للكاميرا وبيانات الارتفاع وطوبق مع صور مرجعية، ثم دُمجت في صورة مركبة واحدة. يقابل البكسل الواحد نحو ٠٫٧ متر على الأرض. جزء من مجموعة Declass-3. مسح الأفلام الأصلية مركز USGS EROS."
                 :notes "صورة مركبة من تسعة إطارات وفق نظام WGS84 Web Mercator. يمتد خط داكن رفيع من حافة فيلم الإطار A006 على طول حدوده مع إطار حوار (F006)، وقد تنزاح المعالم بضعة أمتار عند عبورها هذه الحدود. فُحصت المواقع بمقارنتها بخرائط فايري لعامي ١٩٧٧ و١٩٨٥ في هذا الموقع، وفي حوار بصور لاندسات، وهي فحوص أثناء التطوير وليست تقييماً مستقلاً للدقة."
                 :labels nil}}
@@ -2739,11 +2739,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :link-1-label "USGS EarthExplorer - Entity D3C1214-200421F003"
     :link-2 "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-3"
     :link-2-label "USGS Declass-3 Collection"
-    :i18n {:en {:title "KH-9 Hexagon Satellite Imagery (Fore Camera) - May 4, 1978"
+    :i18n {:en {:title "May 4, 1978 - KH-9 Hexagon Satellite Imagery (Fore Camera)"
                 :description "Declassified KH-9 Hexagon reconnaissance satellite photograph of Bahrain from Mission 1214-2, forward-looking camera (F), frame 003. Entity D3C1214-200421F003. Part of the Declass-3 collection, with 2-4 feet ground resolution. Black and white image covering Bahrain."
                 :notes "Single frame. Not yet georeferenced."
                 :labels nil}
-           :ar {:title "صور القمر الصناعي KH-9 هيكساغون (الكاميرا الأمامية) - ٤ مايو ١٩٧٨"
+           :ar {:title "٤ مايو ١٩٧٨ - صور القمر الصناعي KH-9 هيكساغون (الكاميرا الأمامية)"
                 :description "صورة استطلاعية من القمر الصناعي KH-9 هيكساغون مرفوعة السرية من البحرين، المهمة 1214-2، الكاميرا الأمامية (F)، الإطار 003. الملف D3C1214-200421F003. جزء من مجموعة Declass-3، بدقة ٢-٤ أقدام. صورة بالأبيض والأسود تغطي البحرين."
                 :notes "إطار واحد. لم تتم المعايرة الجغرافية بعد."
                 :labels nil}}}
@@ -2759,11 +2759,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :link-1-label "USGS EarthExplorer - Entity D3C1214-200421F003"
     :link-2 "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-3"
     :link-2-label "USGS Declass-3 Collection"
-    :i18n {:en {:title "KH-9 Hexagon Satellite Imagery (Orthorectified) - May 4, 1978"
+    :i18n {:en {:title "May 4, 1978 - KH-9 Hexagon Satellite Imagery (Orthorectified)"
                 :description "Declassified KH-9 Hexagon reconnaissance photograph of northern Bahrain from Mission 1214-2, forward camera frame F003 (D3C1214-200421F003), taken on May 4, 1978, orthorectified with a camera model and elevation data and aligned to reference imagery. One pixel is about 0.7 m on the ground. Part of the Declass-3 collection. Original film scanned by USGS EROS."
                 :notes "Single frame. WGS84 Web Mercator. Covers northern Bahrain from Budaiya to Muharraq and south to about 26.11 N; Awali and the south are outside it. Film faults are in the original: a bright fog band across Muharraq at the frame's top edge and diagonal streaks over the shallows off Budaiya. Positions were checked against an earlier 1967 layer and the 2014 layer on this site: development checks, not an independent accuracy survey."
                 :labels nil}
-           :ar {:title "صور القمر الصناعي KH-9 هيكساغون (مصححة هندسياً) - ٤ مايو ١٩٧٨"
+           :ar {:title "٤ مايو ١٩٧٨ - صور القمر الصناعي KH-9 هيكساغون (مصححة هندسياً)"
                 :description "صورة استطلاعية مرفوعة السرية لشمال البحرين من القمر الصناعي KH-9 هيكساغون، المهمة 1214-2، الإطار F003 من الكاميرا الأمامية (D3C1214-200421F003)، التُقطت في ٤ مايو ١٩٧٨، وصُحّحت هندسياً بنموذج للكاميرا وبيانات الارتفاع وطوبقت مع صور مرجعية. يقابل البكسل الواحد نحو ٠٫٧ متر على الأرض. جزء من مجموعة Declass-3. مسح الفيلم الأصلي مركز USGS EROS."
                 :notes "إطار واحد وفق نظام WGS84 Web Mercator. يغطي شمال البحرين من البديع إلى المحرق وجنوباً حتى خط العرض ٢٦٫١١ شمالاً تقريباً، وتقع عوالي والجنوب خارجه. عيوب الفيلم موجودة في الأصل: شريط ضبابي فاتح فوق المحرق عند الحافة العليا للإطار، وخطوط مائلة فوق المياه الضحلة قبالة البديع. فُحصت المواقع بمقارنتها بطبقة ١٩٦٧ سابقة وطبقة ٢٠١٤ في هذا الموقع، وهي فحوص أثناء التطوير وليست تقييماً مستقلاً للدقة."
                 :labels nil}}
@@ -2782,11 +2782,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :link-1-label "USGS EarthExplorer - Entity D3C1216-300950A033"
     :link-2 "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-3"
     :link-2-label "USGS Declass-3 Collection"
-    :i18n {:en {:title "KH-9 Hexagon Satellite Imagery (Aft Camera) - October 16, 1980"
+    :i18n {:en {:title "October 16, 1980 - KH-9 Hexagon Satellite Imagery (Aft Camera)"
                 :description "Declassified KH-9 Hexagon reconnaissance satellite photograph of Bahrain from Mission 1216-3, aft-looking camera (A), frame 033. Entity D3C1216-300950A033. Part of the Declass-3 collection, with 2-4 feet ground resolution. Black and white image covering Bahrain."
                 :notes "Single frame. Not yet georeferenced."
                 :labels nil}
-           :ar {:title "صور القمر الصناعي KH-9 هيكساغون (الكاميرا الخلفية) - ١٦ أكتوبر ١٩٨٠"
+           :ar {:title "١٦ أكتوبر ١٩٨٠ - صور القمر الصناعي KH-9 هيكساغون (الكاميرا الخلفية)"
                 :description "صورة استطلاعية من القمر الصناعي KH-9 هيكساغون مرفوعة السرية من البحرين، المهمة 1216-3، الكاميرا الخلفية (A)، الإطار 033. الملف D3C1216-300950A033. جزء من مجموعة Declass-3، بدقة ٢-٤ أقدام. صورة بالأبيض والأسود تغطي البحرين."
                 :notes "إطار واحد. لم تتم المعايرة الجغرافية بعد."
                 :labels nil}}}
@@ -2802,11 +2802,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :link-1-label "USGS EarthExplorer - Entity D3C1216-300950A033"
     :link-2 "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-3"
     :link-2-label "USGS Declass-3 Collection"
-    :i18n {:en {:title "KH-9 Hexagon Satellite Imagery (Orthorectified) - October 16, 1980"
+    :i18n {:en {:title "October 16, 1980 - KH-9 Hexagon Satellite Imagery (Orthorectified)"
                 :description "Declassified KH-9 Hexagon reconnaissance photograph of eastern Bahrain from Mission 1216-3, aft camera frame A033 (D3C1216-300950A033), taken on October 16, 1980, orthorectified with a camera model and elevation data and aligned to reference imagery. One pixel is about 0.7 m on the ground. Part of the Declass-3 collection. Original film scanned by USGS EROS."
                 :notes "Single frame. WGS84 Web Mercator. Covers the east of Bahrain between about 26.02 and 26.27 N, from about 50.57 E to 50.68 E: Muharraq, most of Manama, Sitra and the east coast; the west and south of the island are outside it. The open sea east of 50.68 E was cut off, and the sea and reef flats near the east coast may be out of place by up to about 100 m. Film faults are in the original: thin bright lines cross the sea and some land, and the film is fogged under the north edge. Aligned to the 1977 mosaic on this site, so it agrees with 1977 by construction. Positions were checked against an earlier 1967 layer and the 2014 layer on this site: development checks, not an independent accuracy survey."
                 :labels nil}
-           :ar {:title "صور القمر الصناعي KH-9 هيكساغون (مصححة هندسياً) - ١٦ أكتوبر ١٩٨٠"
+           :ar {:title "١٦ أكتوبر ١٩٨٠ - صور القمر الصناعي KH-9 هيكساغون (مصححة هندسياً)"
                 :description "صورة استطلاعية مرفوعة السرية لشرق البحرين من القمر الصناعي KH-9 هيكساغون، المهمة 1216-3، الإطار A033 من الكاميرا الخلفية (D3C1216-300950A033)، التُقطت في ١٦ أكتوبر ١٩٨٠، وصُحّحت هندسياً بنموذج للكاميرا وبيانات الارتفاع وطوبقت مع صور مرجعية. يقابل البكسل الواحد نحو ٠٫٧ متر على الأرض. جزء من مجموعة Declass-3. مسح الفيلم الأصلي مركز USGS EROS."
                 :notes "إطار واحد وفق نظام WGS84 Web Mercator. يغطي شرق البحرين بين خطي العرض ٢٦٫٠٢ و٢٦٫٢٧ شمالاً تقريباً، من خط الطول ٥٠٫٥٧ إلى ٥٠٫٦٨ شرقاً: المحرق ومعظم المنامة وسترة والساحل الشرقي، ويقع غرب الجزيرة وجنوبها خارجه. حُذف البحر المفتوح شرق خط الطول ٥٠٫٦٨، وقد تنزاح مواقع البحر والفشوت قرب الساحل الشرقي حتى نحو ١٠٠ متر. عيوب الفيلم موجودة في الأصل: تعبر خطوط رفيعة فاتحة البحر وبعض اليابسة، والفيلم مضبَّب تحت الحافة الشمالية. طوبقت مع صورة ١٩٧٧ المركبة في هذا الموقع، فتوافقها مع ١٩٧٧ متوقع. فُحصت المواقع بمقارنتها بطبقة ١٩٦٧ سابقة وطبقة ٢٠١٤ في هذا الموقع، وهي فحوص أثناء التطوير وليست تقييماً مستقلاً للدقة."
                 :labels nil}}
@@ -2825,11 +2825,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :link-1-label "USGS EarthExplorer - Entity D3C1216-401438A002"
     :link-2 "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-3"
     :link-2-label "USGS Declass-3 Collection"
-    :i18n {:en {:title "KH-9 Hexagon Satellite Imagery (Aft Camera) - March 4, 1981"
+    :i18n {:en {:title "March 4, 1981 - KH-9 Hexagon Satellite Imagery (Aft Camera)"
                 :description "Declassified KH-9 Hexagon reconnaissance satellite photograph of Bahrain from Mission 1216-4, aft-looking camera (A), frame 002. Entity D3C1216-401438A002. Part of the Declass-3 collection, with 2-4 feet ground resolution. Stereo pair with the forward-looking camera (F) exposure from the same mission. Black and white image covering Bahrain."
                 :notes "Single frame. Stereo pair with 1981 - Bahrain - March - F. Not yet georeferenced."
                 :labels nil}
-           :ar {:title "صور القمر الصناعي KH-9 هيكساغون (الكاميرا الخلفية) - ٤ مارس ١٩٨١"
+           :ar {:title "٤ مارس ١٩٨١ - صور القمر الصناعي KH-9 هيكساغون (الكاميرا الخلفية)"
                 :description "صورة استطلاعية من القمر الصناعي KH-9 هيكساغون مرفوعة السرية من البحرين، المهمة 1216-4، الكاميرا الخلفية (A)، الإطار 002. الملف D3C1216-401438A002. جزء من مجموعة Declass-3، بدقة ٢-٤ أقدام. زوج مجسم مع تصوير الكاميرا الأمامية (F) من نفس المهمة. صورة بالأبيض والأسود تغطي البحرين."
                 :notes "إطار واحد. زوج مجسم مع 1981 - Bahrain - March - F. لم تتم المعايرة الجغرافية بعد."
                 :labels nil}}}
@@ -2845,11 +2845,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :link-1-label "USGS EarthExplorer - Entity D3C1216-401438F001"
     :link-2 "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-3"
     :link-2-label "USGS Declass-3 Collection"
-    :i18n {:en {:title "KH-9 Hexagon Satellite Imagery (Fore Camera) - March 4, 1981"
+    :i18n {:en {:title "March 4, 1981 - KH-9 Hexagon Satellite Imagery (Fore Camera)"
                 :description "Declassified KH-9 Hexagon reconnaissance satellite photograph of Bahrain from Mission 1216-4, forward-looking camera (F), frame 001. Entity D3C1216-401438F001. Part of the Declass-3 collection, with 2-4 feet ground resolution. Stereo pair with the aft-looking camera (A) exposure from the same mission. Black and white image covering Bahrain."
                 :notes "Single frame. Stereo pair with 1981 - Bahrain - March - A. Not yet georeferenced."
                 :labels nil}
-           :ar {:title "صور القمر الصناعي KH-9 هيكساغون (الكاميرا الأمامية) - ٤ مارس ١٩٨١"
+           :ar {:title "٤ مارس ١٩٨١ - صور القمر الصناعي KH-9 هيكساغون (الكاميرا الأمامية)"
                 :description "صورة استطلاعية من القمر الصناعي KH-9 هيكساغون مرفوعة السرية من البحرين، المهمة 1216-4، الكاميرا الأمامية (F)، الإطار 001. الملف D3C1216-401438F001. جزء من مجموعة Declass-3، بدقة ٢-٤ أقدام. زوج مجسم مع تصوير الكاميرا الخلفية (A) من نفس المهمة. صورة بالأبيض والأسود تغطي البحرين."
                 :notes "إطار واحد. زوج مجسم مع 1981 - Bahrain - March - A. لم تتم المعايرة الجغرافية بعد."
                 :labels nil}}}
@@ -2863,11 +2863,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :source-link "/maps/1981-D3C1216-401438.tif"
     :link-1 "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-3"
     :link-1-label "USGS Declass-3 Collection"
-    :i18n {:en {:title "KH-9 Hexagon Satellite Mosaic - March 4, 1981"
+    :i18n {:en {:title "March 4, 1981 - KH-9 Hexagon Satellite Mosaic"
                 :description "Declassified KH-9 Hexagon reconnaissance photographs of Bahrain from Mission 1216-4 (D3C1216-401438), taken on March 4, 1981: aft camera frame A002 and forward camera frame F001, each orthorectified with a camera model and elevation data, aligned to reference imagery and joined into one mosaic. One pixel is about 0.7 m on the ground. Part of the Declass-3 collection. Original film scanned by USGS EROS."
                 :notes "Mosaic of two frames, the stereo pair of this pass. WGS84 Web Mercator. Coverage ends north of Awali. Positions were checked against the Fairey maps on this site around Manama and the north; central Bahrain was not measured. These are development checks, not an independent accuracy survey."
                 :labels nil}
-           :ar {:title "صورة مركبة من صور القمر الصناعي KH-9 هيكساغون - ٤ مارس ١٩٨١"
+           :ar {:title "٤ مارس ١٩٨١ - صورة مركبة من صور القمر الصناعي KH-9 هيكساغون"
                 :description "صور استطلاعية مرفوعة السرية للبحرين من القمر الصناعي KH-9 هيكساغون، المهمة 1216-4 (D3C1216-401438)، التُقطت في ٤ مارس ١٩٨١: الإطار A002 من الكاميرا الخلفية والإطار F001 من الكاميرا الأمامية، صُحّح كل منهما هندسياً بنموذج للكاميرا وبيانات الارتفاع وطوبق مع صور مرجعية، ثم دُمجا في صورة مركبة واحدة. يقابل البكسل الواحد نحو ٠٫٧ متر على الأرض. جزء من مجموعة Declass-3. مسح الأفلام الأصلية مركز USGS EROS."
                 :notes "صورة مركبة من إطارين، هما الزوج المجسم لهذا المرور، وفق نظام WGS84 Web Mercator. تنتهي التغطية شمال عوالي. فُحصت المواقع بمقارنتها بخرائط فايري في هذا الموقع حول المنامة وفي الشمال، ولم تُقَس المنطقة الوسطى؛ وهي فحوص أثناء التطوير وليست تقييماً مستقلاً للدقة."
                 :labels nil}}
@@ -2886,11 +2886,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :link-1-label "USGS EarthExplorer - Entity D3C1217-100109F007"
     :link-2 "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-3"
     :link-2-label "USGS Declass-3 Collection"
-    :i18n {:en {:title "KH-9 Hexagon Satellite Imagery (Fore Camera) - May 23, 1982"
+    :i18n {:en {:title "May 23, 1982 - KH-9 Hexagon Satellite Imagery (Fore Camera)"
                 :description "Declassified KH-9 Hexagon reconnaissance satellite photograph of Bahrain from Mission 1217-1, forward-looking camera (F), frame 007. Entity D3C1217-100109F007. Part of the Declass-3 collection, with 2-4 feet ground resolution. Stereo pair with the aft-looking camera (A) exposure from the same mission. Black and white image covering Bahrain."
                 :notes "Single frame. Stereo pair with 1982 - Bahrain (aft camera, A007+A008). Not yet georeferenced."
                 :labels nil}
-           :ar {:title "صور القمر الصناعي KH-9 هيكساغون (الكاميرا الأمامية) - ٢٣ مايو ١٩٨٢"
+           :ar {:title "٢٣ مايو ١٩٨٢ - صور القمر الصناعي KH-9 هيكساغون (الكاميرا الأمامية)"
                 :description "صورة استطلاعية من القمر الصناعي KH-9 هيكساغون مرفوعة السرية من البحرين، المهمة 1217-1، الكاميرا الأمامية (F)، الإطار 007. الملف D3C1217-100109F007. جزء من مجموعة Declass-3، بدقة ٢-٤ أقدام. زوج مجسم مع تصوير الكاميرا الخلفية (A) من نفس المهمة. صورة بالأبيض والأسود تغطي البحرين."
                 :notes "إطار واحد. زوج مجسم مع 1982 - Bahrain (الكاميرا الخلفية، A007+A008). لم تتم المعايرة الجغرافية بعد."
                 :labels nil}}}
@@ -2904,11 +2904,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :source-link "/maps/1982-D3C1217-100109.tif"
     :link-1 "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-3"
     :link-1-label "USGS Declass-3 Collection"
-    :i18n {:en {:title "KH-9 Hexagon Satellite Mosaic - May 23, 1982"
+    :i18n {:en {:title "May 23, 1982 - KH-9 Hexagon Satellite Mosaic"
                 :description "Declassified KH-9 Hexagon reconnaissance photographs of Bahrain from Mission 1217-1 (D3C1217-100109), taken on May 23, 1982: aft camera frames A007 and A008 and forward camera frame F007, each orthorectified with a camera model and elevation data, aligned to reference imagery and joined into one mosaic. One pixel is about 0.7 m on the ground. Part of the Declass-3 collection. Original film scanned by USGS EROS."
                 :notes "Mosaic of three frames. WGS84 Web Mercator. Over the sea, a switch from one frame to another can show as a sharp line in wave texture and brightness, and the A007/A008 boundary stays visible in places. Where a single frame covers the ground, its own film faults are kept. Positions were checked against the Fairey maps on this site: development checks, not an independent accuracy survey."
                 :labels nil}
-           :ar {:title "صورة مركبة من صور القمر الصناعي KH-9 هيكساغون - ٢٣ مايو ١٩٨٢"
+           :ar {:title "٢٣ مايو ١٩٨٢ - صورة مركبة من صور القمر الصناعي KH-9 هيكساغون"
                 :description "صور استطلاعية مرفوعة السرية للبحرين من القمر الصناعي KH-9 هيكساغون، المهمة 1217-1 (D3C1217-100109)، التُقطت في ٢٣ مايو ١٩٨٢: الإطاران A007 وA008 من الكاميرا الخلفية والإطار F007 من الكاميرا الأمامية، صُحّح كل منها هندسياً بنموذج للكاميرا وبيانات الارتفاع وطوبق مع صور مرجعية، ثم دُمجت في صورة مركبة واحدة. يقابل البكسل الواحد نحو ٠٫٧ متر على الأرض. جزء من مجموعة Declass-3. مسح الأفلام الأصلية مركز USGS EROS."
                 :notes "صورة مركبة من ثلاثة إطارات وفق نظام WGS84 Web Mercator. فوق البحر قد يظهر الانتقال من إطار إلى آخر خطاً حاداً في نسيج الأمواج والسطوع، وتبقى الحدود بين A007 وA008 ظاهرة في بعض المواضع. حيث يغطي إطار واحد الأرض تبقى عيوب فيلمه كما هي. فُحصت المواقع بمقارنتها بخرائط فايري في هذا الموقع، وهي فحوص أثناء التطوير وليست تقييماً مستقلاً للدقة."
                 :labels nil}}
@@ -2927,11 +2927,11 @@ There are many derivative versions of this map; Europeans first republished it i
     :link-1-label "USGS EarthExplorer - Entity D3C1219-200801F042"
     :link-2 "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-3"
     :link-2-label "USGS Declass-3 Collection"
-    :i18n {:en {:title "KH-9 Hexagon Satellite Imagery - Hawar Islands - September 18, 1984"
+    :i18n {:en {:title "September 18, 1984 - KH-9 Hexagon Satellite Imagery - Hawar Islands"
                 :description "Declassified KH-9 Hexagon reconnaissance photograph of the Hawar islands and the west coast of Qatar from Mission 1219-2, forward camera frame F042 (D3C1219-200801F042), taken on September 18, 1984, orthorectified with a camera model and elevation data and aligned to reference imagery. One pixel is about 0.7 m on the ground. Part of the Declass-3 collection. Original film scanned by USGS EROS."
                 :notes "Single frame. WGS84 Web Mercator. Covers 50.70 to 50.95 E and 25.51 to 25.71 N; Bahrain's main island lies outside the frame. The sea reads dark, as on the film. A thin dark line from the film crosses the image about 580 m inside its northern edge. Positions were checked against Landsat imagery on Hawar and the Qatar coast: development checks, not an independent accuracy survey."
                 :labels nil}
-           :ar {:title "صور القمر الصناعي KH-9 هيكساغون - جزر حوار - ١٨ سبتمبر ١٩٨٤"
+           :ar {:title "١٨ سبتمبر ١٩٨٤ - صور القمر الصناعي KH-9 هيكساغون - جزر حوار"
                 :description "صورة استطلاعية مرفوعة السرية لجزر حوار والساحل الغربي لقطر من القمر الصناعي KH-9 هيكساغون، المهمة 1219-2، الإطار F042 من الكاميرا الأمامية (D3C1219-200801F042)، التُقطت في ١٨ سبتمبر ١٩٨٤، وصُحّحت هندسياً بنموذج للكاميرا وبيانات الارتفاع وطوبقت مع صور مرجعية. يقابل البكسل الواحد نحو ٠٫٧ متر على الأرض. جزء من مجموعة Declass-3. مسح الفيلم الأصلي مركز USGS EROS."
                 :notes "إطار واحد وفق نظام WGS84 Web Mercator. يغطي المنطقة بين خطي الطول ٥٠٫٧٠ و٥٠٫٩٥ شرقاً وخطي العرض ٢٥٫٥١ و٢٥٫٧١ شمالاً، وتقع جزيرة البحرين الرئيسية خارج الإطار. يظهر البحر داكناً كما في الفيلم. يعبر الصورة خط داكن رفيع من الفيلم على بعد نحو ٥٨٠ متراً داخل حافتها الشمالية. فُحصت المواقع بمقارنتها بصور لاندسات على حوار وساحل قطر، وهي فحوص أثناء التطوير وليست تقييماً مستقلاً للدقة."
                 :labels nil}}
