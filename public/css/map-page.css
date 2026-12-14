@@ -183,36 +183,45 @@ body.map-page {
 
 /* Overlay | Split switch, beside the zoom buttons */
 .mode-switch {
+    appearance: none;
     position: absolute;
     top: var(--map-top-gap);
     left: 52px;
     z-index: var(--z-index-controls);
     display: inline-flex;
+    align-items: center;
     padding: 2px;
+    border: none;
     background: white;
     border-radius: 999px;
     box-shadow: var(--map-control-shadow);
-}
-
-.mode-switch button {
-    appearance: none;
-    height: 30px;
-    padding: 0 0.9rem;
-    border: none;
-    border-radius: 999px;
-    background: none;
     color: var(--text-color);
     font: inherit;
-    font-size: 0.85rem;
     cursor: pointer;
 }
 
-.mode-switch button[aria-pressed="true"] {
+.mode-switch span {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 0.9rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.mode-switch span.is-active {
     background: var(--accent-color);
     color: white;
 }
 
-.mode-switch[lang="ar"] button {
+@media (hover: hover) {
+    .mode-switch:hover span:not(.is-active) {
+        color: var(--accent-color);
+    }
+}
+
+.mode-switch[lang="ar"] span {
     font-size: 1rem;
 }
 
@@ -314,7 +323,7 @@ body.map-page {
         padding: 0;
     }
 
-    .mode-switch button {
+    .mode-switch span {
         height: 44px;
     }
 

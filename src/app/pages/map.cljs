@@ -752,16 +752,17 @@
       [:div])))
 
 (defn switch-mode
-  "Overlay or split view, as two buttons; the current one is pressed."
+  "Overlay or split view, as a single toggle; clicking anywhere on it switches."
   [state* arabic?]
-  (let [mode (:mode @state*)
+  (let [split? (not= (:mode @state*) transparency-mode)
         txt (get-in (text nil nil arabic?) [:buttons :switch-mode])
-        choose! (fn [new-mode]
-                  (when-let [map (and (not= new-mode mode) (:map @state*))]
-                    (let [zoom-level (.getZoom map)
+        toggle! (fn []
+                  (when-let [map (:map @state*)]
+                    (let [to-split? (= (:mode @state*) transparency-mode)
+                          zoom-level (.getZoom map)
                           {:keys [lat lng]} (js->clj (.getCenter map) :keywordize-keys true)]
                       (swap! state* assoc :zoom zoom-level :lat lat :lng lng)
-                      (if (= new-mode side-by-side-mode)
+                      (if to-split?
                         (do
                           (swap! state* assoc :mode side-by-side-mode :transparency 1.0)
                           (sbs-init-map state*))
@@ -773,16 +774,15 @@
                           (init-map state*)))
                       ;; Update URL after mode change
                       (schedule-url-update! state*))))]
-    [:div.mode-switch {:role "group"
-                       :aria-label (:label txt)
-                       :lang (when arabic? "ar")}
-     [:button {:type "button"
-               :aria-pressed (= mode transparency-mode)
-               :on-click #(choose! transparency-mode)}
+    [:button.mode-switch {:type "button"
+                          :role "switch"
+                          :aria-checked split?
+                          :aria-label (str (:label txt) ": " (:split txt))
+                          :lang (when arabic? "ar")
+                          :on-click toggle!}
+     [:span {:class (when-not split? "is-active") :aria-hidden true}
       (:transparency txt)]
-     [:button {:type "button"
-               :aria-pressed (= mode side-by-side-mode)
-               :on-click #(choose! side-by-side-mode)}
+     [:span {:class (when split? "is-active") :aria-hidden true}
       (:split txt)]]))
 
 (defn modal-button
