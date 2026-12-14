@@ -160,8 +160,9 @@
                      ;; URL decode the base parameter if it's a pinned layer
                      (js/decodeURIComponent base-raw)
                      base-raw)
-              transparency (or (parse-transparency (:transparency params))
-                               (:transparency default-map-state))
+              ;; Present only when the user chose an opacity on the slider
+              user-transparency (parse-transparency (:transparency params))
+              transparency (or user-transparency (:transparency default-map-state))
               should-fly (should-auto-center?)]
           (cond-> {}
             selected-layer (assoc :selected selected-layer)
@@ -171,6 +172,7 @@
             mode (assoc :mode mode)
             base (assoc :base base)
             transparency (assoc :transparency transparency)
+            user-transparency (assoc :user-transparency user-transparency)
             should-fly (assoc :should-auto-center true)))))
     (catch js/Error e
       (.warn js/console "Error parsing URL parameters:" e)
@@ -186,7 +188,7 @@
 (defn serialize-map-state
   "Serialize current map state to URL parameters"
   [state]
-  (let [{:keys [selected lat lng zoom mode base transparency]} state
+  (let [{:keys [selected lat lng zoom mode base user-transparency]} state
         [_ map-id] selected
         ;; Truncate lat/lng for cleaner URLs
         truncated-lat (truncate-decimal lat coordinate-precision)
@@ -198,7 +200,8 @@
       zoom (assoc :zoom zoom)
       (not= mode (:mode default-map-state)) (assoc :mode mode)
       base (assoc :base base)
-      (and transparency (not= mode side-by-side-mode)) (assoc :transparency transparency))))
+      ;; Only an opacity the user chose: otherwise each map opens at its own
+      (and user-transparency (not= mode side-by-side-mode)) (assoc :transparency user-transparency))))
 
 (defn update-url-from-map-state!
   "Update browser URL with current map state"

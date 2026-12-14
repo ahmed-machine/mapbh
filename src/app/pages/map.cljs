@@ -817,7 +817,8 @@
   (try
     (let [url-state (url/parse-url-params (get-grouped-maps (get-viewable-maps maps)))]
       (when (seq url-state)
-        (swap! state* merge url-state)))
+        ;; The URL says whether the user chose an opacity
+        (swap! state* #(merge (dissoc % :user-transparency) url-state))))
     (catch js/Error e
       (.warn js/console "Failed to parse URL parameters:" e)))
   (swap! (:rt @state*) assoc :own-search (.-search js/location))

@@ -194,6 +194,10 @@ L.Control.GroupedLayers = L.Control.extend({
             this._refreshGroupsCheckStates();
         }
 
+        if (this.options.groupsCollapsible) {
+            this._openSelectedGroups();
+        }
+
         this._separator.style.display = overlaysPresent && baseLayersPresent ? '' : 'none';
     },
 
@@ -296,9 +300,8 @@ L.Control.GroupedLayers = L.Control.extend({
                 }
 
                 if (this.options.groupsCollapsible){
+                    // Which sections start open: see _openSelectedGroups
                     groupContainer.classList.add("group-collapsible");
-                    if (obj.group.id != 1){
-                    groupContainer.classList.add("collapsed");}
 
                     var groupMin = document.createElement('span');
                     groupMin.className = 'leaflet-control-layers-group-collapse '+this.options.groupsExpandedClass;
@@ -330,6 +333,27 @@ L.Control.GroupedLayers = L.Control.extend({
         container.appendChild(label);
 
         return label;
+    },
+
+    // Open only the sections holding a map that is shown, and close the rest,
+    // so the list opens on the selected map. The first section when none is.
+    _openSelectedGroups: function () {
+        var groups = this._domGroups.filter(function (g) { return g; }),
+            open = groups.filter(function (g) {
+                return g.querySelector('input.leaflet-control-layers-selector:checked');
+            });
+
+        if (!open.length) {
+            open = groups.slice(0, 1);
+        }
+
+        groups.forEach(function (g) {
+            if (open.indexOf(g) === -1) {
+                g.classList.add('collapsed');
+            } else {
+                g.classList.remove('collapsed');
+            }
+        });
     },
 
     _onGroupCollapseToggle: function (event) {
